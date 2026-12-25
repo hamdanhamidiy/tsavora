@@ -85,19 +85,19 @@ export const Main: React.FC = () => (
     <Ad a={c.d.at} b={c.e1.end}>
       <Baterai a={c.d.at} penuh={K(30.2)} harap={K(31.75)} kosong={K(32.6)} />
       <Susun y={290} out={K(30.85)} baris={[[{c: 'aku', at: K(29.5), z: 110, w: 600}, {c: 'berusaha', at: K(29.72), z: 170, k: 'ital'}], [{c: '100%', at: K(30.13), z: 270, w: 840, glow: true}]]} />
-      <Susun y={290} out={K(32.44)} baris={[[{c: 'kembalinya', at: K(31.02), z: 170, k: 'ital'}], [{c: 'juga akan', at: K(31.38), z: 104, w: 600}, {c: '100%', at: K(31.7), z: 230, w: 840}]]} />
-      <W c="enggak bisa." at={K(32.6)} x={VW / 2} y={470} z={196} al="c" w={840} col={RED} glow />
+      <Susun y={290} out={K(32.33)} baris={[[{c: 'kembalinya', at: K(31.02), z: 170, k: 'ital'}], [{c: 'juga akan', at: K(31.38), z: 104, w: 600}, {c: '100%', at: K(31.7), z: 230, w: 840}]]} />
+      <W c="enggak bisa." at={K(32.6)} x={VW / 2} y={470} z={166} al="c" w={840} col={RED} glow />
     </Ad>
     <Ad a={c.e2.at} b={c.e2.end}>
       <Bicara a={c.e2.at} b={c.e2.end} masuk="diam" cam={{cx: 335, s: 1.8}} filter="grayscale(1) contrast(1.08)">
-        <Susun y={420} baris={[[{c: 'enggak semua orang', at: K(34.05), z: 130}], [{c: 'berpikir', at: K(34.68), z: 250, k: 'ital'}], [{c: 'seperti itu.', at: K(35.06), z: 150}]]} />
+        <Susun y={410} rapat={0.99} baris={[[{c: 'enggak semua orang', at: K(34.05), z: 130}], [{c: 'berpikir', at: K(34.68), z: 250, k: 'ital'}], [{c: 'seperti itu.', at: K(35.06), z: 150}]]} />
       </Bicara>
     </Ad>
 
     {/* belajar bilang enggak */}
     <Ad a={c.f.at} b={c.j.at + 0.38}><Dorong at={c.j.at} sisi="keluar" id="d1">
       <Bicara a={c.f.at} b={c.j.at} t0={c.f.at} clip="f" cam={{cx: 830, s: 1.5}} pukul={K(47.36)}
-        behind={<W c="enggak" at={K(47.36)} x={VW / 2} y={700} z={330} w={860} al="c" glow bebas />}>
+        behind={<W c="enggak" at={K(47.36)} x={VW / 2} y={700} z={284} w={860} al="c" glow bebas />}>
         <Susun y={236} baris={[[{c: 'seiring', at: K(45.08), z: 84, w: 560}, {c: 'berjalannya waktu', at: K(45.38), z: 84, w: 560}], [{c: 'aku jadi', at: K(46.08), z: 100, w: 640}, {c: 'belajar', at: K(46.4), z: 150, k: 'ital'}], [{c: 'untuk bilang', at: K(46.8), z: 110}]]} />
       </Bicara>
     </Dorong></Ad>
@@ -105,7 +105,7 @@ export const Main: React.FC = () => (
     {/* host */}
     <Ad a={c.j.at} b={c.j.end}><Dorong at={c.j.at} sisi="masuk" id="d2">
       <Bicara a={c.j.at} b={c.j.end} masuk="diam" cam={{cx: 1110, s: 1.5}}>
-        <Susun y={300} out={K(66.55)} baris={[[{c: 'jangan', at: K(65.81), z: 190, k: 'ital'}], [{c: 'pakai POV', at: K(66.01), z: 160}]]} />
+        <Susun y={300} out={K(66.43)} baris={[[{c: 'jangan', at: K(65.81), z: 190, k: 'ital'}], [{c: 'pakai POV', at: K(66.01), z: 160}]]} />
         <Susun y={270} baris={[[{c: 'kalau kita', at: K(66.63), z: 92, w: 600}, {c: 'baik', at: K(67.03), z: 150, k: 'ital'}, {c: 'ke orang,', at: K(67.2), z: 92, w: 600}], [{c: 'orang itu', at: K(67.6), z: 92, w: 600}, {c: 'baik', at: K(68.03), z: 150, k: 'ital'}, {c: 'ke kita,', at: K(68.17), z: 92, w: 600}]]} />
       </Bicara>
     </Dorong></Ad>
@@ -118,19 +118,19 @@ export const Main: React.FC = () => (
     {/* kalau enggak nyaman, bilang */}
     <Ad a={c.g1.at} b={c.g1.end}>
       <Bicara a={c.g1.at} b={c.g1.end} masuk="diam" cam={{cx: 330, s: 1.7}} cam2={{s: 1.85}}>
-        <Susun y={340} baris={[[{c: 'kalau ternyata', at: K(73.1), z: 104, w: 600}], [{c: 'kamu merasa', at: K(73.78), z: 140}], [{c: 'enggak nyaman,', at: K(74.28), z: 176, k: 'ital'}], [{c: 'ya udah,', at: K(74.65), z: 120, w: 640}, {c: 'bilang.', at: K(74.92), z: 190, glow: true}]]} />
+        <Susun y={325} rapat={0.96} baris={[[{c: 'kalau ternyata', at: K(73.1), z: 104, w: 600}], [{c: 'kamu merasa', at: K(73.78), z: 140}], [{c: 'enggak nyaman,', at: K(74.28), z: 176, k: 'ital'}], [{c: 'ya udah,', at: K(74.65), z: 120, w: 640}, {c: 'bilang.', at: K(74.92), z: 190, glow: true}]]} />
       </Bicara>
     </Ad>
     <Ad a={c.g2.at} b={K(77.27)}>
       <Bicara a={c.g2.at} b={K(77.27)} masuk="diam" cam={{cx: 820, s: 1.55}}>
-        <Susun y={300} baris={[[{c: 'jangan kayak', at: K(75.48), z: 120}], [{c: '“aduh, enggak nyaman', at: K(76.24), z: 150, k: 'ital'}]]} />
+        <Susun y={290} rapat={1.14} baris={[[{c: 'jangan kayak', at: K(75.48), z: 120}], [{c: '“aduh, enggak nyaman', at: K(76.24), z: 150, k: 'ital'}]]} />
       </Bicara>
     </Ad>
     <Ad a={K(77.27)} b={K(79.45)}>
       <Chat a={K(77.27) - 0.15} b={K(79.45) + 0.45} nama="Teman" status="online" latar={['#5A4A30', '#0E0B08']} redup={0.4}
         pesan={[{k: 'dia', t: 'Bisa bantuin aku lagi?', h: '21.40', at: K(77.27) - 0.6}, {k: 'me', t: 'Ya udah deh, aku bantu', h: '21.41', at: K(77.82)}]}>
-        <Susun y={250} out={K(78.18)} baris={[[{c: 'tapi ya udah,', at: K(77.3), z: 110, w: 620}], [{c: 'tolongin aja,', at: K(77.74), z: 170, k: 'ital'}]]} />
-        <Susun y={250} baris={[[{c: 'siapa tahu nanti', at: K(78.32), z: 110, w: 620}], [{c: 'dia nolongin aku.”', at: K(78.82), z: 160, k: 'ital'}]]} />
+        <Susun y={205} out={K(78.18)} baris={[[{c: 'tapi ya udah,', at: K(77.3), z: 110, w: 620}], [{c: 'tolongin aja,', at: K(77.74), z: 170, k: 'ital'}]]} />
+        <Susun y={205} baris={[[{c: 'siapa tahu nanti', at: K(78.32), z: 110, w: 620}], [{c: 'dia nolongin aku.”', at: K(78.82), z: 160, k: 'ital'}]]} />
       </Chat>
     </Ad>
     <Ad a={K(79.45)} b={K(80.98)}>
