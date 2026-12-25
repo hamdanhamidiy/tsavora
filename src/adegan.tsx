@@ -159,7 +159,7 @@ export const Penutup: React.FC<{a: number; miring?: string; tebal: string; sub?:
     <AbsoluteFill style={{background: INK}}><Cahaya y={48} r={950} col={warna} kuat={0.95} o={mix(1.4, 1, p(t, a, a + 1.2, SOFT))} />
       <div data-w={tebal} data-tag="1" data-z={z} data-bebas={bl > 0.3 ? 1 : 0} style={{position: 'absolute', left: '50%', top: '46%', filter: bl > 0.01 ? `blur(${bl * 46}px)` : undefined, transform: `translate(-50%,-50%) scale(${mix(0.35, 1, k)})`, color: WHITE, textShadow: `0 0 ${40 + bl * 60}px ${hex(YEL, 0.35 + bl * 0.6)}`, whiteSpace: 'pre', lineHeight: 1.15}}>
         {miring ? <span style={{fontFamily: 'IS', fontStyle: 'italic', fontSize: z, letterSpacing: '-.03em'}}>{miring} </span> : null}<span style={{fontFamily: 'IT', fontWeight: 820, fontSize: z * 0.9, letterSpacing: '-.065em'}}>{tebal}</span></div>
-      {sub ? <W c={sub} at={a + 0.6} x={VW / 2} y={VH * 0.46 + z * 0.95} z={Math.min(58, (VW - 160) / (sub.length * 0.5))} al="c" w={480} col="#E8DCC0" d={0.5} /> : null}
+      {sub ? <W c={sub} at={a + 0.6} x={VW / 2} y={VH * 0.46 + z * 1.16} z={Math.min(58, (VW - 160) / (sub.length * 0.5))} al="c" w={480} col="#E8DCC0" d={0.5} /> : null}
       <AbsoluteFill style={{background: '#FFF6DC', opacity: 1 - p(t, a, a + 0.18, OUT)}} />
     </AbsoluteFill>
   );
