@@ -42,13 +42,15 @@ export const Ad: React.FC<{a: number; b: number; children: React.ReactNode}> = (
 export const hex = (c: string, o = 1) => { const n = parseInt(c.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${o})`; };
 
 /* ---------- footage ---------- */
+/** frame olahan terakhir sebelum kamera sumber pindah: gambar ditahan di sini supaya sudut kamera berikutnya tidak berkedip. Suara dan titik potong tetap. */
+const AKHIR: Record<string, number> = {j: 103, g1: 76};
 export type Cam = {cx: number; cy?: number; s: number; r?: number; dx?: number; dy?: number};
 export const frameOf = (t: number, clip?: string, t0?: number) => {
   const c = clip ? [...CLIPS, ...(P.extra as Clip[]).map((x) => ({...x, at: t0 ?? 0, end: 0}))].find((k) => k.id === clip) : CLIPS.find((k) => t < k.end - 1e-6) ?? CLIPS[CLIPS.length - 1];
   if (!c) throw new Error(`Klip "${clip ?? '-'}" tidak ada di project.json`);
   const g = segs[c.id]; if (!g) throw new Error(`Klip "${c.id}" belum diolah: jalankan scripts/footage.py (atau hapus "gambar": false)`);
   const raw = Math.max(c.in, Math.min(c.out, c.in + t - (t0 ?? c.at))), i = Math.floor(raw * g.fps + 0.001) - g.first + 1;
-  return {seg: c.id, g, n: String(Math.max(1, Math.min(g.n, i))).padStart(4, '0')};
+  return {seg: c.id, g, n: String(Math.max(1, Math.min(g.n, AKHIR[c.id] ?? g.n, i))).padStart(4, '0')};
 };
 /** Kamera di atas footage. cx, cy = titik sumber (piksel video mentah) yang jatuh di tengah kanvas; s = pembesaran.
  *  cy kosong = tepi bawah footage menempel ke tepi bawah kanvas (aman untuk orang yang bicara).
