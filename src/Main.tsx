@@ -135,7 +135,7 @@ export const Main: React.FC = () => (
     </Ad>
     <Ad a={K(79.45)} b={K(80.98)}>
       <Bicara a={K(79.45)} b={K(80.98)} cam={{cx: 830, s: 1.55}} pukul={K(79.9)}>
-        <Susun y={350} baris={[[{c: 'enggak bisa,', at: K(79.85), z: 210, w: 840}], [{c: 'guys.', at: K(80.3), z: 190, k: 'ital'}]]} />
+        <Susun y={270} baris={[[{c: 'enggak bisa,', at: K(79.85), z: 210, w: 840}], [{c: 'guys.', at: K(80.3), z: 190, k: 'ital'}]]} />
       </Bicara>
     </Ad>
     <Ad a={K(80.98)} b={END}>
