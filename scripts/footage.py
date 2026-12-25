@@ -1,0 +1,66 @@
+"""Olah footage tiap klip di project.json -> media/<id>/ (gambar tajam 2x), <id>m (masker orang), <id>s (bayangan), <id>l (versi kabur).
+  python3 footage.py            semua klip yang belum selesai (lanjut otomatis kalau terputus)
+  python3 footage.py a b        hanya klip itu
+  python3 footage.py --contoh   satu frame per klip ke out/contoh_footage.jpg untuk cek warna & masker dulu
+Klip dengan "gambar": false dilewati (suaranya saja yang dipakai, misal di bawah adegan grafis).
+"wall": true di project.json = latar dinding polos: dibersihkan dari bintik dan disambung ke atas."""
+import cv2,numpy as np,subprocess as sp,sys,os,json,shutil,time
+import onnxruntime as ort
+from waktu import P,CL
+cv2.setNumThreads(1);SRC=P['src'];G={'gamma':1,'gain':1,'lift':0,'sat':1,**P.get('grade',{})}
+M=os.path.expanduser(os.environ.get('MODEL_DIR','~/.cache/edit-video-pro'));os.makedirs(M,exist_ok=True);rvm=f'{M}/rvm.onnx'
+if not os.path.exists(rvm):sp.run(['curl','-sSfL','-o',rvm,'https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_mobilenetv3_fp32.onnx'],check=True)
+def info(f):return json.loads(sp.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=width,height,avg_frame_rate,r_frame_rate,color_transfer:stream_side_data=rotation','-of','json',f],capture_output=True,text=True).stdout)['streams'][0]
+r=info(SRC);putar=any(abs(x.get('rotation',0))%360 for x in r.get('side_data_list',[]));hdr=r.get('color_transfer') in('arib-std-b67','smpte2084');vfr=abs(eval(r['avg_frame_rate'])/eval(r['r_frame_rate'])-1)>.002
+if putar or hdr or vfr:   # rekaman HP: jadikan tegak, frame rate tetap, warna SDR. Garis waktunya sama dengan aslinya.
+    C='media/_rapi.mp4';tanda=json.dumps([SRC,os.path.getsize(SRC)]);T_='media/_rapi.txt'
+    if not (os.path.exists(C) and os.path.exists(T_) and open(T_).read()==tanda):
+        f0=eval(r['r_frame_rate']);f0=f0 if f0<=61 else eval(r['avg_frame_rate']);laju=min((24,25,30,50,60),key=lambda x:abs(x-f0));print('merapikan rekaman HP:',*[n for n,k in (('diputar',putar),('HDR ke SDR',hdr),(f'frame rate tetap {laju}',vfr)) if k],flush=True)
+        vf=('zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:desat=0,zscale=t=bt709:m=bt709:r=tv,' if hdr else '')+'format=yuv420p'
+        sp.run(['ffmpeg','-v','error','-y','-i',SRC,'-an','-vf',vf,'-fps_mode','cfr','-r',str(laju),'-c:v','libx264','-preset','veryfast','-crf','12','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',C],check=True);open(T_,'w').write(tanda)
+    SRC=C;r=info(C)
+fps=eval(r['avg_frame_rate']);FW,FH=r['width'],r['height']
+UP=2 if max(FW,FH)<=2000 else 1;wall=P.get('wall',False);q4,q8=(FW//4,FH//4),(FW//3//2*2,FH//3//2*2)
+el=lambda r:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*r+1,2*r+1))
+def dinding(f,al):
+    lo=cv2.resize(f,q4,interpolation=cv2.INTER_AREA).astype(np.float32);b=cv2.bilateralFilter(lo,21,12,9);b=cv2.bilateralFilter(b,21,10,9)
+    d=cv2.resize(b-lo,(FW,FH),interpolation=cv2.INTER_CUBIC);a=cv2.resize(cv2.dilate(cv2.resize(al,q4,interpolation=cv2.INTER_AREA),el(2)),(FW,FH)).astype(np.float32)/255
+    d*=(1-a)[...,None];d+=np.random.default_rng(1).random(d.shape,dtype=np.float32);return np.clip(f+d,0,255).astype(np.uint8)
+S='media/segs.json';segs=json.load(open(S)) if os.path.exists(S) else {}
+so=ort.SessionOptions();so.intra_op_num_threads=max(1,(os.cpu_count() or 2)-1);contoh='--contoh' in sys.argv;pilih=[x for x in sys.argv[1:] if not x.startswith('--')];lembar=[]
+for c in CL+P.get('extra',[]):
+    s=c['id'];a=max(0,int(c['in']*fps)-2);b=int(c['out']*fps)+3
+    if c.get('gambar') is False or (pilih and s not in pilih):continue
+    kunci={'first':a,'n':b-a+1,'grade':G,'wall':wall,'src':P['src']}
+    if not contoh and segs.get(s,{}).get('kunci')==kunci:print(s,'sudah');continue
+    base='out/_c' if contoh else 'media/'+s
+    if contoh:a=b=(a+b)//2
+    D={k:base+k for k in ('','m','s','l')}
+    for d in D.values():shutil.rmtree(d,ignore_errors=True);os.makedirs(d)
+    q='flags=lanczos+accurate_rnd+full_chroma_inp+full_chroma_int'
+    vf=(f"scale={q}:out_color_matrix=bt709:out_range=limited,format=yuv444p10le,hqdn3d=1.2:1.5:4:4,deband=1thr=0.010:2thr=0.010:3thr=0.010:range=20:blur=1,"
+        +(f"scale={FW*UP}:{FH*UP}:{q},unsharp=7:7:0.55:5:5:0," if UP>1 else '')+"unsharp=3:3:0.35:3:3:0,format=yuv444p10le,"
+        f"lutyuv=y='clip(64+876*(pow(max(val-64,0)/876,{G['gamma']})*{G['gain']}+({G['lift']})),64,940)':u='clip((val-512)*{G['sat']}+512,64,960)':v='clip((val-512)*{G['sat']}+512,64,960)',"
+        f"scale={q}:in_color_matrix=bt709:out_color_matrix=bt601:in_range=limited:out_range=full,format=yuvj420p")
+    p=sp.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{FW}x{FH}','-r','30','-i','-','-vf',vf,'-q:v','2',D['']+'/%04d.jpg'],stdin=sp.PIPE)
+    ses=ort.InferenceSession(rvm,so);h=[np.zeros((1,1,1,1),'f')]*4;v=cv2.VideoCapture(SRC);v.set(cv2.CAP_PROP_POS_FRAMES,a);n=0;t0=time.time()
+    lut=np.clip(255*((np.arange(256)/255)**G['gamma']*G['gain']+G['lift']),0,255).astype(np.uint8);dr=np.array([min(1.,576/max(FW,FH))],'f');row=[]
+    for _ in range(b-a+1):
+        ok,f=v.read()
+        if not ok:break
+        n+=1;x=np.power(cv2.cvtColor(f,cv2.COLOR_BGR2RGB).astype(np.float32).transpose(2,0,1)[None]/255,.62)
+        for _ in range(3 if n==1 else 1):
+            o=ses.run(None,{'src':x,'r1i':h[0],'r2i':h[1],'r3i':h[2],'r4i':h[3],'downsample_ratio':dr});h=o[2:6]
+        al=(o[1][0,0]*255).astype(np.uint8);im=np.zeros((FH,FW,4),np.uint8);im[...,3]=al;cv2.imwrite(f"{D['m']}/{n:04d}.webp",im,[cv2.IMWRITE_WEBP_QUALITY,90])
+        sm=cv2.GaussianBlur(cv2.resize(al,q4,interpolation=cv2.INTER_AREA),(0,0),9);im=np.zeros((q4[1],q4[0],4),np.uint8);im[...,3]=(sm*.62).astype(np.uint8);cv2.imwrite(f"{D['s']}/{n:04d}.webp",im,[cv2.IMWRITE_WEBP_QUALITY,92])
+        if wall:f=dinding(f,al)
+        p.stdin.write(f.tobytes());lo=cv2.LUT(cv2.GaussianBlur(cv2.resize(f,q8,interpolation=cv2.INTER_AREA),(0,0),5),lut);cv2.imwrite(f"{D['l']}/{n:04d}.jpg",lo,[cv2.IMWRITE_JPEG_QUALITY,94])
+        if n%60==0:print(s,n,'/',b-a+1,f'{(time.time()-t0)/n:.2f} dtk/frame',flush=True)
+    p.stdin.close();p.wait()
+    if contoh:
+        g=cv2.resize(cv2.imread(D['']+'/0001.jpg'),(FW//3,FH//3),interpolation=cv2.INTER_AREA);k=cv2.resize(al,(FW//3,FH//3))[...,None]/255.;lembar.append(np.hstack([cv2.resize(f,(FW//3,FH//3)),g,(g*k+np.array([90,200,60])*(1-k)).astype(np.uint8)]));[shutil.rmtree(d) for d in D.values()];continue
+    if wall:
+        os.makedirs('media/ext',exist_ok=True);fs=sorted(os.listdir(D['']))[::max(1,n//8)];row=np.mean([cv2.resize(cv2.imread(D['']+'/'+x)[2:14].astype(np.float32).mean(0)[None],(FW,1),interpolation=cv2.INTER_AREA) for x in fs],0)
+        row=cv2.GaussianBlur(np.pad(row,((0,0),(60,60),(0,0)),mode='edge'),(121,1),30)[:,60:-60];g=np.linspace(0,1,1400)[:,None,None];im=row*(.42+.58*g**.75)+(np.random.default_rng(2).random((1400,FW,1))-.5)*2.2;cv2.imwrite(f'media/ext/{s}.jpg',np.clip(im,0,255).astype(np.uint8),[cv2.IMWRITE_JPEG_QUALITY,96])
+    kunci['n']=b-a+1;segs=json.load(open(S)) if os.path.exists(S) else {};segs[s]={'fps':fps,'first':a,'n':n,'w':FW,'h':FH,'wall':wall,'kunci':kunci};json.dump(segs,open(S,'w'),indent=1);print(s,'selesai',n,'frame',f'{time.time()-t0:.0f} dtk',flush=True)
+if contoh:cv2.imwrite('out/contoh_footage.jpg',np.vstack(lembar));print('out/contoh_footage.jpg: asli | hasil | masker orang di atas hijau')
