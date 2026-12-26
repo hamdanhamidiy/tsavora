@@ -1,0 +1,107 @@
+{
+ "warna": {
+  "aku": "#FF6FAE",
+  "aku2": "#FFA9CC",
+  "lain": "#EFE3DA",
+  "lain2": "#CDBDB8",
+  "tua": "#5B2A48",
+  "gelap": "#1B0F1A",
+  "gelap2": "#2A1426",
+  "terang": "#F6DDE2",
+  "bahaya": "#E62E3A"
+ },
+ "adegan": {
+  "berpaling": {
+   "jenis": "berpaling",
+   "mulai": 1.92,
+   "lama": 2.03,
+   "E": {
+    "mulai": -0.0,
+    "akhir": 1.34
+   }
+  },
+  "iya": {
+   "jenis": "iya",
+   "mulai": 4.63,
+   "lama": 1.62,
+   "E": {
+    "mulai": 0.05,
+    "banyak": 1.13
+   }
+  },
+  "lempar": {
+   "jenis": "bumerang",
+   "mulai": 6.25,
+   "lama": 0.98,
+   "E": {
+    "lempar": 0.0,
+    "durasi": 0.95
+   }
+  },
+  "pulang": {
+   "jenis": "bumerang",
+   "mulai": 8.2,
+   "lama": 1.28,
+   "E": {
+    "pulang": 0.08,
+    "durasi": 1.05
+   }
+  },
+  "kado": {
+   "jenis": "kado",
+   "mulai": 9.48,
+   "lama": 2.63,
+   "E": {
+    "ada": 0.24,
+    "kirim": 0.69,
+    "balik": 1.84
+   }
+  },
+  "timbang": {
+   "jenis": "timbang",
+   "mulai": 12.11,
+   "lama": 3.86,
+   "E": {
+    "aku": 0.63,
+    "balas": 2.2,
+    "jatuh": 3.0
+   }
+  },
+  "tombol": {
+   "jenis": "tombol",
+   "mulai": 19.35,
+   "lama": 1.41,
+   "E": {
+    "tekan": 0.62
+   }
+  },
+  "hati": {
+   "jenis": "hati",
+   "mulai": 23.7,
+   "lama": 2.05,
+   "E": {
+    "muncul": 0.86,
+    "nyala": 1.42
+   }
+  },
+  "pikul": {
+   "jenis": "pikul",
+   "mulai": 30.18,
+   "lama": 2.18,
+   "E": {
+    "mulai": 0.08,
+    "isi": 1.35
+   }
+  },
+  "tutup": {
+   "jenis": "tombol",
+   "mulai": 34.9,
+   "lama": 2.0,
+   "E": {
+    "tekan": 0.95,
+    "tembus": 1
+   }
+  }
+ },
+ "depan": 0.738
+}
