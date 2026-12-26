@@ -1,0 +1,3 @@
+{"judul": "pembuka-tsavora", "w": 1080, "h": 1920, "fps": 60, "dur": 4, "bpm": 120, "huruf": ["Outfit"],
+ "musik": {"gaya": "cerah", "kunci": 0, "drum": 3, "akhir": 6}, "narasi": [],
+ "sfx": [{"t": 0.2, "s": "wus", "d": 0.5}, {"t": 0.62, "s": "sapu"}, {"t": 0.9, "s": "klik"}, {"t": 1.0, "s": "pop"}, {"k": 3, "s": "naik", "d": 0.4, "g": 0.6}, {"k": 3, "s": "duk", "g": 1.2}, {"t": 1.64, "s": "pop", "n": 79}, {"t": 1.72, "s": "pop", "n": 83}, {"k": 4, "s": "kilau", "jml": 5}, {"t": 2.9, "s": "detak", "g": 0.6}]}
