@@ -1,0 +1,6 @@
+node_modules/
+out/
+hasil/
+web-mentah/
+audio/p*.wav
+audio/campur.wav
