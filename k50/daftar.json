@@ -1,0 +1,75 @@
+{
+ "warna": "#2447C9",
+ "foto": [
+  {
+   "id": "jam",
+   "pexels": 6616845,
+   "potong": true,
+   "isi": true,
+   "bw": false
+  },
+  {
+   "id": "subuh",
+   "pexels": 26246026
+  },
+  {
+   "id": "pagi",
+   "pexels": 36678881
+  },
+  {
+   "id": "kelas",
+   "pexels": 35548841
+  },
+  {
+   "id": "murid",
+   "pexels": 35548842
+  },
+  {
+   "id": "sore",
+   "pexels": 39701415
+  },
+  {
+   "id": "malam",
+   "pexels": 32108431
+  },
+  {
+   "id": "dompet",
+   "pexels": 12001949,
+   "potong": true
+  },
+  {
+   "id": "buku",
+   "pexels": 8762862,
+   "potong": true,
+   "tepi": [
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "id": "doa",
+   "pexels": 8164382,
+   "potong": true,
+   "tepi": [
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "nasi",
+   "pexels": 37320410,
+   "potong": true,
+   "isi": true,
+   "bw": false
+  },
+  {
+   "id": "sujud",
+   "pexels": 8217732,
+   "potong": true
+  }
+ ]
+}

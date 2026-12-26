@@ -1,0 +1,91 @@
+{
+ "warna": "#7A3FF2",
+ "foto": [
+  {
+   "id": "maling",
+   "pexels": 16418048
+  },
+  {
+   "id": "tangan",
+   "pexels": 2440805,
+   "potong": true,
+   "tepi": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "terang": 30
+  },
+  {
+   "id": "bulan",
+   "pexels": 5200118,
+   "potong": true,
+   "isi": true
+  },
+  {
+   "id": "astro",
+   "pexels": 5561177,
+   "potong": true,
+   "tepi": [
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "id": "astro2",
+   "pexels": 5560514,
+   "potong": true
+  },
+  {
+   "id": "cermin",
+   "pexels": 1134184
+  },
+  {
+   "id": "tunjuk",
+   "pexels": 7640823,
+   "potong": true,
+   "tepi": [
+    0,
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "jarum",
+   "pexels": 7670313,
+   "potong": true,
+   "tepi": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "bw": false,
+   "pisah": 2
+  },
+  {
+   "id": "balon",
+   "pexels": 3707024,
+   "potong": true
+  },
+  {
+   "id": "bintang",
+   "pexels": 8637937
+  },
+  {
+   "id": "bisik",
+   "pexels": 5085562,
+   "potong": true,
+   "tepi": [
+    1,
+    1,
+    1,
+    0
+   ]
+  }
+ ]
+}
