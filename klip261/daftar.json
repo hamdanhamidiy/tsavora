@@ -1,0 +1,147 @@
+{
+ "warna": "#0E7A57",
+ "foto": [
+  {
+   "id": "kursi",
+   "pexels": 11112729,
+   "potong": true
+  },
+  {
+   "id": "uang",
+   "pexels": 14820437,
+   "potong": true,
+   "isi": true
+  },
+  {
+   "id": "raja",
+   "pexels": 411195,
+   "potong": true,
+   "kotak": [
+    0.4,
+    0.25,
+    0.6,
+    0.75
+   ],
+   "terang": 26,
+   "w": 6000,
+   "isi": true
+  },
+  {
+   "id": "sukses",
+   "pexels": 17311569,
+   "potong": true,
+   "tepi": [
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "id": "santri",
+   "pexels": 36463780,
+   "potong": true
+  },
+  {
+   "id": "anakp",
+   "pexels": 37350652,
+   "potong": true
+  },
+  {
+   "id": "bukit",
+   "pexels": 1842893
+  },
+  {
+   "id": "jembatan",
+   "pexels": 17647104,
+   "terang": 20
+  },
+  {
+   "id": "sungai",
+   "pexels": 33571992
+  },
+  {
+   "id": "gang",
+   "pexels": 6838129,
+   "bw": true
+  },
+  {
+   "id": "kelas",
+   "pexels": 39191922
+  },
+  {
+   "id": "papan",
+   "pexels": 625219,
+   "kotak": [
+    0,
+    0,
+    0.56,
+    1
+   ]
+  },
+  {
+   "id": "kapur",
+   "pexels": 625219,
+   "potong": true,
+   "tepi": [
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hadiah",
+   "pexels": 7358313,
+   "potong": true,
+   "tepi": [
+    0,
+    1,
+    0,
+    1
+   ]
+  },
+  {
+   "id": "tunas",
+   "pexels": 15678267
+  },
+  {
+   "id": "tunasp",
+   "pexels": 15678267,
+   "potong": true,
+   "tepi": [
+    1,
+    1,
+    0,
+    1
+   ]
+  },
+  {
+   "id": "label",
+   "pexels": 998501,
+   "potong": true,
+   "kotak": [
+    0,
+    0,
+    1,
+    0.585
+   ],
+   "bw": false
+  },
+  {
+   "id": "langit",
+   "pexels": 6926672,
+   "potong": true,
+   "tepi": [
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "id": "kursif",
+   "pexels": 11112729
+  }
+ ]
+}
