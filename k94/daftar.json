@@ -1,0 +1,61 @@
+{
+ "warna": "#F2762A",
+ "foto": [
+  {
+   "id": "ayun",
+   "pexels": 2410910
+  },
+  {
+   "id": "ayun2",
+   "pexels": 6151653
+  },
+  {
+   "id": "koper",
+   "pexels": 5270578,
+   "potong": true,
+   "bw": false
+  },
+  {
+   "id": "ny",
+   "pexels": 30128600
+  },
+  {
+   "id": "kamera",
+   "pexels": 9413665
+  },
+  {
+   "id": "hp",
+   "pexels": 6953825,
+   "potong": true,
+   "bw": false
+  },
+  {
+   "id": "laptop",
+   "pexels": 8993790
+  },
+  {
+   "id": "laptop2",
+   "pexels": 8993791
+  },
+  {
+   "id": "lari",
+   "pexels": 5310782,
+   "potong": true,
+   "bw": false
+  },
+  {
+   "id": "doa",
+   "pexels": 8164382
+  },
+  {
+   "id": "topi",
+   "pexels": 7944132,
+   "potong": true,
+   "bw": false
+  },
+  {
+   "id": "jalan",
+   "pexels": 1008155
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "warna": "#E0200F",
+ "foto": [
+  {
+   "id": "pasrah",
+   "pexels": 33715994,
+   "potong": true
+  },
+  {
+   "id": "pasrah2",
+   "pexels": 8638716,
+   "potong": true
+  },
+  {
+   "id": "gerbang",
+   "pexels": 4006805
+  },
+  {
+   "id": "gembok",
+   "pexels": 20288304
+  },
+  {
+   "id": "pesawat",
+   "pexels": 19964870,
+   "potong": true
+  },
+  {
+   "id": "torii",
+   "pexels": 30091614
+  },
+  {
+   "id": "torii2",
+   "pexels": 16700787
+  },
+  {
+   "id": "tinju",
+   "pexels": 39325158,
+   "potong": true
+  },
+  {
+   "id": "aula",
+   "pexels": 1709003
+  },
+  {
+   "id": "aula2",
+   "pexels": 22669860
+  },
+  {
+   "id": "dadu",
+   "pexels": 20502040,
+   "potong": true
+  },
+  {
+   "id": "koper",
+   "pexels": 3885527,
+   "potong": true
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "warna": "#138A3D",
+ "foto": [
+  {
+   "id": "kasir",
+   "pexels": 6925810
+  },
+  {
+   "id": "lorong",
+   "pexels": 15491800
+  },
+  {
+   "id": "rak",
+   "pexels": 5951182
+  },
+  {
+   "id": "troli",
+   "pexels": 7195232,
+   "potong": true,
+   "bw": false
+  },
+  {
+   "id": "belanja",
+   "pexels": 9070110
+  },
+  {
+   "id": "lamar",
+   "pexels": 5922072
+  },
+  {
+   "id": "wawancara",
+   "pexels": 5439143
+  },
+  {
+   "id": "columbia",
+   "pexels": 20858443,
+   "potong": true,
+   "bw": false
+  },
+  {
+   "id": "topi",
+   "pexels": 7944061,
+   "potong": true,
+   "bw": false
+  },
+  {
+   "id": "dompet",
+   "pexels": 8515596,
+   "potong": true,
+   "bw": false
+  },
+  {
+   "id": "ny",
+   "pexels": 378570
+  },
+  {
+   "id": "pensil",
+   "pexels": 316466,
+   "potong": true,
+   "bw": false
+  }
+ ]
+}

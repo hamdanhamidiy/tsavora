@@ -1,0 +1,61 @@
+{
+ "warna": "#1E7FD0",
+ "foto": [
+  {
+   "id": "rambu",
+   "pexels": 14059293,
+   "potong": true,
+   "bw": false
+  },
+  {
+   "id": "rambu2",
+   "pexels": 8516008,
+   "potong": true,
+   "bw": false
+  },
+  {
+   "id": "jejak",
+   "pexels": 65562
+  },
+  {
+   "id": "jejak2",
+   "pexels": 9112203
+  },
+  {
+   "id": "teman",
+   "pexels": 7972481
+  },
+  {
+   "id": "malu",
+   "pexels": 9780689,
+   "potong": true,
+   "bw": false
+  },
+  {
+   "id": "bingung",
+   "pexels": 39570852,
+   "potong": true,
+   "bw": false
+  },
+  {
+   "id": "pintu",
+   "pexels": 8834554
+  },
+  {
+   "id": "kamus",
+   "pexels": 135129
+  },
+  {
+   "id": "langkah",
+   "pexels": 7869610
+  },
+  {
+   "id": "kampus",
+   "pexels": 7972492
+  },
+  {
+   "id": "jejak3",
+   "pexels": 998633
+  }
+ ]
+}

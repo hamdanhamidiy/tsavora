@@ -1,0 +1,9 @@
+node_modules
+__pycache__/
+media/*
+!media/gambar/
+out/*
+!out/mix.wav
+audio/musik.wav
+hasil/*4K*
+*.asli

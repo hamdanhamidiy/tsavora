@@ -1,0 +1,66 @@
+{
+ "warna": "#6FA300",
+ "foto": [
+  {
+   "id": "o1",
+   "pexels": 38618415,
+   "potong": true
+  },
+  {
+   "id": "o2",
+   "pexels": 10084677,
+   "potong": true
+  },
+  {
+   "id": "o3",
+   "pexels": 4981783,
+   "potong": true
+  },
+  {
+   "id": "o4",
+   "pexels": 25237200,
+   "potong": true
+  },
+  {
+   "id": "o5",
+   "pexels": 8727581,
+   "potong": true
+  },
+  {
+   "id": "o6",
+   "pexels": 40230523,
+   "potong": true
+  },
+  {
+   "id": "o7",
+   "pexels": 34769101,
+   "potong": true
+  },
+  {
+   "id": "o8",
+   "pexels": 38618416,
+   "potong": true
+  },
+  {
+   "id": "o9",
+   "pexels": 5473068,
+   "potong": true
+  },
+  {
+   "id": "panel",
+   "pexels": 4226118
+  },
+  {
+   "id": "dart",
+   "pexels": 30219069
+  },
+  {
+   "id": "pbb",
+   "pexels": 15405989
+  },
+  {
+   "id": "tangan",
+   "pexels": 5989941
+  }
+ ]
+}

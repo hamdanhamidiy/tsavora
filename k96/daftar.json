@@ -1,0 +1,69 @@
+{
+ "warna": "#2743D9",
+ "foto": [
+  {
+   "id": "ibu",
+   "pexels": 7964504,
+   "potong": true,
+   "bw": false
+  },
+  {
+   "id": "buku",
+   "pexels": 7034645,
+   "potong": true,
+   "bw": false
+  },
+  {
+   "id": "capek",
+   "pexels": 9159044
+  },
+  {
+   "id": "mikroskop",
+   "pexels": 5726698,
+   "potong": true,
+   "bw": false
+  },
+  {
+   "id": "labu",
+   "pexels": 7722572,
+   "potong": true,
+   "bw": false
+  },
+  {
+   "id": "kimia",
+   "pexels": 10187120,
+   "potong": true,
+   "bw": false
+  },
+  {
+   "id": "bola",
+   "pexels": 7236024,
+   "potong": true,
+   "bw": false
+  },
+  {
+   "id": "bendera",
+   "pexels": 8828615
+  },
+  {
+   "id": "medali",
+   "pexels": 6250942,
+   "potong": true,
+   "bw": false
+  },
+  {
+   "id": "pegangbuku",
+   "pexels": 8762862,
+   "potong": true,
+   "bw": false
+  },
+  {
+   "id": "ketiduran",
+   "pexels": 5852311
+  },
+  {
+   "id": "peluk",
+   "pexels": 4167545
+  }
+ ]
+}
