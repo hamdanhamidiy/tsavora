@@ -20,5 +20,65 @@
   "pembuka": "kata raksasa di belakang kepala",
   "susunan": "takhta runtuh, peta perjalanan, papan tulis, kartu di belakang orang",
   "penutup": "potongan tunas di kertas kraft"
+ },
+ {
+  "sumber": "Klip50_Gaji_Nol.mp4",
+  "hue": 227,
+  "kertas": "kotak",
+  "bentuk": "lingkaran",
+  "huruf": "bricolage-grotesque instrument-serif",
+  "transisi": "Dorong + potong bersih",
+  "pembuka": "dompet kosong di belakang orang",
+  "susunan": "roda waktu mengajar dengan jam, slip gaji nol, jam 24/7",
+  "penutup": "detak jam + foto",
+  "musik": "musik bilah kayu + detak jam"
+ },
+ {
+  "sumber": "Klip51_Pencuri_Mimpi.mp4",
+  "hue": 260,
+  "kertas": "gelap",
+  "bentuk": "sobek",
+  "huruf": "space-grotesk fraunces",
+  "transisi": "Kilat + cahaya",
+  "pembuka": "tangan mencuri bulan di belakang kepala",
+  "susunan": "bulan membesar di balik siluet, balon mimpi ditusuk, astronot anak di puncak bulan",
+  "penutup": "astronot dan bulan",
+  "musik": "kotak musik"
+ },
+ {
+  "sumber": "Klip52_Usaha_Hasil.mp4",
+  "hue": 13,
+  "kertas": "warna",
+  "bentuk": "belah",
+  "huruf": "sora lora",
+  "transisi": "Batang + Dorong",
+  "pembuka": "piala di belakang kepala",
+  "susunan": "penggaris usaha ke hasil, tiga mantra bertulisan Arab, jalan lurus dengan garis menyala, tiga irisan miring",
+  "penutup": "tangan memegang benih dan pohon",
+  "musik": "piano menanjak"
+ },
+ {
+  "sumber": "Klip53_Tulisan_Gak_Dikubur.mp4",
+  "hue": 187,
+  "kertas": "koran",
+  "bentuk": "sobek",
+  "huruf": "familjen-grotesk newsreader",
+  "transisi": "Raster + Dorong atas",
+  "pembuka": "wajah + pertanyaan",
+  "susunan": "lembar tulisan keluar dari makam, peta asli Maroko ke Cordoba, siluet patung terbuka, huruf beterbangan",
+  "penutup": "patung Ibnu Rusyd",
+  "musik": "gitar Andalusia + rebana"
+ },
+ {
+  "sumber": "Klip54_Mulai_dari_Nol.mp4",
+  "hue": 341,
+  "kertas": "krem",
+  "bentuk": "lengkung",
+  "huruf": "plus-jakarta-sans dm-serif-display",
+  "transisi": "Dorong atas + Raster + Kilat",
+  "pembuka": "wajah + pertanyaan",
+  "susunan": "mesin tik mengetik ucapan, amplop terbang ke gedung besar, cap diterima, kotak batas pecah",
+  "penutup": "pelari di garis start",
+  "musik": "petikan riang + tepuk"
  }
 ]
