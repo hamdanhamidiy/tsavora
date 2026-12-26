@@ -1,0 +1,160 @@
+{
+ "warna": "#E8357F",
+ "ke": "gambar",
+ "foto": [
+  {
+   "id": "tangan",
+   "pexels": 37459166,
+   "potong": true,
+   "garis": 7,
+   "pisah": 2,
+   "tepi": [
+    0,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "id": "jempol",
+   "pexels": 18148286,
+   "potong": true,
+   "tepi": [
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "jempol2",
+   "pexels": 9486675,
+   "potong": true,
+   "tepi": [
+    1,
+    1,
+    0,
+    1
+   ]
+  },
+  {
+   "id": "patung",
+   "pexels": 4997068,
+   "potong": true,
+   "tepi": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "terang": -10
+  },
+  {
+   "id": "apollo",
+   "pexels": 1887920,
+   "potong": true,
+   "terang": -10,
+   "garis": 6
+  },
+  {
+   "id": "tolong",
+   "pexels": 5368943,
+   "potong": true
+  },
+  {
+   "id": "tolongfoto",
+   "pexels": 5368943
+  },
+  {
+   "id": "timbang",
+   "pexels": 13208025,
+   "potong": true,
+   "garis": 6
+  },
+  {
+   "id": "stop",
+   "pexels": 9017588,
+   "potong": true,
+   "tepi": [
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "id": "map",
+   "pexels": 6538616,
+   "bw": false
+  },
+  {
+   "id": "mapcut",
+   "pexels": 6538616,
+   "potong": true,
+   "tepi": [
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "id": "pusing",
+   "pexels": 8872802
+  },
+  {
+   "id": "kotak",
+   "pexels": 7407375
+  },
+  {
+   "id": "malam",
+   "pexels": 8070525
+  },
+  {
+   "id": "kasur",
+   "pexels": 7341894
+  },
+  {
+   "id": "kantor",
+   "pexels": 8192004
+  },
+  {
+   "id": "laptop",
+   "pexels": 8374309
+  },
+  {
+   "id": "lelah",
+   "pexels": 7983348
+  },
+  {
+   "id": "kadofoto",
+   "pexels": 7358313
+  },
+  {
+   "id": "kadocut",
+   "pexels": 7358313,
+   "potong": true,
+   "tepi": [
+    0,
+    1,
+    0,
+    1
+   ]
+  },
+  {
+   "id": "kertas",
+   "pexels": 1587442,
+   "bw": true,
+   "remas": 7
+  },
+  {
+   "id": "genggam",
+   "pexels": 33115738
+  },
+  {
+   "id": "tolong2",
+   "pexels": 5368950,
+   "potong": true
+  }
+ ]
+}
