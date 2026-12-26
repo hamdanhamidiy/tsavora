@@ -1,0 +1,84 @@
+{
+ "warna": "#D2451E",
+ "foto": [
+  {
+   "id": "ujian",
+   "pexels": 7683777,
+   "potong": true,
+   "tepi": [
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "id": "panjat",
+   "pexels": 8728598,
+   "potong": true,
+   "tepi": [
+    0,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "id": "piala",
+   "pexels": 6250969,
+   "potong": true,
+   "tepi": [
+    1,
+    1,
+    0,
+    1
+   ]
+  },
+  {
+   "id": "benih",
+   "pexels": 12969371,
+   "potong": true,
+   "tepi": [
+    1,
+    1,
+    0,
+    1
+   ]
+  },
+  {
+   "id": "tunas",
+   "pexels": 19951274
+  },
+  {
+   "id": "pohon",
+   "pexels": 922610,
+   "potong": true
+  },
+  {
+   "id": "pohonf",
+   "pexels": 30234960
+  },
+  {
+   "id": "petir",
+   "pexels": 9837044
+  },
+  {
+   "id": "pasir",
+   "pexels": 5357088,
+   "potong": true,
+   "isi": true
+  },
+  {
+   "id": "jalan",
+   "pexels": 14477067
+  },
+  {
+   "id": "lurus",
+   "pexels": 2986515
+  },
+  {
+   "id": "tetes",
+   "pexels": 3836887
+  }
+ ]
+}

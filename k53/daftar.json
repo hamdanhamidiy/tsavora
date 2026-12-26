@@ -1,0 +1,78 @@
+{
+ "warna": "#0B7F8C",
+ "foto": [
+  {
+   "id": "pena",
+   "pexels": 7611748
+  },
+  {
+   "id": "nisan",
+   "pexels": 3643290,
+   "potong": true
+  },
+  {
+   "id": "nisanf",
+   "pexels": 3643290
+  },
+  {
+   "id": "tumpuk",
+   "pexels": 7034645,
+   "potong": true
+  },
+  {
+   "id": "kamera",
+   "pexels": 29864509,
+   "potong": true,
+   "tepi": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "terang": 24
+  },
+  {
+   "id": "patung",
+   "file": "../k53/mentah/averroes.jpg",
+   "sumber": "https://commons.wikimedia.org/wiki/File:Statue_of_Averroes_(C%C3%B3rdoba)_-_BAE09705.jpg (domain publik)",
+   "potong": true
+  },
+  {
+   "id": "patungf",
+   "file": "../k53/mentah/averroes.jpg",
+   "sumber": "sama dengan patung"
+  },
+  {
+   "id": "maroko",
+   "pexels": 3889785
+  },
+  {
+   "id": "gibraltar",
+   "pexels": 35525023
+  },
+  {
+   "id": "sevilla",
+   "pexels": 21918052
+  },
+  {
+   "id": "barcelona",
+   "pexels": 1452220
+  },
+  {
+   "id": "cordoba",
+   "pexels": 21915597
+  },
+  {
+   "id": "mezquita",
+   "pexels": 8198700
+  },
+  {
+   "id": "baca",
+   "pexels": 34427195
+  },
+  {
+   "id": "rak",
+   "pexels": 35082910
+  }
+ ]
+}
