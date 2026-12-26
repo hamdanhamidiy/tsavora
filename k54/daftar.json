@@ -1,0 +1,82 @@
+{
+ "warna": "#C4124B",
+ "foto": [
+  {
+   "id": "mesin",
+   "pexels": 102100,
+   "potong": true
+  },
+  {
+   "id": "naskah",
+   "pexels": 8382613,
+   "potong": true
+  },
+  {
+   "id": "gedung",
+   "pexels": 11117067,
+   "potong": true,
+   "tepi": [
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "id": "kecil",
+   "pexels": 33609651
+  },
+  {
+   "id": "kecilp",
+   "pexels": 39037954
+  },
+  {
+   "id": "malam",
+   "pexels": 7063745
+  },
+  {
+   "id": "bingung",
+   "pexels": 33715990,
+   "potong": true,
+   "tepi": [
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "id": "start",
+   "pexels": 12659357
+  },
+  {
+   "id": "startp",
+   "pexels": 12659357,
+   "potong": true
+  },
+  {
+   "id": "garis",
+   "pexels": 12659362
+  },
+  {
+   "id": "salam",
+   "pexels": 8847212,
+   "potong": true,
+   "tepi": [
+    0,
+    1,
+    0,
+    1
+   ]
+  },
+  {
+   "id": "tokobuku",
+   "pexels": 6344231
+  },
+  {
+   "id": "merpati",
+   "pexels": 19915968,
+   "potong": true
+  }
+ ]
+}
