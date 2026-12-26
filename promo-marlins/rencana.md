@@ -1,13 +1,17 @@
-# Promo Marlins Test, 60 dtk, 1920x1080, 60 fps
-Pesan: kamu bisa berlatih menjawab tamu dalam bahasa Inggris sebelum naik kapal.
-Pemeran: kartu kunci 8042 -> layar laptop -> kartu soal -> kartu paket -> (panel skor) sertifikat -> kartu kunci yang membuka pintu ke laut -> tombol.
+# Marlins Test, versi 2
 
-| dtk | terlihat | sebab |
+Pesan: latihan tes bahasa Inggris kapal, dari soal sampai sertifikat, bisa dimulai gratis.
+Pengikat: gradasi biru di balik kaca bergaris, bergerak di hampir semua adegan. Gelap dan terang berganti tegas.
+Pemeran: kartu kunci > jendela situs > kartu soal > kartu paket > sertifikat > kartu kunci > laut.
+
+| Detik | Yang terlihat | Sambungan |
 |---|---|---|
-| 0-5,8 | pintu 8042, balon tanya tamu, kartu ditempel, lampu merah | belum siap |
-| 5,8-13,2 | kartu menutup layar lalu menjadi laptop, berhenti di halaman depan | kartu maju |
-| 13,2-24,4 | layar lepas menjadi tumpukan lima kartu soal | kartu depan turun |
-| 24,4-32,4 | soal 1 ditekan, kartu berbalik ke pembahasan | klik |
-| 32,4-41,2 | menjadi kartu paket, sepuluh paket, lima departemen maju | disebut narasi |
-| 41,2-52,8 | skor ke 78, sertifikat, halaman cek | selesai tes |
-| 52,8-60 | sertifikat menjadi kartu kunci, lampu hijau, pintu terbuka ke laut | lulus |
+| 0-6 | kabin gelap, bingkai pintu menyala, tamu bertanya, kartu ditolak (merah) | kartu terbang menembus kamera |
+| 6-13 | "Kenalkan", nama, alamat terketik di pil, pil menjadi halaman depan | jendela ditelan gelap |
+| 13-15 | partikel berkumpul menjadi 60 | terang tumbuh dari tengah |
+| 15-24 | daftar lima bagian dengan titik penunjuk, isi kartu bergulir | titik penunjuk memenuhi layar |
+| 24-32 | jawaban diklik, kartu dibalik, pembahasan distabilo | kartu mengecil, bingkai bersarang |
+| 32-41 | sepuluh paket mengitari angka, lima posisi disebut satu per satu | gelap tumbuh dari tengah |
+| 41-50 | angka bergulir ke 78, cincin, B2, kartu dibalik jadi sertifikat, QR dipindai | halaman cek tumbuh dari QR |
+| 50-53 | klik cek, centang hijau, Terdaftar | bidang biru, kartu kunci |
+| 53-60 | kartu diterima (hijau), pintu terbuka ke laut, penutup | selesai |
