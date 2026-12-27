@@ -1,0 +1,7 @@
+{
+ "judul": "contoh", "w": 1920, "h": 1080, "fps": 60, "dur": 6, "bpm": 120,
+ "huruf": [],
+ "musik": {"gaya": "cerah", "kunci": 0, "drum": 4, "akhir": 10},
+ "narasi": [],
+ "sfx": [{"k": 2, "s": "duk"}]
+}

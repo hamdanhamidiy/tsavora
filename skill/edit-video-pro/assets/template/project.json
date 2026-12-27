@@ -1,0 +1,13 @@
+{
+  "judul": "Contoh",
+  "w": 1080, "h": 1920, "fps": 60,
+  "src": "",
+  "clips": [],
+  "extra": [],
+  "dur": 11,
+  "tail": 0,
+  "wall": false,
+  "grade": {"gamma": 0.9, "gain": 1.13, "lift": -0.018, "sat": 1.14},
+  "tema": {"gelap": "#070A0B", "terang": "#F7F6F1", "aksen": "#FFE271", "bahaya": "#F2281D", "aman": "#19B26B"},
+  "audio": {"music": "synth", "sfx": [{"t": 0.85, "k": "boom"}, {"t": 2.4, "k": "cahaya"}, {"t": 3.1, "k": "boom"}, {"t": 4.0, "k": "lonceng"}, {"t": 5.0, "k": "whoosh"}, {"t": 7.4, "k": "cahaya"}, {"t": 8.4, "k": "pop"}, {"t": 9.5, "k": "kilau"}], "lufs": -14}
+}
