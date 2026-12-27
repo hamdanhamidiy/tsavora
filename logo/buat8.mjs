@@ -1,0 +1,27 @@
+// Empat gabungan huruf T (60) dan totol bulat (63 lama), 66-69. node buat8.mjs -> svg/, png/, lembar8.png
+import {createRequire} from 'module'; import fs from 'fs';
+const {chromium} = createRequire('/opt/node22/lib/node_modules/')('playwright');
+const K = '#FFF1DC', B = '#A8683A', T = '#2A170D', M = '#F0B377', A = '#D98A45';
+const bul = (x, y, r, c = K) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`, isi = (d, c = K, x = '') => `<path d="${d}" fill="${c}"${x}/>`;
+const grs = (d, c, w, x = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${x}/>`;
+const grad = (id, x1, y1, x2, y2, ...S) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${S.map(([o, c, a = 1]) => `<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient>`;
+const TAU = Math.PI * 2, f = (v) => v.toFixed(1);
+// potongan lingkaran: poligon cembung dipotong garis, sudutnya dibulatkan garis tepi setebal 2q
+const bundar = (R, x = 256, y = 256) => Array.from({length: 180}, (_, k) => [x + R * Math.cos(k / 180 * TAU), y + R * Math.sin(k / 180 * TAU)]);
+const iris = (P, ...G) => { for (const [x, y, sudut] of G) { const nx = Math.cos(sudut * TAU / 360), ny = Math.sin(sudut * TAU / 360), g = (p) => (p[0] - x) * nx + (p[1] - y) * ny, Q = []; P.forEach((p, k) => { const n = P[(k + 1) % P.length], u = g(p), v = g(n); if (u <= 0) Q.push(p); if (u * v < 0) { const t = u / (u - v); Q.push([p[0] + (n[0] - p[0]) * t, p[1] + (n[1] - p[1]) * t]); } }); P = Q; } return P; };
+const keping = (P, c, q = 12) => `<path d="M${P.map((p) => p.map(f).join(' ')).join('L')}Z" fill="${c}" stroke="${c}" stroke-width="${2 * q}" stroke-linejoin="round"/>`;
+const q = 12, R = 164 - q; // tiap garis iris digeser q supaya pas setelah dibulatkan
+const KIRI = 180, KANAN = 0, ATAS = 270, BAWAH = 90; // sisi yang dibuang
+const L = [
+  ['66-t-rongga', 'T Rongga', 'Kulit jerapah, dan celahnya huruf T', '#FFFAF3', `<g transform="rotate(-6 256 256)">${keping(iris(bundar(R), [0, 182 - q, BAWAH]), '#8A4B24')}${keping(iris(bundar(R), [0, 250 + q, ATAS], [224 - q, 0, KANAN]), '#8A4B24')}${keping(iris(bundar(R), [0, 250 + q, ATAS], [284 + q, 0, KIRI]), '#8A4B24')}${bul(384, 216, 23, '#E08A3E')}</g>`],
+  ['67-t-mosaik', 'T Mosaik', 'Lima totol, yang tengah huruf T', '#F6E9D7', `<g transform="rotate(-6 256 256)">${keping(iris(bundar(R), [0, 160 - q, BAWAH]), '#C98A4F')}${keping(iris(bundar(R), [0, 272 + q, ATAS], [200 - q, 0, KANAN]), '#C98A4F')}${keping(iris(bundar(R), [0, 272 + q, ATAS], [312 + q, 0, KIRI]), '#C98A4F')}${keping(iris(bundar(R), [0, 272 + q, ATAS], [212 + q, 0, KIRI], [300 - q, 0, KANAN]), T)}${isi('M126 172H336A44 44 0 0 0 336 260H104Q92 260 92 248Q94 212 112 182Q117 172 126 172Z', T)}${bul(371, 216, 39, '#E9772A')}</g>`],
+  ['68-t-totol', 'T Totol', 'Huruf T yang kulitnya belang jerapah', '#B9703D', `<g transform="translate(0 2)">${keping(iris([...bundar(62 - 10, 162, 178)].map(([x, y]) => [x > 162 ? x + 80 : x, y]), [222 - 10, 178, 14]), K, 10)}${isi('M250 116H322A62 62 0 0 0 322 240H232Q219 240 222 227L241 124Q243 116 250 116Z')}${bul(348, 178, 50, T)}${keping(iris([[210, 272], [302, 272], [302, 440], [210, 440]], [256, 336 - 10, 104]), K, 10)}${keping(iris([...bundar(46, 256, 366)].map(([x, y]) => [x, y < 366 ? y - 60 : y]), [256, 350 + 10, -76]), K, 10)}</g>`],
+  ['69-t-senja', 'T Senja', 'T Rongga yang tegak, dengan cahaya senja', '#1B0E08', `<defs>${grad('z', 130, 100, 370, 420, [0, '#FFD9A8'], [.5, '#DB8B47'], [1, '#8A4722'])}</defs>${keping(iris(bundar(R), [0, 176 - q, BAWAH]), 'url(#z)')}${keping(iris(bundar(R), [0, 252 + q, ATAS], [220 - q, 0, KANAN]), 'url(#z)')}${keping(iris(bundar(R), [0, 252 + q, ATAS], [292 + q, 0, KIRI]), 'url(#z)')}${bul(384, 214, 26, '#FFF6E8')}`],
+];
+const svg = (l, bg = true) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">${bg ? `<rect width="512" height="512" fill="${l[3]}"/>` : ''}${l[4]}</svg>`;
+const b = await chromium.launch(), pg = await b.newPage({viewport: {width: 1080, height: 1080}});
+for (const l of L) { fs.writeFileSync(`svg/${l[0]}.svg`, svg(l)); fs.writeFileSync(`svg/${l[0]}-tanpa-latar.svg`, svg(l, false)); await pg.setContent(`<style>*{margin:0}svg{display:block;width:1080px;height:1080px}</style>${svg(l)}`); await pg.screenshot({path: `png/${l[0]}.png`}); }
+const uri = (f, m) => `data:${m};base64,${fs.readFileSync(f).toString('base64')}`;
+await pg.setViewportSize({width: 1080, height: 1130});
+await pg.setContent(`<style>@font-face{font-family:H;src:url(${uri('huruf.woff2', 'font/woff2')});font-weight:100 900}*{margin:0;box-sizing:border-box}body{width:1080px;background:#fff;font-family:H;color:#111;padding:60px 56px;display:grid;grid-template-columns:1fr 1fr;gap:0 48px}.r{height:516px}img{border-radius:50%;display:block}.a{display:flex;align-items:flex-end;gap:22px}h2{font-size:48px;font-weight:700;letter-spacing:-.035em;line-height:1;margin-top:26px}p{font-size:29px;line-height:1.28;color:#555;margin-top:12px;text-wrap:balance}</style>${L.map((l) => { const u = uri(`png/${l[0]}.png`, 'image/png'); return `<div class=r><div class=a><img src="${u}" width=300 height=300><img src="${u}" width=76 height=76><img src="${u}" width=40 height=40></div><h2>${l[0].split('-')[0]}. ${l[1]}</h2><p>${l[2].replace(/</g, '&lt;')}</p></div>`; }).join('')}`);
+await pg.evaluate(() => document.fonts.ready); await pg.screenshot({path: 'lembar8.png'}); await b.close();
