@@ -1,0 +1,29 @@
+// Sepuluh lambang ringkas turunan Saklar (56-65). node buat7.mjs -> svg/, png/, lembar7.png
+import {createRequire} from 'module'; import fs from 'fs';
+const {chromium} = createRequire('/opt/node22/lib/node_modules/')('playwright');
+const K = '#FFF1DC', B = '#A8683A', T = '#2A170D', M = '#F0B377', A = '#D98A45';
+const bul = (x, y, r, c = K) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`, isi = (d, c = K, x = '') => `<path d="${d}" fill="${c}"${x}/>`;
+const grs = (d, c, w, x = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${x}/>`;
+const grad = (id, x1, y1, x2, y2, ...S) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${S.map(([o, c, a = 1]) => `<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient>`;
+const TAU = Math.PI * 2, f = (v) => v.toFixed(1);
+const sudut = (r, a) => `${f(256 + r * Math.sin(a * TAU / 360))} ${f(284 - r * Math.cos(a * TAU / 360))}`;
+const P1 = [186, 146], P2 = [186, 366], P3 = [376, 256], pita = (a, b, id) => grs(`M${a}L${b}`, `url(#${id})`, 88);
+const L = [
+  ['56-inti', 'Inti', 'Saklar lo, disaring sampai tinggal intinya', T, `<g transform="translate(0 -4)">${isi('M156 206H330A80 80 0 0 0 330 366H156A80 80 0 0 1 156 206Z', A)}${bul(348, 286, 66)}${bul(314, 172, 21)}${bul(382, 172, 21)}</g>`],
+  ['57-jeda', 'Jeda', 'Tanduk = tombol jeda. Bikin berhenti scroll', '#F6E9D7', `<defs>${grad('j', 150, 210, 370, 430, [0, '#C77B43'], [1, '#5A2C14'])}</defs>${isi('M116 262H396V270A140 140 0 0 1 116 270Z', 'url(#j)')}${isi('M152 122A34 34 0 0 1 220 122V240H152ZM292 122A34 34 0 0 1 360 122V240H292Z', T)}`],
+  ['58-tunas', 'Tunas', 'Dua tanduk tumbuh dari satu titik', '#1B0E08', `<defs>${grad('u', 150, 100, 270, 320, [0, '#FFE9CC'], [1, A])}${grad('v', 362, 100, 242, 320, [0, M], [1, '#8A4B24'])}</defs>${isi('M246 316C150 296 116 204 150 96C226 128 262 212 246 316Z', 'url(#u)')}${isi('M266 316C362 296 396 204 362 96C286 128 250 212 266 316Z', 'url(#v)')}${bul(256, 380, 42)}`],
+  ['59-nyala', 'Nyala', 'Tombol power yang bertanduk', '#FFFAF3', `${grs(`M${sudut(124, 50)}A124 124 0 1 1 ${sudut(124, -50)}`, T, 46)}${grs('M230 122V226M282 122V226', '#C4733A', 30)}`],
+  ['60-huruf-t', 'Huruf T', 'T untuk Tsavora, palangnya saklar', '#B9703D', `${isi('M158 116H318A62 62 0 0 0 318 240H158A62 62 0 0 1 158 116Z')}${bul(342, 178, 50, T)}${isi('M200 262H312V360A56 56 0 0 1 200 360Z')}`],
+  ['61-savana', 'Savana', 'Matahari Tsavo, pantulannya tumpukan klip', '#F8EEDF', `<defs>${grad('k', 256, 104, 256, 262, [0, '#E9A661'], [1, '#B4622B'])}</defs>${isi('M122 246A134 134 0 0 1 390 246Z', 'url(#k)')}${[[268, 134, '#A8683A'], [324, 96, '#7A431F'], [380, 54, T]].map(([y, r, c]) => `<rect x="${256 - r}" y="${y}" width="${2 * r}" height="36" rx="18" fill="${c}"/>`).join('')}`],
+  ['62-putar', 'Putar', 'Tombol play dari tiga pita yang saling menindih', '#22120A', `<defs>${grad('p1', ...P1, ...P2, [0, '#6B3418'], [.75, M], [1, K])}${grad('p2', ...P2, ...P3, [0, '#6B3418'], [.75, A], [1, M])}${grad('p3', ...P3, ...P1, [0, '#4A2411'], [.75, '#C4733A'], [1, A])}<clipPath id="pc"><circle cx="${P1[0]}" cy="${P1[1]}" r="112"/></clipPath></defs>${pita(P3, P1, 'p3')}${pita(P2, P3, 'p2')}${pita(P1, P2, 'p1')}<g clip-path="url(#pc)">${pita(P3, P1, 'p3')}</g>`],
+  ['63-totol', 'Totol', 'Empat totol, satu yang menyala', '#FFFAF3', `${[[126, 126, '#6B3B1C'], [126, 266, '#A8683A'], [266, 266, '#6B3B1C']].map(([x, y, c]) => `<rect x="${x}" y="${y}" width="120" height="120" rx="38" fill="${c}"/>`).join('')}${bul(326, 186, 60, '#E8994F')}`],
+  ['64-klip', 'Klip', 'Satu garis: penjepit, saklar, dan klip video', '#D98A45', `${grs('M322 256H186A46 46 0 0 0 186 348H322A92 92 0 0 0 322 164H186', K, 40)}${bul(322, 256, 38)}`],
+  ['65-jejak', 'Jejak', 'Bola yang digeser, cahayanya tertinggal', '#1B0E08', `<defs>${grad('e', 96, 0, 416, 0, [0, '#8A4B24', 0], [.55, '#D98A45', .85], [1, '#FFD9A8'])}</defs><g transform="rotate(-45 256 256)"><rect x="82" y="182" width="348" height="148" rx="74" fill="url(#e)"/>${bul(356, 256, 74, '#FFF6E8')}</g>`],
+];
+const svg = (l, bg = true) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">${bg ? `<rect width="512" height="512" fill="${l[3]}"/>` : ''}${l[4]}</svg>`;
+const b = await chromium.launch(), pg = await b.newPage({viewport: {width: 1080, height: 1080}});
+for (const l of L) { fs.writeFileSync(`svg/${l[0]}.svg`, svg(l)); fs.writeFileSync(`svg/${l[0]}-tanpa-latar.svg`, svg(l, false)); await pg.setContent(`<style>*{margin:0}svg{display:block;width:1080px;height:1080px}</style>${svg(l)}`); await pg.screenshot({path: `png/${l[0]}.png`}); }
+const uri = (f, m) => `data:${m};base64,${fs.readFileSync(f).toString('base64')}`;
+await pg.setViewportSize({width: 1080, height: 2700});
+await pg.setContent(`<style>@font-face{font-family:H;src:url(${uri('huruf.woff2', 'font/woff2')});font-weight:100 900}*{margin:0;box-sizing:border-box}body{width:1080px;background:#fff;font-family:H;color:#111;padding:60px 56px;display:grid;grid-template-columns:1fr 1fr;gap:0 48px}.r{height:516px}img{border-radius:50%;display:block}.a{display:flex;align-items:flex-end;gap:22px}h2{font-size:48px;font-weight:700;letter-spacing:-.035em;line-height:1;margin-top:26px}p{font-size:29px;line-height:1.28;color:#555;margin-top:12px;text-wrap:balance}</style>${L.map((l) => { const u = uri(`png/${l[0]}.png`, 'image/png'); return `<div class=r><div class=a><img src="${u}" width=300 height=300><img src="${u}" width=76 height=76><img src="${u}" width=40 height=40></div><h2>${l[0].split('-')[0]}. ${l[1]}</h2><p>${l[2].replace(/</g, '&lt;')}</p></div>`; }).join('')}`);
+await pg.evaluate(() => document.fonts.ready); await pg.screenshot({path: 'lembar7.png'}); await b.close();
