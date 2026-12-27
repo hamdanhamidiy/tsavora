@@ -1,0 +1,3 @@
+{"judul": "pembuka-saklar", "w": 1080, "h": 1920, "fps": 60, "dur": 3.2, "bpm": 120, "huruf": ["Outfit"],
+ "musik": {"gaya": "hangat", "kunci": 0, "drum": 2, "akhir": 4}, "narasi": [],
+ "sfx": [{"t": 0.08, "s": "pop", "g": 0.7}, {"t": 0.76, "s": "sapu"}, {"t": 0.9, "s": "klik", "g": 1.4}, {"t": 0.92, "s": "duk"}, {"t": 0.98, "s": "pop", "n": 79}, {"t": 1.08, "s": "pop", "n": 83}, {"t": 1.5, "s": "kilau", "jml": 4}, {"t": 2.4, "s": "detak", "g": 0.6}]}
