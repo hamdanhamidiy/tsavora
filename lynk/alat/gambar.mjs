@@ -14,8 +14,8 @@ const produk = (id, nama, ket, sorot) => `<div class="p">${sorot ? karya(id).rep
 
 const daftar = [
   ['profil', 1080, 1080, `<div class="t" style="background:#F6E9D7"><div style="width:600px">${lambang('#2A170D', '#E9772A')}</div></div>`],
-  ['sampul', 1500, 500, `<div class="t" style="background:#E9772A;justify-content:space-between;padding:0 130px">
-    <div class="j">Skill Claude<br>untuk video<br>dan web</div><div style="width:330px">${lambang('#FFF1DC', '#2A170D')}</div></div>`],
+  ['sampul', 1200, 628, `<div class="t" style="background:#E9772A;justify-content:space-between;padding:0 96px">
+    <div class="j">Skill Claude<br>untuk video<br>dan web</div><div style="width:356px">${lambang('#FFF1DC', '#2A170D')}</div></div>`],
   ['edit-video-pro', 1080, 1080, produk('edit-video-pro', 'Edit Video Pro', 'Skill Claude', '-95 0 790 600')],
   ['motion-grafik', 1080, 1080, produk('motion-grafik', 'Motion Grafik', 'Skill Claude')],
   ['uiux-web', 1080, 1080, produk('uiux-web', 'UI/UX Web', 'Skill Claude')],
@@ -30,7 +30,7 @@ for (const [nama, w, h, isi] of daftar) {
   await p.setContent(`<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..800&display=swap"><style>
     *{box-sizing:border-box;margin:0}body{width:${w}px;height:${h}px;overflow:hidden;font-family:Outfit;color:#2A170D}svg{display:block}
     .t{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
-    .j{font-size:112px;font-weight:700;line-height:1;letter-spacing:-.03em}
+    .j{font-size:104px;font-weight:700;line-height:1;letter-spacing:-.03em}
     .p{width:1080px;height:1080px;background:#FFF1DC}.p .karya{width:1080px;height:820px;background:#2A170D}
     .b{height:260px;padding:0 64px;display:flex;flex-direction:column;justify-content:center;gap:8px}
     .b b{font-size:108px;line-height:1;letter-spacing:-.035em;font-weight:700}.b span{font-size:46px;font-weight:500}
