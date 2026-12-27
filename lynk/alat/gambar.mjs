@@ -16,6 +16,11 @@ const daftar = [
   ['profil', 1080, 1080, `<div class="t" style="background:#F6E9D7"><div style="width:600px">${lambang('#2A170D', '#E9772A')}</div></div>`],
   ['sampul', 1200, 628, `<div class="t" style="background:#E9772A;justify-content:space-between;padding:0 96px">
     <div class="j">Skill Claude<br>untuk video<br>dan web</div><div style="width:356px">${lambang('#FFF1DC', '#2A170D')}</div></div>`],
+  ['latar', 1080, 2160, `<svg viewBox="0 0 1080 2160" width="1080" height="2160"><rect width="1080" height="2160" fill="#F6E9D7"/>
+    <circle cx="640" cy="1490" r="215" fill="#F3B98A"/>
+    <path d="M-60 1560C400 1590 640 1790 640 2160L-60 2160Z" fill="#EBCBA4"/>
+    <path d="M1140 1470C700 1510 430 1760 430 2160L1140 2160Z" fill="#E3B887"/>
+    <path d="M-60 1900C260 1910 470 2010 500 2160L-60 2160Z" fill="#DBA66E"/></svg>`],
   ['edit-video-pro', 1080, 1080, produk('edit-video-pro', 'Edit Video Pro', 'Skill Claude', '-95 0 790 600')],
   ['motion-grafik', 1080, 1080, produk('motion-grafik', 'Motion Grafik', 'Skill Claude')],
   ['uiux-web', 1080, 1080, produk('uiux-web', 'UI/UX Web', 'Skill Claude')],
@@ -36,7 +41,7 @@ for (const [nama, w, h, isi] of daftar) {
     .b b{font-size:108px;line-height:1;letter-spacing:-.035em;font-weight:700}.b span{font-size:46px;font-weight:500}
   </style>${defs}${isi}`, {waitUntil: 'networkidle'});
   await p.evaluate(() => document.fonts.ready);
-  if (!await p.evaluate(() => document.fonts.check('700 40px Outfit') && [...document.fonts].some((f) => f.status === 'loaded')) && nama !== 'profil') throw new Error('Huruf Outfit gagal dimuat');
+  if (!await p.evaluate(() => document.fonts.check('700 40px Outfit') && [...document.fonts].some((f) => f.status === 'loaded')) && !['profil', 'latar'].includes(nama)) throw new Error('Huruf Outfit gagal dimuat');
   await p.screenshot({path: `${akar}/gambar/${nama}.png`});
   await p.close();
 }

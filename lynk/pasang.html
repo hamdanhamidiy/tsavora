@@ -49,7 +49,7 @@ button.ya{background:var(--oranye);color:var(--tua)}
 <header><div class="isi">
 <h1>Pasang Tsavora di Lynk</h1>
 <p>Buka lynk.id di tab lain, masuk ke tab My Link In Bio, lalu salin isi di bawah satu per satu. Nama menu dan ukuran gambar di Lynk bisa sedikit berbeda.</p>
-<div class="maju"><i id="bar"></i></div><p class="hitung" id="hitung">0 dari 7 langkah selesai</p>
+<div class="maju"><i id="bar"></i></div><p class="hitung" id="hitung">0 dari 8 langkah selesai</p>
 </div></header>
 <main class="isi" id="daftar"></main>
 
@@ -61,8 +61,9 @@ const LANGKAH = [
   {id: 'profil', judul: 'Profil', cara: 'Buka halaman Appearance. Unggah foto profil, lalu tempel bio di kolom About.', gambar: ['profil.png', 'Foto profil, 1080 x 1080'], isi: [
     ['Nama', 'Tsavora Studio'],
     ['About', 'Skill Claude untuk edit video, motion graphic, dan web. Terbuka untuk proyek remote.']]},
-  {id: 'tampilan', judul: 'Tampilan', cara: 'Masih di Appearance: biarkan Layout di Classic, unggah banner, lalu isi warna kalau pilihannya terbuka di akun gratis. Ketuk kotak untuk menyalin kodenya. Huruf: Outfit, atau Poppins kalau Outfit tidak ada.', gambar: ['sampul.png', 'Banner, 1200 x 628. Tekan lama untuk menyimpan, lalu ketuk Crop & Submit di Lynk.', 'lebar'], warna: [
-    ['Latar', '#F6E9D7', '#2A170D'], ['Teks', '#2A170D', '#FFF1DC'], ['Tombol', '#E9772A', '#2A170D'], ['Teks tombol', '#2A170D', '#FFF1DC']]},
+  {id: 'tampilan', judul: 'Banner', cara: 'Masih di Appearance: biarkan Layout di Classic, lalu unggah banner ini.', gambar: ['sampul.png', 'Banner, 1200 x 628. Tekan lama untuk menyimpan, lalu ketuk Crop & Submit di Lynk.', 'lebar']},
+  {id: 'latar', judul: 'Latar dan tombol', cara: 'Di bagian Background, ketuk Upload Image. Kalau tidak bisa, pilih Flat Color dan tempel kode Latar. Ketuk kotak warna untuk menyalin kodenya.', gambar: ['latar.png', 'Gambar latar, 1080 x 2160'], warna: [
+    ['Latar', '#F6E9D7', '#2A170D'], ['Tombol', '#E9772A', '#2A170D'], ['Teks tombol', '#2A170D', '#FFF1DC'], ['Teks', '#2A170D', '#FFF1DC']]},
   {id: 'video', judul: 'Produk: Edit Video Pro', cara: 'Di tab My Link In Bio, ketuk Add new block, lalu pilih Digital Product. Unggah edit-video-pro.zip sebagai file produknya. Kalau ZIP ditolak, simpan di Google Drive dengan akses "Siapa saja yang memiliki link", lalu tempel tautannya.', gambar: ['edit-video-pro.png', 'Gambar produk'], isi: [
     ['Nama produk', 'Edit Video Pro, Skill Claude'], ['Harga', '59000'],
     ['Deskripsi', 'Kirim rekaman mentah ke Claude, terima reel atau TikTok yang sudah dipotong, diberi teks, dan dirapikan suaranya.\n\nYang Anda dapat:\n- Transkrip otomatis, teks muncul pas dengan ucapan\n- Lima gaya: editorial, panggung, kolase, meja digital, sinematik\n- Kolase foto, adegan 3D, transisi, dan efek suara\n- Hasil 1080p dan 4K, diperiksa sebelum dikirim\n\nYang diperlukan: akun Claude dengan fitur Code execution and file creation. Render video memakai kuota lebih banyak daripada chat biasa.\n\nFormat: 1 file ZIP. Petunjuk berbahasa Indonesia. Bukan produk resmi Anthropic.'],
