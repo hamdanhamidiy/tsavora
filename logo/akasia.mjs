@@ -1,9 +1,10 @@
 // Paket logo Akasia. python3 akasia.py && node akasia.mjs -> akasia/
 import {createRequire} from 'module'; import fs from 'fs';
 const {chromium} = createRequire('/opt/node22/lib/node_modules/')('playwright');
+const bulat = (x, y, r, c) => `<path d="M${Array.from({length: 1440}, (_, i) => `${(x + r * Math.cos(i * Math.PI / 720)).toFixed(3)} ${(y + r * Math.sin(i * Math.PI / 720)).toFixed(3)}`).join('L')}Z" fill="${c}"/>`; // titik rapat: lingkaran bawaan Chrome terlihat bersegi di ukuran besar
 const B = JSON.parse(fs.readFileSync('akasia/bentuk.json')), [mx, my, mr] = B.matahari;
 const T = '#2A170D', K = '#FFF1DC', C = '#F6E9D7', O = '#E9772A';
-const tanda = (k, m) => `<path d="${B.keping.join('')}" fill="${k}"/><circle cx="${mx}" cy="${my}" r="${mr}" fill="${m}"/>`;
+const tanda = (k, m) => `<path d="${B.keping.join('')}" fill="${k}"/>${bulat(mx, my, mr, m)}`;
 const svg = (bg, isi, vb = '0 0 512 512', s = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}"${s}>${bg ? `<rect width="512" height="512" fill="${bg}"/>` : ''}${isi}</svg>`;
 const V = {'utama': [C, T, O], 'gelap': [T, K, O], 'oranye': [O, K, T], 'hitam-putih': ['#FFFFFF', '#000000', '#000000'], 'tanpa-latar-gelap': ['', T, O], 'tanpa-latar-terang': ['', K, O], 'tanpa-latar-putih': ['', '#FFFFFF', '#FFFFFF']};
 const b = await chromium.launch(), p = await b.newPage();
