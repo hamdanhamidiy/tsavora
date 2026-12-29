@@ -8,7 +8,7 @@ User sangat menyukai gaya ini dan memintanya jadi standar semua video, **dengan 
 2. Selang-seling: wajah pembicara, kolase penuh, kartu foto di belakang orang, satu adegan ramai (meja, tumpukan, kerumunan), wajah lagi.
 3. Teks mengikuti ucapan kata demi kata: kata sambung kecil, satu kata kunci besar, kata penutup di selotip.
 4. Satu warna utama diambil dari footage, satu warna selotip yang kontras.
-5. Transisi dan bunyi jatuh di kata, bukan di sela acak. Wajah minimal separuh durasi.
+5. Foto berpindah adegan lewat estafet (`transisi-mulus.md`): kartu jadi latar, latar jadi kartu. Transisi dan bunyi jatuh di kata, bukan di sela acak. Wajah minimal separuh durasi.
 6. Penutup mengulang satu foto kunci + judul + nama acara.
 
 ## Yang selalu diganti: jalankan peracik

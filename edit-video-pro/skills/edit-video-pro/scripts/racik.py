@@ -31,7 +31,7 @@ L=lambda h:.42 if 40<=h<=200 else .5
 utama=hx(hue,.82,L(hue)+.05 if kertas!='kraft' else .38);aksen=hx(a2,.95,.62 if not 215<=a2<=285 else .74)
 r={'sumber':nama,'hue':hue,'warna_dari':'footage' if hue in W else 'suasana','kertas':kertas,'bentuk':pilih('bentuk',['kotak','lingkaran','sobek','lengkung','belah','garis','kuas']),
  'huruf':pilih('huruf',['bawaan','archivo playfair-display','bricolage-grotesque instrument-serif','space-grotesk fraunces','sora lora','familjen-grotesk newsreader','unbounded cormorant-garamond']),
- 'transisi':pilih('transisi',['Blok + potong bersih','Raster + Dorong kiri','Batang + potong bersih','Dorong atas + Kilat','Raster + Blok','Leak aksen + Dorong kiri']),
+ 'transisi':pilih('transisi',['Estafet kartu jadi latar + Huruf','Estafet latar jadi kartu berbalik + Dorong kiri','Kisi menukik ke wajah + Estafet','Piksel di belakang orang + Estafet','Orbit kartu + Dorong atas','Estafet label jadi latar + Kisi','Estafet + Raster sebagai bumbu','Estafet + Batang sebagai bumbu']),
  'pembuka':pilih('pembuka',['strobo siluet','kolase penuh dengan pembicaranya di dalam','kartu foto berjatuhan lalu wajah','kata raksasa di belakang kepala','satu potongan foto besar + satu kata']),
  'susunan':pilih('susunan',['kolase utama, 2 kartu di belakang orang, 1 meja','kartu di belakang orang utama, 2 kolase','Bingkai dan KartuMiring berfoto utama, 1 kolase','kolase + potongan foto mengitari orang','meja di awal sebagai peta cerita, lalu kolase per gagasan']),
  'penutup':pilih('penutup',['potongan foto kunci + selotip','Bingkai mengecil','kartu Penutup cahaya','meja dilihat dari jauh','wajah pembicara jadi kolase']),

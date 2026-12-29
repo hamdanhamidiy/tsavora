@@ -1,6 +1,6 @@
 ---
 name: edit-video-pro
-description: "Edit atau buat video profesional sekelas studio dengan Remotion: reel, TikTok, Shorts, potongan podcast, iklan, promosi, video penjelasan. Berisi motion graphic, tipografi bergerak yang pas dengan suara, kamera dan transisi modern, adegan 3D, lima paket gaya modern (editorial, panggung, kolase, meja digital, sinematik), penajaman ke 4K, transkrip otomatis, pembersihan suara, efek suara, dan pemeriksa mutu. Pakai tiap kali user mengirim video atau rekaman untuk diedit, minta video dibuat lebih HD, lebih menarik, atau lebih modern, minta teks, caption, animasi, atau transisi pada video, minta meniru gaya video referensi, atau minta video baru dari ide atau naskah, walau skill ini tidak disebut."
+description: "Edit atau buat video profesional sekelas studio dengan Remotion: reel, TikTok, Shorts, potongan podcast, iklan, promosi, video penjelasan. Berisi motion graphic, tipografi bergerak yang pas dengan suara, kamera modern, transisi mulus antar-aset dengan kabur gerak sungguhan, adegan 3D, lima paket gaya modern (editorial, panggung, kolase, meja digital, sinematik), penajaman ke 4K, transkrip otomatis, pembersihan suara, efek suara, dan pemeriksa mutu. Pakai tiap kali user mengirim video atau rekaman untuk diedit, minta video dibuat lebih HD, lebih menarik, atau lebih modern, minta teks, caption, animasi, atau transisi pada video, minta meniru gaya video referensi, atau minta video baru dari ide atau naskah, walau skill ini tidak disebut."
 ---
 
 # Edit Video Pro
@@ -22,13 +22,13 @@ Tujuan: user cukup mengirim video atau satu kalimat ide, lalu menerima video jad
 | 6 | Tulis `src/Main.tsx` | bagian 4; `npx tsc -p .` harus bersih |
 | 7 | Suara | isi `sfx` di `project.json` (bagian 6), lalu `python3 $S/scripts/mix.py` |
 | 8 | Periksa **sebelum** render | `node cek.mjs` harus BERSIH, `node still.mjs 0.5 1.8 ...` lalu lihat `out/lihat.jpg` |
-| 9 | Render, gabung, QC | `node render.mjs --menit 9` (ulangi sampai `SELESAI RENDER`), `python3 $S/scripts/gabung.py`, `python3 $S/scripts/qc.py`, lihat `out/qc.jpg` |
+| 9 | Render, gabung, QC | `node render.mjs --menit 9` (ulangi sampai `SELESAI RENDER`), `python3 $S/scripts/gabung.py`, `python3 $S/scripts/qc.py`, lihat `out/qc.jpg`, lalu `python3 $S/scripts/mulus.py` harus MULUS |
 
 Langkah 2-3 dan 5 dilewati kalau tidak ada footage. Langkah 8 paling menghemat waktu: render ulang jauh lebih mahal daripada gambar diam.
 
 **Bertanya hanya kalau topik atau bahannya tidak diketahui**, satu kali. Gaya, warna, durasi, dan urutan diputuskan sendiri. Di awal, sebut rencananya dalam 2-3 baris lalu langsung kerjakan.
 
-**Kalau user memberi video referensi:** jalankan `analisis.py` pada tiap referensi dan catat tata bahasanya: ukuran dan jenis huruf, cara kata muncul, jenis transisi, panjang adegan, warna, efek. Ambil *cara kerjanya*, bukan logo, karakter, musik, atau potongan videonya. Pakai yang cocok dengan isi, buang sisanya.
+**Kalau user memberi video referensi:** jalankan `analisis.py` pada tiap referensi dan catat tata bahasanya: ukuran dan jenis huruf, cara kata muncul, jenis transisi (ukur dengan `mulus.py referensi.mp4`), panjang adegan, warna, efek. Ambil *cara kerjanya*, bukan logo, karakter, musik, atau potongan videonya. Pakai yang cocok dengan isi, buang sisanya.
 
 ## 2. Default
 
@@ -74,7 +74,7 @@ Gambar, teks, dan suara membaca file yang sama, jadi bibir, caption, dan efek se
 
 ## 4. Menulis `src/Main.tsx`
 
-**Mulai dari `references/konsep-utama.md`: ini gaya yang disetujui user untuk semua video.** Jalankan `scripts/racik.py` supaya tampilannya berbeda dari video sebelumnya. Lalu baca `references/gaya-modern.md` untuk paket dan komponen, lalu `references/komponen.md` untuk komponen dasar dan `references/gaya.md` untuk huruf, warna, dan suara. Sebelum menulis kode, tetapkan rencana 4 baris: paket, dua warna, foto dan adegan khas dari isi videonya, urutan transisi. Pilih yang berbeda dari video user sebelumnya. Pola dasarnya:
+**Mulai dari `references/konsep-utama.md`: ini gaya yang disetujui user untuk semua video.** Jalankan `scripts/racik.py` supaya tampilannya berbeda dari video sebelumnya. **Lalu baca `references/transisi-mulus.md` dan buat tabel estafet: satu baris per sambungan adegan.** Lalu baca `references/gaya-modern.md` untuk paket dan komponen, lalu `references/komponen.md` untuk komponen dasar dan `references/gaya.md` untuk huruf, warna, dan suara. Sebelum menulis kode, tetapkan rencana 4 baris: paket, dua warna, foto dan adegan khas dari isi videonya, urutan transisi. Pilih yang berbeda dari video user sebelumnya. Pola dasarnya:
 
 ```tsx
 import {Ad, CLIPS, Kanvas, Leak, Susun, T, W} from './kit';
@@ -121,17 +121,17 @@ Pilih adegan dari **arti kalimatnya**, bukan bergiliran:
 | Mimpi besar, puncak emosi | `Panggung` + `Timbul` |
 | Penutup | `Penutup` |
 
-`Rentang` sampai `Timbul` ada di `./modern`.
+`Rentang` sampai `Timbul` ada di `./modern`. Penyambung antar-adegan (`Estafet`, `Kisi`, `Piksel`, `Orbit`, `Huruf`) ada di `./mulus`.
 
 Kalau tidak ada yang pas, **tulis adegan baru** dari alat di `kit.tsx`. Satu atau dua adegan khas yang dibuat khusus untuk isi videonya membuat hasil tidak terasa seperti template. **Bahan visual utama adalah foto asli yang mewakili kalimatnya**: baca `references/foto-asli.md`, buat tabel kalimat -> foto -> gerak, cari dan potong fotonya dengan `scripts/foto.py`. Pakai 10-18 foto untuk video 30-60 detik tanpa menunggu diminta. Benda 3D yang bercerita (`references/tiga-dimensi.md`) dipakai kalau user memintanya.
 
 ## 5. Yang membedakan hasil profesional
 
-1. **Satu hal bergerak pada satu waktu.** Saat teks masuk, kamera pelan. Saat kamera menghentak, teks diam.
+1. **Satu pusat perhatian pada satu waktu.** Saat teks masuk, kamera pelan. Saat kamera menghentak, teks diam. Di estafet beberapa benda boleh bergerak, asal satu benda jelas memimpin.
 2. **Adegan berganti tiap 1,5-4 detik**, mengikuti kalimat. Jangan memotong di tengah kata.
 3. **Kontras ukuran**: kata sambung kecil (62-92), kata kunci besar (164-312). Maksimal satu kata menyala per layar.
 4. **Teks tidak pernah menutup wajah.** Atas kepala atau dada ke bawah. Cek dengan mata di `out/lihat.jpg`, pemeriksa otomatis tidak mengenali wajah.
-5. **Transisi besar (kilatan, dorong, siluet) hanya di pergantian gagasan**, sekitar 1 dari 3 sambungan. Sisanya potong bersih.
+5. **Aset saling menyambung, bukan saling mengganti.** Tiap pindah adegan memakai estafet: benda di adegan lama menjadi adegan baru, dengan kabur gerak sungguhan, dan yang pergi bertindihan dengan yang datang. Potong bersih hanya untuk membuang jeda pada orang yang sama. Ini gaya transisi yang diminta user: `references/transisi-mulus.md`.
 6. **Tiap gerakan besar punya bunyi**, dan suara orang selalu paling depan.
 7. **Jeda itu alat.** Setelah kalimat lucu atau berat, beri 0,3-0,5 detik.
 
