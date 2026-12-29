@@ -1,0 +1,29 @@
+[
+ {
+  "nama": "Plus Jakarta Sans",
+  "file": "plus-jakarta-sans-latin-wght-normal.woff2",
+  "w": "200 800"
+ },
+ {
+  "nama": "Plus Jakarta Sans",
+  "file": "plus-jakarta-sans-latin-wght-italic.woff2",
+  "w": "200 800",
+  "gaya": "italic"
+ },
+ {
+  "nama": "Outfit",
+  "file": "outfit-latin-wght-normal.woff2",
+  "w": "100 900"
+ },
+ {
+  "nama": "Fraunces",
+  "file": "fraunces-latin-wght-normal.woff2",
+  "w": "100 900"
+ },
+ {
+  "nama": "Fraunces",
+  "file": "fraunces-latin-wght-italic.woff2",
+  "w": "100 900",
+  "gaya": "italic"
+ }
+]
