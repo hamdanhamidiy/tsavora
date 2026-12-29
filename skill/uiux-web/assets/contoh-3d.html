@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Akar Pagi, jamu segar dalam botol kaca</title>
+<meta name="description" content="Contoh web 3D dari skill uiux-web: tiga rasa jamu, satu botol, semua benda dibuat dari kode.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..150,400..900&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="mesin3d.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<style>
+:root{--tinta:#2b1405;--kertas:#fff4d9;--gut:clamp(20px,4.5vw,72px);--kursor:#2b1405;--kursor-teks:#fff4d9}
+*{box-sizing:border-box;margin:0}html{scroll-padding-top:0;-webkit-text-size-adjust:100%;background:#f5a81c}
+body{font:clamp(1rem,.95rem + .25vw,1.15rem)/1.5 Figtree,sans-serif;color:var(--tinta);overflow-x:clip}
+h1,h2{font-family:Anybody,sans-serif;font-weight:850;font-stretch:88%;line-height:.9;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(3.3rem,10.4vw,10.5rem)}h2{font-size:clamp(3rem,8.4vw,8.4rem)}p{text-wrap:pretty}
+a{color:inherit}:focus-visible{outline:3px solid;outline-offset:4px}
+nav{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;gap:28px;padding:18px var(--gut);transition:color .4s}
+nav .m{font:850 1.35rem/1 Anybody;font-stretch:88%;text-decoration:none;margin-right:auto}nav a:not(.m):not(.btn){text-decoration:none;font-weight:500;padding:12px 0}
+[data-nada=gelap]{--kursor:#fff4d9;--kursor-teks:#2b1405}[data-nada=gelap] nav{color:var(--kertas)}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:14px;background:var(--tinta);color:var(--kertas);font-weight:600;text-decoration:none}
+nav .btn{min-height:44px;padding:0 18px}[data-nada=gelap] nav .btn,.gelap .btn{background:var(--kertas);color:var(--tinta)}
+section{position:relative;min-height:100svh;padding:110px var(--gut) 56px;display:grid}
+.isi{height:170svh}.isi>div{position:sticky;top:0;height:100svh;align-self:start;padding:110px 0 56px;display:flex;flex-direction:column;justify-content:center;max-width:44%}section.isi{padding-block:0}
+.kanan>div{margin-left:auto}.gelap{color:var(--kertas)}
+#awal h1{align-self:start;max-width:5.2em}#awal .b{align-self:end;display:flex;align-items:center;gap:32px}#awal .b p{max-width:19rem}
+.isi p{max-width:27rem;margin-top:24px}dl{display:flex;gap:36px;margin-top:32px}dt{font-size:.9rem}dd{font:800 1.7rem/1.2 Anybody;font-stretch:88%;margin:0}
+#pesan{align-content:end;gap:32px}#pesan .b{display:grid;justify-items:start;gap:28px;max-width:27rem}#pesan h2{max-width:9ch}
+footer{font-size:.9rem}
+@media(max-width:760px){nav a:not(.m):not(.btn){display:none}.isi>div{max-width:none;justify-content:end;padding-bottom:36px}#awal .b{flex-direction:column;align-items:start;gap:20px}.isi p{margin-top:14px}dl{margin-top:18px;gap:28px}.isi{height:150svh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<canvas class="panggung" aria-hidden="true"></canvas>
+<nav aria-label="Utama"><a class="m" href="#awal">Akar Pagi</a><a href="#kunyit">Kunyit asam</a><a href="#kencur">Beras kencur</a><a href="#rosela">Rosela</a><a class="btn" data-magnet href="#pesan">Pesan</a></nav>
+<main>
+<section id="awal" data-adegan="awal" data-tirai="#f5a81c" style="background:#f5a81c"><h1>Diperas sebelum subuh</h1><div class="b"><p>Tiga jamu dalam botol kaca, dibuat malam ini dan diantar besok pagi.</p><a class="btn" data-magnet href="#pesan">Pesan untuk besok</a></div></section>
+<section id="kunyit" class="isi kanan" data-adegan="kunyit" data-tirai="#ffd45c" style="background:#ffd45c"><div><h2>Kunyit asam</h2><p>Kunyit parut, asam jawa, dan gula aren. Asamnya datang duluan, manisnya menyusul.</p><dl><div><dt>Isi</dt><dd>330 ml</dd></div><div><dt>Tahan di kulkas</dt><dd>4 hari</dd></div></dl></div></section>
+<section id="kencur" class="isi" data-adegan="kencur" data-tirai="#a9c08a" style="background:#a9c08a"><div><h2>Beras kencur</h2><p>Beras disangrai sampai harum, digiling bersama kencur segar. Kental, hangat, sedikit pedas.</p><dl><div><dt>Isi</dt><dd>330 ml</dd></div><div><dt>Tahan di kulkas</dt><dd>3 hari</dd></div></dl></div></section>
+<section id="rosela" class="isi kanan gelap" data-adegan="rosela" data-nada="gelap" data-tirai="#7a0f22" style="background:#7a0f22"><div><h2>Rosela jahe</h2><p>Kelopak rosela diseduh dengan jahe merah. Warnanya asli dari bunga.</p><dl><div><dt>Isi</dt><dd>330 ml</dd></div><div><dt>Tahan di kulkas</dt><dd>5 hari</dd></div></dl></div></section>
+<section id="pesan" data-adegan="pesan" data-tirai="#f26b21" style="background:#f26b21"><h2>Besok pagi sudah di pintu</h2><div class="b"><a class="btn" data-magnet href="https://wa.me/" rel="noopener">Pesan lewat WhatsApp</a><footer>Akar Pagi adalah merek contoh. Rasa, ukuran, dan masa simpan di halaman ini juga contoh.</footer></div></section>
+</main>
+<script>/* warna nav bila 3D tidak jalan; bila jalan, mesin yang mengatur */
+{const r=document.documentElement,b=[...document.querySelectorAll('[data-adegan]')],f=()=>{if(r.dataset.tiga==='siap')return;const a=b.filter(e=>e.getBoundingClientRect().top<60).pop();r.dataset.nada=a?.dataset.nada||'terang'};addEventListener('scroll',f,{passive:true});f()}</script>
+<script type="module">
+import { buatPanggung, bahan, putar, profil, label, bayangan, kursor, lompat, jepit } from './mesin3d.js';
+kursor(); lompat({ warna: '#2b1405' });
+await Promise.race([Promise.all([document.fonts.load('850 88px Anybody'), document.fonts.load('600 30px Figtree')]), new Promise(r => setTimeout(r, 2500))]);
+const RASA = [['Kunyit asam', '#fff0c4', '#2b1405'], ['Beras kencur', '#f3ead2', '#2f4a22'], ['Rosela jahe', '#f7c9c0', '#7a0f22']];
+let stiker, irisan, bayang, cair;
+const p = await buatPanggung({
+  kanvas: document.querySelector('.panggung'), transisi: 'cairan', paparan: 1.05,
+  adegan: { // cair = warna cairan (linear), rasa = label ke berapa, sebar = jarak irisan
+    awal:   { latar: '#f5a81c', pos: [1.75, -.2, 0], rot: [.1, -.25, -.2], skala: 1.3, cair: [.95, .24, 0], rasa: 0, sebar: 1.1, hp: { pos: [.3, -.12, 0], skala: .76 } },
+    kunyit: { latar: '#ffd45c', pos: [-1.7, -.18, 0], rot: [.05, .3, .1], skala: 1.2, cair: [.95, .24, 0], rasa: 0, sebar: 1.2, hp: { pos: [0, .66, 0], skala: .7 } },
+    kencur: { latar: '#a9c08a', pos: [1.7, -.18, 0], rot: [.05, 6.0, -.1], skala: 1.2, cair: [.8, .6, .34], rasa: 1, sebar: 1.2, hp: { pos: [0, .66, 0], skala: .7 } },
+    rosela: { latar: '#7a0f22', pos: [-1.7, -.18, 0], rot: [.05, 12.85, .1], skala: 1.2, cair: [.42, .002, .02], rasa: 2, sebar: 1.2, hp: { pos: [0, .66, 0], skala: .7 } },
+    pesan:  { latar: '#f26b21', pos: [1.75, -.15, 0], rot: [.1, 18.6, .2], skala: 1.25, cair: [.95, .24, 0], rasa: 0, sebar: 1.35, hp: { pos: [.55, .75, 0], skala: .66 } },
+  },
+  bangun({ THREE, utama, scene }) {
+    cair = bahan.cairan('#f5a81c');
+    const kaca = new THREE.Mesh(putar(profil.botol), bahan.kaca('#ffffff', { thickness: .18 }));
+    const isi = new THREE.Mesh(putar([[0, -1.24, 0], [.455, -1.24, .08], [.455, .28, .3], [.155, .76, .18], [.155, .86, .01], [0, .86, 0]]), cair);
+    const tutup = new THREE.Mesh(putar([[0, 1.16, 0], [.25, 1.16, .02], [.25, 1.46, .035], [0, 1.46, 0]]), bahan.logam('#caa04a', { roughness: .34 }));
+    const g = new THREE.BufferGeometry(); g.copy(new THREE.CylinderGeometry(.507, .507, .98, 96, 1, true)); g.translate(0, -.5, 0);
+    const peta = RASA.map(([n, w, t]) => label(2048, 640, (x, W, H) => {
+      x.fillStyle = w; x.fillRect(0, 0, W, H);
+      for (const o of [0, W / 2]) { x.fillStyle = t; x.textAlign = 'center'; x.font = '850 168px Anybody'; const [a, b] = n.split(' '); x.fillText(a, o + W / 4, 250, 620); x.fillText(b, o + W / 4, 400, 620); x.font = '600 40px Figtree'; x.fillText('Akar Pagi', o + W / 4, 92); x.fillText('330 ml, simpan dingin', o + W / 4, 540); }
+      x.fillStyle = t; x.fillRect(0, 0, W, 14); x.fillRect(0, H - 14, W, 14);
+    }));
+    stiker = new THREE.Mesh(g, bahan.kertas(peta[0], { roughness: .6 })); stiker.rotation.y = -Math.PI / 2; stiker.userData.peta = peta;
+    // Embun pada kaca: tetesan kecil yang membuat botol terasa dingin.
+    const n = innerWidth < 760 ? 110 : 260, embun = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 8), bahan.kaca('#ffffff', { transmission: 0, transparent: true, opacity: .42, roughness: .02, clearcoat: 1, envMapIntensity: 2.2 }), n), o = new THREE.Object3D();
+    let acak = 7; const R = () => (acak = acak * 16807 % 2147483647) / 2147483647;
+    for (let i = 0; i < n; i++) { const a = R() * 6.283, atas = R() < .62, y = atas ? .02 + R() * .3 : -1.22 + R() * .2, r = .5 - (y > .06 ? Math.pow((y - .06) / .5, 2) * .19 : 0), s = .005 + Math.pow(R(), 3) * .02; o.position.set(Math.cos(a) * r, y, Math.sin(a) * r); o.lookAt(0, y, 0); o.scale.set(s, s * (1 + R() * .5), s * .5); o.updateMatrix(); embun.setMatrixAt(i, o.matrix); }
+    utama.add(isi, stiker, kaca, tutup, embun);
+    // Irisan rimpang yang melayang; warnanya mengikuti rasa.
+    const tepi = label(256, 256, (x) => { // daging rimpang: pusat lebih terang, serat halus, kulit tipis di tepi
+      const g = x.createRadialGradient(128, 128, 0, 128, 128, 128); [[0, '#ffe2a0'], [.42, '#ffd27a'], [.5, '#f0a845'], [.56, '#ffc765'], [.93, '#f5b04a'], [.965, '#a8713a'], [1, '#8a5a2e']].forEach(([s, c]) => g.addColorStop(s, c)); x.fillStyle = g; x.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 420; i++) { const a = Math.random() * 7, r = Math.sqrt(Math.random()) * 116; x.fillStyle = `rgba(${Math.random() < .5 ? '255,240,200' : '190,105,30'},.28)`; x.beginPath(); x.arc(128 + Math.cos(a) * r, 128 + Math.sin(a) * r, .8 + Math.random() * 1.8, 0, 7); x.fill(); }
+    });
+    irisan = new THREE.Group(); const m = bahan.keramik('#ffffff', { map: tepi, roughness: .6, clearcoat: .35, clearcoatRoughness: .4, envMapIntensity: .75 }), bentuk = new THREE.CylinderGeometry(.3, .29, .05, 64, 1); { const q = bentuk.attributes.position; for (let i = 0; i < q.count; i++) { const a = Math.atan2(q.getZ(i), q.getX(i)), k = 1 + .09 * Math.sin(a * 3 + 1) + .05 * Math.sin(a * 5); q.setX(i, q.getX(i) * k); q.setZ(i, q.getZ(i) * k * .86); } bentuk.computeVertexNormals(); }
+    [[-1.2, .9, -.6, 1], [1.1, 1.15, -1.2, .8], [-1.05, -.75, .7, 1.15], [1.25, -.35, .5, .75], [.95, -1.35, -.8, 1], [-1.6, .1, -1.6, .7]].forEach(([x, y, z, s], i) => { const a = new THREE.Mesh(bentuk, m); a.scale.setScalar(s); a.userData = { x, y, z, i }; irisan.add(a); }); irisan.userData.m = m; scene.add(irisan);
+    bayang = bayangan(3.4, 1.5, .34); bayang.position.y = -1.75; scene.add(bayang);
+  },
+  tiap(dt, s) {
+    const v = s.nilai; cair.color.setRGB(...v.cair); cair.emissive.setRGB(...v.cair);
+    const peta = stiker.userData.peta[Math.round(v.rasa)]; if (stiker.material.map !== peta) stiker.material.map = peta; // berganti saat botol berputar cepat
+    irisan.userData.m.color.setRGB(jepit(v.cair[0] * 1.15), jepit(v.cair[1] * 1.35 + .05), jepit(v.cair[2] * 2 + .04)); irisan.position.set(...v.pos); irisan.scale.setScalar(v.skala * .82);
+    irisan.children.forEach(a => { const { x, y, z, i } = a.userData, w = scrollY / innerHeight; a.position.set(x * v.sebar + s.kursor.hx * z * .16, y * v.sebar + Math.sin(w * 1.7 + i) * .22 - s.kursor.hy * z * .12, z); a.rotation.set(1.1 + w * (.7 + i * .13), i + w * .9, i * 1.7 + w * .5); });
+    bayang.position.x = v.pos[0]; bayang.position.y = v.pos[1] - 1.42 * v.skala;
+  },
+});
+window.panggung = p;
+</script></body></html>
