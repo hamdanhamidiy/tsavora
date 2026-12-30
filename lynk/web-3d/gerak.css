@@ -1,0 +1,11 @@
+/* pasangan gerak.js. Tanpa JS atau bila film gagal: poster dan teks tampil sebagai bagian biasa. */
+.film{position:relative}
+.film canvas{display:none}
+[data-film=muat],[data-film=siap]{height:var(--film-tinggi)}
+[data-film=muat] .film-layar,[data-film=siap] .film-layar{position:sticky;top:0;height:100svh;overflow:hidden}
+[data-film=muat] canvas,[data-film=siap] canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+[data-film=siap] .film-poster{visibility:hidden}
+/* Teks lama memburam dan pergi sebelum benda bergerak; teks baru tiba saat benda hampir diam. */
+[data-film=muat] [data-saat],[data-film=siap] [data-saat]{--m:0;--k:0;position:absolute;opacity:calc(var(--m)*(1 - var(--k)));filter:blur(calc((1 - var(--m))*10px + var(--k)*10px));translate:0 calc((1 - var(--m))*22px - var(--k)*14px)}
+[data-film=muat] [data-titik],[data-film=siap] [data-titik]{position:absolute;left:0;top:0;translate:none;filter:none}
+[data-ayun]{transform-origin:50% 0}

@@ -8,7 +8,7 @@
 <meta name="description" content="Tsavora Studio membuat web 3D, video, dan aplikasi AI. Cara kerjanya juga dijual sebagai skill Claude.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,300..900&display=swap">
-<link rel="stylesheet" href="mesin3d.css">
+<link rel="stylesheet" href="mesin3d.css"><link rel="stylesheet" href="gerak.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
 <script>document.documentElement.classList.add('js')</script>
 <style>
@@ -81,6 +81,16 @@ h1 span,.kasus h2 span{display:block;overflow:hidden;padding:.06em .05em .13em 0
 .kartu.lebar{grid-column:span 7;flex-direction:row;align-items:end}.kartu.sedang{grid-column:span 5}.kartu.lebar>img{order:2;width:58%;margin:0;align-self:center}.kartu.lebar>div{flex:1;padding-right:0}
 .kartu:is(:hover,:focus-within){background:var(--k);color:var(--kt,#121310)}.kartu:is(:hover,:focus-within) small{color:inherit}.kartu:is(:hover,:focus-within)>img{transform:scale(1.07) rotate(-3deg)}
 
+/* Film isi skill */
+#isi{background:#121310;padding:0}
+.film-judul{left:var(--gut);bottom:clamp(40px,11svh,110px);width:min(46%,760px)}.film-judul h2{font-size:clamp(2.3rem,min(5.6vw,10.5svh),6rem);margin-bottom:18px}.film-judul p{max-width:34ch}.film-judul .btn{margin-top:8px}
+.film-poster{width:100%;padding:90px var(--gut) 0}
+.film-lapis strong{display:block;font-weight:800;font-stretch:112%;font-size:clamp(1.05rem,1.55vw,1.6rem);line-height:1.1;letter-spacing:-.03em}.film-lapis span{display:block;margin-top:5px;font-size:.92rem;line-height:1.3;color:#C9CBC1}
+[data-film=muat] .film-lapis li,[data-film=siap] .film-lapis li{width:0;height:0}
+[data-film=muat] .film-lapis li::before,[data-film=siap] .film-lapis li::before{content:"";position:absolute;left:0;bottom:8px;width:1.5px;height:38px;background:var(--jingga);scale:1 var(--m);transform-origin:50% 100%}
+[data-film=muat] .film-lapis li>*,[data-film=siap] .film-lapis li>*{position:absolute;left:12px;width:min(11vw,150px)}[data-film=muat] .film-lapis strong,[data-film=siap] .film-lapis strong{bottom:88px;width:auto}[data-film=muat] .film-lapis span,[data-film=siap] .film-lapis span{top:-84px;margin:0}
+[data-film=diam] .film-judul,[data-film=diam] .film-lapis{padding:24px var(--gut);width:auto}[data-film=diam] .film-lapis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}[data-film=diam]{padding-bottom:60px!important}
+
 #skill,#cara,#tanya{background:var(--batu)}
 .rak{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.3vw,22px)}
 .produk{--t:clamp(26px,2.6vw,42px);display:flex;flex-direction:column;scroll-margin-top:84px;clip-path:polygon(0 0,calc(100% - var(--t)) 0,100% var(--t),100% 100%,var(--t) 100%,0 calc(100% - var(--t)))}
@@ -123,6 +133,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
 .dua,.rak,.kepala{grid-template-columns:minmax(0,1fr)}.p-video{display:flex}.p-video>img{order:0}.p-video .teks-produk{padding-top:0}
 .kiri{max-width:none}#proyek .tempel{padding-top:46svh}
 }
+@media(max-aspect-ratio:85/100){.film-judul{width:auto;right:var(--gut);bottom:7svh}.film-judul h2{font-size:clamp(2.2rem,10.4vw,4.6rem)}
+[data-film=muat] .film-lapis li>*,[data-film=siap] .film-lapis li>*{width:31vw}[data-film=siap] .film-lapis li:nth-child(even)::before{bottom:auto;top:8px;transform-origin:50% 0}[data-film=siap] .film-lapis li:nth-child(even)>*{left:auto;right:10px;width:24vw;text-align:right}[data-film=siap] .film-lapis li:nth-child(even) strong{bottom:auto;top:26px}[data-film=siap] .film-lapis li:nth-child(even) span{top:50px}[data-film=siap] .film-lapis li:nth-child(4)::before{height:96px}[data-film=siap] .film-lapis li:nth-child(4) strong{top:84px}[data-film=siap] .film-lapis li:nth-child(4) span{top:108px}}
 @media(max-width:600px){.kartu,.kartu.sedang,.kartu.lebar{grid-column:1/-1;flex-direction:column;align-items:stretch}.kartu.lebar>img{order:0;width:min(100%,340px);margin:8px auto 0}.kartu>img{width:min(100%,340px)}.kartu.lebar>div{padding-right:20px}.nav .btn{padding:0 1em}.layanan div{grid-template-columns:8.8em 1fr}.beli .btn{width:100%}}
 @media(max-height:640px) and (min-width:821px){.rinci dd,.rinci p{font-size:.92rem}.situs{width:150px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .naik h2 i,.js .naik .rinci>*{transform:none;translate:none;opacity:1}[data-adegan]{min-height:120svh}}
@@ -156,19 +168,19 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
 
 <section id="marlins" class="kasus gelap" data-adegan="kapal" data-nada="gelap" data-tirai="#0A43AE" style="background:#0A43AE"><div class="tempel naik">
 <h2><span><i>Marlins Test</i></span></h2>
-<div class="rinci"><p>Simulasi tes bahasa Inggris untuk calon kru hotel kapal pesiar. Hasilnya keluar begitu selesai, lengkap dengan sertifikat yang bisa diverifikasi.</p><dl><div><dt>60 soal</dt><dd>di setiap tes</dd></div><div><dt>10 paket</dt><dd>sesuai posisi yang dilamar</dd></div><div><dt>CEFR</dt><dd>level bahasa sebagai hasil</dd></div></dl><a class="situs" href="https://marlint-test-lte-eight.vercel.app" data-kursor="Buka"><img src="aset/situs-marlins.webp" width="960" height="600" loading="lazy" alt="Halaman depan Marlins Test LTE Cruise"><span>Buka situsnya</span></a></div>
+<div class="rinci"><p>Simulasi tes bahasa Inggris untuk calon kru hotel kapal pesiar. Hasilnya keluar begitu selesai, lengkap dengan sertifikat yang bisa diverifikasi.</p><dl><div><dt>60 soal</dt><dd>di setiap tes</dd></div><div><dt>10 paket</dt><dd>sesuai posisi yang dilamar</dd></div><div><dt>CEFR</dt><dd>level bahasa sebagai hasil</dd></div></dl><a class="situs" href="https://marlint-test-lte-eight.vercel.app" data-kursor="Buka"><img data-ayun="9" src="aset/situs-marlins.webp" width="960" height="600" loading="lazy" alt="Halaman depan Marlins Test LTE Cruise"><span>Buka situsnya</span></a></div>
 </div></section>
 <section id="antam" class="kasus gelap" data-adegan="emas" data-nada="gelap" data-tirai="#0B3B2B" style="background:#0B3B2B"><div class="tempel naik">
 <h2><span><i>Antam Malang</i></span></h2>
-<div class="rinci"><p>Jual beli emas batangan di Singosari dengan satu janji: bayar setelah dicek. Batang emas di situsnya ikut berputar dan membuka kemasannya sendiri.</p><dl><div><dt>999,9</dt><dd>kadar emas yang dijual</dd></div><div><dt>0 rupiah</dt><dd>uang muka sebelum bertemu</dd></div></dl><a class="situs" href="https://antam-malang.vercel.app" data-kursor="Buka"><img src="aset/situs-antam.webp" width="960" height="600" loading="lazy" alt="Halaman depan Antam Malang"><span>Buka situsnya</span></a></div>
+<div class="rinci"><p>Jual beli emas batangan di Singosari dengan satu janji: bayar setelah dicek. Batang emas di situsnya ikut berputar dan membuka kemasannya sendiri.</p><dl><div><dt>999,9</dt><dd>kadar emas yang dijual</dd></div><div><dt>0 rupiah</dt><dd>uang muka sebelum bertemu</dd></div></dl><a class="situs" href="https://antam-malang.vercel.app" data-kursor="Buka"><img data-ayun="9" src="aset/situs-antam.webp" width="960" height="600" loading="lazy" alt="Halaman depan Antam Malang"><span>Buka situsnya</span></a></div>
 </div></section>
 <section id="eurosat" class="kasus" data-adegan="lahan" data-nada="terang" data-tirai="#C6DCE3" style="background:#C6DCE3"><div class="tempel naik">
 <h2><span><i>EuroSAT Studio</i></span></h2>
-<div class="rinci"><p>Mengenali jenis lahan dari citra satelit, langsung di browser. Diorama ini dibuat di Blender untuk menjelaskan sepuluh kelasnya.</p><dl><div><dt>96,2%</dt><dd>akurasi ResNet-18</dd></div><div><dt>4.050</dt><dd>gambar uji</dd></div><div><dt>10 kelas</dt><dd>hutan, sungai, jalan, dan lainnya</dd></div></dl><a class="situs" href="https://eurosat-studio.vercel.app" data-kursor="Buka"><img src="aset/situs-eurosat.webp" width="960" height="600" loading="lazy" alt="Halaman depan EuroSAT Studio"><span>Buka situsnya</span></a></div>
+<div class="rinci"><p>Mengenali jenis lahan dari citra satelit, langsung di browser. Diorama ini dibuat di Blender untuk menjelaskan sepuluh kelasnya.</p><dl><div><dt>96,2%</dt><dd>akurasi ResNet-18</dd></div><div><dt>4.050</dt><dd>gambar uji</dd></div><div><dt>10 kelas</dt><dd>hutan, sungai, jalan, dan lainnya</dd></div></dl><a class="situs" href="https://eurosat-studio.vercel.app" data-kursor="Buka"><img data-ayun="9" src="aset/situs-eurosat.webp" width="960" height="600" loading="lazy" alt="Halaman depan EuroSAT Studio"><span>Buka situsnya</span></a></div>
 </div></section>
 <section id="signage" class="kasus" data-adegan="layar" data-nada="terang" data-tirai="#FFB92E" style="background:#FFB92E"><div class="tempel naik">
 <h2><span><i>Digital Signage</i></span></h2>
-<div class="rinci"><p>Satu panel untuk mengatur isi layar rumah sakit, dibuat untuk PT Rolas Nusantara Medika bersama satu rekan. Playlist berganti menurut jadwal.</p><dl><div><dt>Jadwal</dt><dd>pagi, siang, dan malam</dd></div><div><dt>2 menit</dt><dd>layar putus langsung ditandai</dd></div></dl><div class="situs"><img src="aset/situs-cms.webp" width="960" height="600" loading="lazy" alt="Dasbor pengelola layar dengan data contoh"><span>Dasbor internal, data contoh</span></div></div>
+<div class="rinci"><p>Satu panel untuk mengatur isi layar rumah sakit, dibuat untuk PT Rolas Nusantara Medika bersama satu rekan. Playlist berganti menurut jadwal.</p><dl><div><dt>Jadwal</dt><dd>pagi, siang, dan malam</dd></div><div><dt>2 menit</dt><dd>layar putus langsung ditandai</dd></div></dl><div class="situs"><img data-ayun="9" src="aset/situs-cms.webp" width="960" height="600" loading="lazy" alt="Dasbor pengelola layar dengan data contoh"><span>Dasbor internal, data contoh</span></div></div>
 </div></section>
 <section id="arsip" class="pekat gelap" data-nada="gelap" data-tirai="#121310">
 <div class="kepala"><h2>Tujuh lagi dari arsip</h2><p>Riset, tugas akhir mata kuliah, dan eksperimen. Angka di bawah ini berasal dari hasil uji tiap proyek.</p></div>
@@ -180,6 +192,18 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
 <article class="kartu biasa" style="--k:#7FD1AE"><img src="aset/arsip-umkm.webp" width="800" height="800" loading="lazy" alt="Sembilan warung kecil, dua di antaranya padam"><div><h3>Simulasi Kredit UMKM</h3><p>Empat skenario kredit diuji pada pelaku usaha tiruan, diulang dengan Monte Carlo.</p><small>Memakai data sintetis</small></div></article>
 <article class="kartu sedang" style="--k:#D9A877"><img src="aset/arsip-palu.webp" width="800" height="800" loading="lazy" alt="Palu hakim dari kayu dengan cincin kuningan"><div><h3>Putusan Lalu Lintas</h3><p>Mencari putusan pengadilan yang mirip dengan kasus baru.</p><small>MRR 0,900 pada 10 kueri uji</small></div></article>
 <article class="kartu lebar" style="--k:#FF8A93"><img src="aset/arsip-papan.webp" width="800" height="800" loading="lazy" alt="Keyboard kecil bertuliskan hamidiy dev"><div><h3><a href="https://jokitugas-tau.vercel.app">hamidiy.dev</a></h3><p>Situs jasa pemrograman dengan keyboard 3D di halaman depannya.</p><small>Next.js dan Three.js</small></div></article>
+</div></section>
+
+<section id="isi" class="pekat gelap film" data-nada="gelap" data-tirai="#121310" aria-label="Isi sebuah skill"><div class="film-layar">
+<canvas aria-hidden="true"></canvas><img class="film-poster" src="aset/film/062.webp" width="1280" height="720" loading="lazy" alt="Logo Tsavora terurai menjadi empat lapis: kayu, kaca, kuningan, dan keramik">
+<div class="film-judul" data-saat="-1 -.5 .3 .7"><h2>Satu skill, empat lapis.</h2><p>Panduan, contoh, mesin, dan pemeriksa dalam satu berkas. Gulir untuk membukanya.</p></div>
+<ul class="film-lapis">
+<li data-saat="1.40 1.68 2.4 2.65" data-titik=".345 .3046" data-titik-hp=".345 .3046"><strong>Panduan</strong><span>aturan desain dan langkah kerja</span></li>
+<li data-saat="1.47 1.75 2.4 2.65" data-titik=".4824 .299" data-titik-hp=".4829 .8111"><strong>Contoh</strong><span>berkas jadi untuk ditiru susunannya</span></li>
+<li data-saat="1.54 1.82 2.4 2.65" data-titik=".6041 .294" data-titik-hp=".6041 .294"><strong>Mesin</strong><span>kode gerak yang tinggal dipakai</span></li>
+<li data-saat="1.61 1.89 2.4 2.65" data-titik=".7126 .2896" data-titik-hp=".7071 .7481"><strong>Pemeriksa</strong><span>daftar uji sebelum hasil dikirim</span></li>
+</ul>
+<div class="film-judul" data-saat="3.3 3.75 9 10"><h2>Anda cukup tulis satu kalimat.</h2><a class="btn" data-magnet href="#skill">Pilih skill</a></div>
 </div></section>
 
 <section id="skill" class="pekat" data-nada="terang" data-tirai="#E6E7E2">
@@ -247,6 +271,15 @@ const atur = () => {
 };
 addEventListener('scroll', atur, {passive: true}); addEventListener('resize', atur); atur();
 }
+</script>
+<script type="module">
+import { film, ayun } from './gerak.js';
+ayun('[data-ayun]');
+film({ wadah: document.getElementById('isi'), jumlah: 120, url: i => window.FILM?.[i] || `aset/film/${String(i).padStart(3, '0')}.webp`, latar: '#121310',
+  // layar -> waktu film: berangkat pelan, terurai, diam untuk dibaca, menutup lagi
+  tempo: [[0, 0], [.4, .05], [1.65, .5], [2.45, .56], [3.7, .97], [4.4, 1]],
+  lebar: 1, pusat: [[0, .5, .47], [.4, .5, .5], [.62, .5, .5], [1, .5, .425]],
+  hp: { lebar: [[0, 2], [.1, 2], [.44, 1.22], [.6, 1.22], [.92, 2], [1, 2]], pusat: [[0, .665, .46], [.1, .665, .46], [.44, .47, .55], [.6, .47, .55], [.92, .66, .46], [1, .66, .46]], naik: .1 } });
 </script>
 <script type="module" onerror="document.documentElement.dataset.tiga='diam';dispatchEvent(new Event('scroll'))">
 import { buatPanggung, bahan, label, kursor, lompat, jepit, campur, halus, tenang } from './mesin3d.js';

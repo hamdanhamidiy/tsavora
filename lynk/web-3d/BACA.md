@@ -1,6 +1,7 @@
 # Web Tsavora Studio 3D
 
 - `index.html`: sumber halaman. `karya3d.js`: benda dari proyek (kapal, emas, diorama, layar). `mesin3d.js` dan `mesin3d.css`: mesin panggung dari skill uiux-web.
+- `gerak.js`, `gerak.css`: film mengikuti gulir (bagian `#isi`) dan ayunan foto situs. Film ada di `aset/film/` (120 bingkai), dibuat dengan `alat/film.py` (Blender lewat `pip install bpy`) lalu `alat/kemas-film.py`.
 - `python3 gabung.py` membuat `tsavora-studio.html`, satu berkas siap diunggah. Jalankan setelah mengubah sumber.
 - Lihat secara lokal: `python3 -m http.server 8123` di folder ini.
 - Tautan produk Lynk: isi `LYNK` di bagian bawah `index.html`.
