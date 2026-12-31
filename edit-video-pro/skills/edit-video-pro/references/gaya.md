@@ -35,7 +35,7 @@ Geser ke warna merek atau footage. Satu aksen saja.
 
 ## Irama
 
-- 0-2 detik: kait. Kalimat paling menggigit, teks sudah muncul sebelum detik 0,5.
+- 0-2 detik: kait. Teks sudah muncul sebelum detik 0,5. Kalau kalimat pembuka aslinya datar, salin satu kalimat kuat ke depan (`"kait": true`, `materi.md`); jangan memindahkannya.
 - Tiap 6-9 detik satu momen besar (kartu, HP, gir, siluet). Di antaranya tenang.
 - Adegan khas ditaruh di sepertiga tengah, saat orang mulai bosan.
 - Akhiri dengan kalimat yang bisa berdiri sendiri, lalu kartu penutup 1,5-2 detik.

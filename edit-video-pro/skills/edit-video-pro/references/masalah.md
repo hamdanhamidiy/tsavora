@@ -4,6 +4,9 @@
 |---|---|
 | `Kata "x" ke-n tidak ada` | Ejaan di `words.json` berbeda, atau kata itu di luar `clips`. Pesannya menampilkan daftar kata yang ada |
 | `Klip belum diolah` | Jalankan `footage.py`, atau adegan itu memang tidak butuh gambar klip |
+| `materi.py`: hilang tanpa alasan | Hapus potongan manual dan jalankan `--susun` lagi, atau catat di `buang` dengan alasan yang benar |
+| `materi.py`: memotong kata | Pakai angka yang disarankannya. Kalau `t`/`e` kata itu di `words.json` jelas keliru, betulkan di sana |
+| `--dengar` menyebut kata di tepi potongan | Kata pertama atau terakhir terlalu ketat: geser `in` lebih awal atau `out` lebih akhir 0,1 dtk. Kata di tengah: efek suara menutupinya, atau ejaannya beda saja (dengarkan) |
 | Caption mendahului atau tertinggal | Betulkan `t` kata itu di `words.json` (waktu video mentah), bukan di `Main.tsx` |
 | Transkrip berisi kalimat ngawur saat hening | Whisper mengarang ketika sepi. Hapus kata itu dari `words.json` |
 | Unduhan model gagal (jaringan dibatasi) | Perlu akses ke github.com. Kalau tidak bisa: minta naskah ke user, tulis `words.json` sendiri, perkirakan waktu dari jeda di `analisis.py`, dan katakan ke user bahwa waktunya perkiraan |

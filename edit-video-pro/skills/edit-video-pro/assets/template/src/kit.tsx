@@ -19,12 +19,14 @@ let _c = 0;
 export const CLIPS = (P.clips as Clip[]).map((c) => { const at = c.at ?? _c; _c = at + c.out - c.in; return {...c, at, end: at + c.out - c.in}; });
 /** panjang video, sama dengan scripts/waktu.py */
 export const DUR: number = Math.max((P as any).dur ?? 0, CLIPS.length ? CLIPS[CLIPS.length - 1].end + (P.tail ?? 0) : 0);
-/** waktu mentah -> waktu video (null kalau bagian itu tidak dipakai) */
-const keVideo = (raw: number) => { const c = CLIPS.find((k) => raw >= k.in - 0.03 && raw < k.out); return c ? c.at + raw - c.in : null; };
 const bersih = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
-const KATA = (WORDS as Kata[]).map((k) => ({w: bersih(k.w), t: keVideo(k.t)})).filter((k) => k.t !== null).sort((a, b) => a.t! - b.t!) as {w: string; t: number}[];
+/** Kata milik klip tempat ia diucapkan. Tepat di sambungan dua klip yang bersebelahan: ikut klip sesudahnya. Klip kait dan bagian aslinya sama-sama punya kata itu. */
+const milik = (k: Kata, i: number) => { const c = CLIPS[i], s = CLIPS[i + 1]; return k.t >= c.in - 0.03 && k.t < c.out && !(s && Math.abs(s.in - c.out) < 0.03 && k.t >= s.in - 0.03); };
+const KATA = CLIPS.flatMap((c, i) => (WORDS as Kata[]).filter((k) => milik(k, i)).map((k) => ({w: bersih(k.w), t: c.at + k.t - c.in, id: c.id}))).sort((a, b) => a.t - b.t);
 /** Waktu sebuah kata diucapkan. T('stres') = pertama, T('stres', 2) = kedua. Dimajukan 0,04 dtk supaya teks terasa pas dengan suara. */
 export const T = (kata: string, ke = 1) => { const m = KATA.filter((k) => k.w === bersih(kata)); if (!m[ke - 1]) throw new Error(`Kata "${kata}" ke-${ke} tidak ada di words.json. Yang ada: ${KATA.map((k) => `${k.w}@${k.t.toFixed(2)}`).join(' ')}`); return Math.max(0, m[ke - 1].t - 0.04); };
+/** Waktu sebuah kata di dalam satu klip: X('c', 'janji') = kata "janji" di klip c. Lebih aman daripada T kalau katanya berulang atau ada klip kait. */
+export const X = (id: string, kata: string, ke = 1) => { const m = KATA.filter((k) => k.id === id && k.w === bersih(kata)); if (!m[ke - 1]) throw new Error(`Kata "${kata}" ke-${ke} tidak ada di klip ${id}. Yang ada: ${KATA.filter((k) => k.id === id).map((k) => k.w).join(' ')}`); return Math.max(0, m[ke - 1].t - 0.04); };
 
 /* ---------- waktu & kurva ---------- */
 export const OUT = Easing.bezier(0.16, 1, 0.3, 1), IN = Easing.bezier(0.7, 0, 0.84, 0), IO = Easing.bezier(0.8, 0, 0.18, 1), SOFT = Easing.bezier(0.35, 0, 0.2, 1), LIN = Easing.linear;

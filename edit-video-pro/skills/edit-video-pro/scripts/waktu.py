@@ -10,8 +10,9 @@ def kata():
     if not os.path.exists('words.json'):return []
     o=[]
     for k in json.load(open('words.json')):
-        c=next((c for c in CL if c['in']-.03<=k['t']<c['out']),None)
-        if c:o.append((bersih(k['w']),c['at']+k['t']-c['in']))
+        for i,c in enumerate(CL):   # sama dengan KATA di kit.tsx
+            s=CL[i+1] if i+1<len(CL) else None
+            if c['in']-.03<=k['t']<c['out'] and not(s and abs(s['in']-c['out'])<.03 and k['t']>=s['in']-.03):o.append((bersih(k['w']),c['at']+k['t']-c['in']))
     return sorted(o,key=lambda x:x[1])
 def T(x):
     """angka -> detik; 'stres' / 'stres#2' / 'stres#2+0.1' -> waktu kata itu diucapkan"""

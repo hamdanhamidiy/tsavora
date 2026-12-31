@@ -6,7 +6,7 @@ User mengirim empat video buatan skill ini sendiri (2026-12-30) dan meminta hasi
 
 | Hal | Ukuran di keempat video |
 |---|---|
-| Panjang | 37-52 dtk, 9:16, 60 fps |
+| Panjang | 37-52 dtk, 9:16, 60 fps. Ini ukuran contohnya, bukan batas: panjang video mengikuti materi (`materi.md`) |
 | Wajah pembicara | 54-66 % durasi, latar studio abu gelap, wajah terang |
 | Perubahan gambar besar | tiap 1,3-2,2 dtk, terlama 4 dtk tanpa perubahan |
 | Potongan bersih | 13-17 per video |

@@ -16,12 +16,13 @@ Tujuan: user cukup mengirim video atau satu kalimat ide, lalu menerima video jad
 | 1 | Siapkan proyek | `bash $S/scripts/siapkan.sh video && cd video` |
 | 2 | Kenali bahan (video mentah **dan** referensi) | `python3 $S/scripts/analisis.py mentah.mp4`, lalu lihat `out/analisis.jpg` |
 | 3 | Transkrip + waktu tiap kata | `python3 $S/scripts/transkrip.py mentah.mp4 --bahasa id`, lalu betulkan ejaan di `words.json` |
-| 4 | Pilih potongan, isi `project.json`, racik tampilan | bagian 3, `python3 $S/scripts/racik.py mentah.mp4 --suasana ... --simpan` |
+| 4 | Isi `project.json`, lalu susun materinya **utuh** | bagian 3 dan `references/materi.md`: `python3 $S/scripts/materi.py --susun`, baca `out/naskah.txt`, lalu `python3 $S/scripts/materi.py` harus MATERI UTUH |
+| 4a | Racik tampilan | `python3 $S/scripts/racik.py mentah.mp4 --suasana ... --simpan` |
 | 4b | Cari dan potong foto asli sesuai kalimat | `references/foto-asli.md`, `python3 $S/scripts/foto.py daftar.json` |
 | 5 | Olah footage | `python3 $S/scripts/footage.py --contoh` (lihat hasilnya), lalu tanpa `--contoh` |
 | 6 | Tulis `src/Main.tsx` | bagian 4; `npx tsc -p .` harus bersih |
-| 7 | Suara | isi `sfx` di `project.json` (bagian 6), lalu `python3 $S/scripts/mix.py` |
-| 8 | Periksa **sebelum** render | `node cek.mjs` harus BERSIH, `node still.mjs 0.5 1.8 ...` lalu lihat `out/lihat.jpg` |
+| 7 | Suara | isi `sfx` di `project.json` (bagian 6), lalu `python3 $S/scripts/mix.py` dan `python3 $S/scripts/materi.py --dengar` |
+| 8 | Periksa **sebelum** render | `python3 $S/scripts/materi.py` tetap MATERI UTUH, `node cek.mjs` harus BERSIH, `node still.mjs 0.5 1.8 ...` lalu lihat `out/lihat.jpg` |
 | 9 | Render, gabung, QC | `node render.mjs --menit 9` (ulangi sampai `SELESAI RENDER`), `python3 $S/scripts/gabung.py`, `python3 $S/scripts/qc.py`, lihat `out/qc.jpg`, lalu `python3 $S/scripts/irama.py` harus SESUAI PATOKAN |
 
 Langkah 2-3 dan 5 dilewati kalau tidak ada footage. Langkah 8 paling menghemat waktu: render ulang jauh lebih mahal daripada gambar diam.
@@ -36,7 +37,8 @@ Langkah 2-3 dan 5 dilewati kalau tidak ada footage. Langkah 8 paling menghemat w
 |---|---|
 | Ukuran | 1080x1920 60 fps untuk Reels/TikTok/Shorts; 1920x1080 untuk YouTube/presentasi |
 | Hasil | 4K **dan** 1080p (`--skala 2`). Draf cepat atau diminta buru-buru: `--skala 1` |
-| Durasi | 30-60 dtk dari footage; 15-30 dtk untuk promosi tanpa footage |
+| Durasi | **Mengikuti isi.** Klip yang sudah dipotong user dipakai utuh, hanya jeda kosong dirapatkan. Rekaman panjang (di atas 2,5 menit) disarikan jadi 30-90 dtk; promosi tanpa footage 15-30 dtk |
+| Materi | Urutan asli, tidak ada kata terpotong, tidak ada contoh atau alasan yang hilang (`references/materi.md`) |
 | Bahasa teks | Persis kata yang diucapkan, ejaan dirapikan |
 | Warna | Ambil dari footage atau merek user, satu warna aksen saja (`references/gaya.md`) |
 | Suara | Suara orang dibersihkan dan diratakan, ditambah efek suara. **Tanpa backsound**: jangan mencari, menyarankan, atau memasang lagu kecuali user memintanya |
@@ -66,15 +68,16 @@ Gambar, teks, dan suara membaca file yang sama, jadi bibir, caption, dan efek se
 
 - `clips` = potongan berurutan dalam **detik video mentah**. Tidak perlu menghitung posisi di video jadi. `"gambar": false` = hanya suaranya yang dipakai (di bawah kartu, HP, dan grafis lain), jadi tidak perlu diolah. `"suara": false` = sebaliknya.
 - `extra` = gambar reaksi atau selipan dari momen lain, tanpa suara.
-- Potong tepat sebelum kata pertama (0,05-0,1 dtk) dan setelah kata terakhir. Buang "eee", ulangan, dan jeda di atas 0,6 dtk, kecuali jedanya lucu atau dramatis. Buka dengan kalimat paling menggigit, bukan basa-basi.
-- Jangan memotong sampai arti ucapan orang berubah.
+- **Materi klip user dijaga utuh.** `clips` ditulis oleh `materi.py --susun`, bukan dikira-kira: semua ucapan masuk sesuai urutan, tepi potongan jatuh di tempat sepi. Yang dibuang dicatat: `"buang": [{"in", "out", "alasan"}]`.
+- Pembuka butuh kalimat lebih kuat? **Salin** ke depan dengan `"kait": true`, jangan memindahkan aslinya.
+- Jeda yang lucu atau dramatis dibiarkan. Pertanyaan, contoh, alasan, dan pengecualian ("tapi", "kecuali") tidak pernah dibuang. Jangan memotong sampai arti ucapan orang berubah.
 - `wall: true` hanya kalau latarnya dinding polos: dinding dibersihkan dan disambung ke atas, sehingga ada ruang untuk teks di atas kepala. Latar ramai: `false`.
 - `tail` = detik untuk kartu penutup setelah ucapan terakhir. `dur` hanya untuk video tanpa klip.
 - **Narasi rekaman suara tanpa gambar** (voice over): jadikan file suaranya `src`, klipnya `"gambar": false`.
 
 ## 4. Menulis `src/Main.tsx`
 
-**Mulai dari `references/patokan.md`: bedah empat video yang dikirim user sebagai contoh hasil yang ia mau. Itu gaya baku semua video.** Lalu `references/konsep-utama.md` untuk cara membuat tiap video tampil beda. Contoh kode utuh: `references/contoh-kolase.tsx`. Jalankan `scripts/racik.py` supaya tampilannya berbeda dari video sebelumnya. Lalu baca `references/gaya-modern.md` untuk paket dan komponen, lalu `references/komponen.md` untuk komponen dasar dan `references/gaya.md` untuk huruf, warna, dan suara. Sebelum menulis kode, tetapkan rencana 4 baris: paket, dua warna, foto dan adegan khas dari isi videonya, urutan transisi. Pilih yang berbeda dari video user sebelumnya. Pola dasarnya:
+**Mulai dari `references/patokan.md`: bedah empat video yang dikirim user sebagai contoh hasil yang ia mau. Itu gaya baku semua video.** Lalu `references/konsep-utama.md` untuk cara membuat tiap video tampil beda. Contoh kode utuh: `references/contoh-kolase.tsx`. Jalankan `scripts/racik.py` supaya tampilannya berbeda dari video sebelumnya. Lalu baca `references/gaya-modern.md` untuk paket dan komponen, lalu `references/komponen.md` untuk komponen dasar dan `references/gaya.md` untuk huruf, warna, dan suara. Sebelum menulis kode, tetapkan rencana 5 baris: satu kalimat inti video, paket, dua warna, foto dan adegan khas dari isi videonya, urutan transisi. Pilih yang berbeda dari video user sebelumnya. Pola dasarnya:
 
 ```tsx
 import {Ad, CLIPS, Kanvas, Leak, Susun, T, W} from './kit';
@@ -93,7 +96,7 @@ export const Main = () => (
 );
 ```
 
-- `T('kata')` = saat kata itu diucapkan, `T('kata', 2)` = kemunculan kedua. **Jangan mengetik waktu caption dengan angka**: angka meleset begitu potongan digeser.
+- `T('kata')` = saat kata itu diucapkan, `T('kata', 2)` = kemunculan kedua, `X('c', 'kata')` = kata itu di klip c (wajib kalau ada klip kait). **Jangan mengetik waktu caption dengan angka**: angka meleset begitu potongan digeser.
 - Pakai `Susun` untuk lebih dari satu kata. Jarak dan lebar dihitung sendiri. Menaruh kata dengan `W` satu per satu adalah sumber utama teks bertabrakan.
 - `cx`, `cy` di `cam` adalah titik di **video mentah** (piksel) yang jatuh di tengah kanvas. Baca dari `out/analisis.jpg`. Kosongkan `cy` untuk orang duduk atau berdiri.
 - Kalau user hanya berkata "edit video ini", jangan bertanya soal gaya: dengarkan isinya, pilih paket, kerjakan sampai jadi.
@@ -135,6 +138,7 @@ Kalau tidak ada yang pas, **tulis adegan baru** dari alat di `kit.tsx`. Satu ata
 
 ## 5. Yang membedakan hasil profesional
 
+0. **Isinya sampai.** Orang yang menonton tanpa suara dan belum pernah mendengar podcastnya tetap paham maksudnya. Gaya tidak menebus materi yang bolong.
 1. **Satu hal bergerak pada satu waktu.** Saat teks masuk, kamera pelan. Saat kamera menghentak, teks diam.
 2. **Adegan berganti tiap 1,5-4 detik**, mengikuti kalimat. Jangan memotong di tengah kata.
 3. **Kontras ukuran**: kata sambung kecil (62-92), kata kunci besar (164-312). Maksimal satu kata menyala per layar.
@@ -167,6 +171,7 @@ Masalah yang sudah dikenal dan obatnya: `references/masalah.md`. Baca kalau ada 
 Kirim file 1080p dan 4K. Balasan pendek dalam bahasa user: apa yang dibuat, lalu hal yang perlu ia tahu:
 
 - 4K dari rekaman 1080p adalah hasil penajaman, bukan detail baru.
+- Ucapan yang dibuang beserta alasannya (dari `out/naskah.txt`), dan klip mentah yang memang mulai atau berhenti di tengah kalimat.
 - Bagian yang ilustrasi (chat, angka contoh, teks gosip) dan gambar reaksi yang diambil dari momen lain.
 - Logo atau merek pihak lain yang masih terlihat di footage.
 - Suara diperiksa lewat pengukuran, jadi minta user mendengarkan sekali, sebutkan detik yang paling rawan.
