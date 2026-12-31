@@ -1,6 +1,8 @@
-# Transisi mulus: estafet antar-aset
+# Transisi mulus: estafet antar-aset (hanya kalau diminta)
 
-Hasil bedah frame demi frame video referensi kiriman user (24,7 dtk, 2026-12-29), gaya transisi yang ia minta dipakai. Terukur dengan `scripts/mulus.py`: **0 potongan keras, 13 perpindahan menyambung, tidak pernah diam**. Komponen: `./mulus`. Isi: [Kenapa mulus](#kenapa-terasa-mulus) · [Pilih estafet](#pilih-estafet) · [Komponen](#komponen) · [Contoh](#contoh) · [Kesalahan](#kesalahan-yang-membuatnya-kasar) · [Periksa](#periksa)
+**Bukan gaya baku.** User sudah mencoba gaya ini sebagai baku (1.10.0) lalu meminta kembali ke gaya `patokan.md`. Pakai berkas ini hanya kalau user meminta transisi estafet, menyambung, atau sangat mulus di video itu. Kalau tidak diminta, abaikan seluruhnya.
+
+Hasil bedah frame demi frame video referensi kiriman user (24,7 dtk, 2026-12-29), gaya transisi yang ia minta dipakai. Terukur dengan `scripts/irama.py --estafet`: **0 potongan keras, 13 perpindahan menyambung, tidak pernah diam**. Komponen: `./mulus`. Isi: [Kenapa mulus](#kenapa-terasa-mulus) · [Pilih estafet](#pilih-estafet) · [Komponen](#komponen) · [Contoh](#contoh) · [Kesalahan](#kesalahan-yang-membuatnya-kasar) · [Periksa](#periksa)
 
 ## Kenapa terasa mulus
 
@@ -50,7 +52,7 @@ Variasikan: jangan memakai komponen yang sama dua kali berurutan, kecuali rantai
 - `<Orbit isi={[...]} at out sisi y rx ry w h laju>` dipasang dua kali dengan nilai sama: `sisi="belakang"` di `behind`, `sisi="depan"` di isi.
 - `<Huruf c at out x y z k al dari ke maks>` `dari`: `selang` (baku), `bawah`, `atas`, `kiri`, `kanan`, `tarik` (kata kunci raksasa). `ke` = arah pergi. Kata panjang mengecil sendiri.
 - `<Gerak f={(t) => ({x, y, s, sx, sy, r, rx, ry, o})} w h>` benda buatan sendiri dengan kabur otomatis. Banyak benda: `<GerakBanyak benda={[{f, w, h, isi}]}>`, jangan puluhan `Gerak`.
-- `Potongan` dan `KartuFoto` (`./foto`) sudah memakai mesin yang sama: saat `out` ia terlempar 0,34 dtk ke tepi terdekat, jadi perpanjang `Ad` pembungkusnya sampai `out + 0.34`. `keluar="pudar"` untuk cara lama.
+- `Potongan` dan `KartuFoto` (`./foto`) tidak memakai mesin ini. Untuk foto yang harus terlempar dengan kabur gerak, bungkus `<Img>` dengan `Gerak`.
 
 ## Contoh
 
@@ -89,7 +91,9 @@ Lama render terukur di 4 inti tanpa GPU, 1080p: contoh yang padat transisi rata-
 ## Periksa
 
 ```bash
-python3 $S/scripts/mulus.py                 # video jadi; bisa juga untuk mengukur video referensi
+python3 $S/scripts/irama.py --estafet      # video jadi; bisa juga untuk mengukur video referensi
 ```
 
 Lolos kalau potongan keras paling banyak 3 dari 10 perpindahan dan tidak ada bagian diam di atas 0,5 dtk. Lalu lihat sendiri 6-8 frame berurutan (`node still.mjs 3.50 3.55 3.60 ...`) di dua transisi terbesar: bendanya harus bisa diikuti dari frame ke frame.
+
+Masalah khas: gambar meloncat di akhir `Estafet` atau `Kisi` berarti adegan sesudahnya tidak menggambar isi yang sama persis atau tidak mulai tepat di `at + len`. Render sangat lambat berarti terlalu banyak `Gerak`: satukan dengan `GerakBanyak` atau turunkan `maks` ke 8.

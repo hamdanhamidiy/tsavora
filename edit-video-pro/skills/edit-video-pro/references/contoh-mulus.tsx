@@ -1,4 +1,4 @@
-/** Contoh utuh 9,4 dtk yang lolos mulus.py: piksel, orbit, kertas jadi latar, latar jadi kartu berbalik, kisi ke wajah. Butuh media/gambar/orang.webp (potongan) dan a-d.jpg; "dur": 9.4. Pelajari sambungannya, jangan disalin tampilannya. */
+/** Contoh utuh 9,4 dtk yang lolos irama.py --estafet: piksel, orbit, kertas jadi latar, latar jadi kartu berbalik, kisi ke wajah. Butuh media/gambar/orang.webp (potongan) dan a-d.jpg; "dur": 9.4. Pelajari sambungannya, jangan disalin tampilannya. */
 import React from 'react';
 import {AbsoluteFill, Img} from 'remotion';
 import {Ad, HOST, INK, Kanvas, useT, VH, VW, WHITE, YEL} from './kit';

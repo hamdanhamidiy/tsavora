@@ -2,13 +2,15 @@
 
 User sangat menyukai gaya ini dan memintanya jadi standar semua video, **dengan syarat tiap video baru tampil beda dan mengikuti isinya**. Yang tetap adalah cara berpikirnya; yang berganti adalah tampilannya.
 
+**Wujud pastinya ada di `patokan.md`**: empat video yang dikirim user sendiri pada 2026-12-30 sebagai contoh yang ia mau. Kalau ragu, ikuti berkas itu.
+
 ## Yang selalu ada
 
 1. **Tiap gagasan punya foto asli yang mewakilinya** dan bergerak sesuai arti kalimat (`foto-asli.md`).
 2. Selang-seling: wajah pembicara, kolase penuh, kartu foto di belakang orang, satu adegan ramai (meja, tumpukan, kerumunan), wajah lagi.
 3. Teks mengikuti ucapan kata demi kata: kata sambung kecil, satu kata kunci besar, kata penutup di selotip.
 4. Satu warna utama diambil dari footage, satu warna selotip yang kontras.
-5. Foto berpindah adegan lewat estafet (`transisi-mulus.md`): kartu jadi latar, latar jadi kartu. Transisi dan bunyi jatuh di kata, bukan di sela acak. Wajah minimal separuh durasi.
+5. Pergantian adegan berupa potong bersih di awal kalimat; `Raster`, `Dorong`, `Batang`, atau `Blok` hanya di pergantian gagasan. Transisi dan bunyi jatuh di kata, bukan di sela acak. Wajah minimal separuh durasi.
 6. Penutup mengulang satu foto kunci + judul + nama acara.
 
 ## Yang selalu diganti: jalankan peracik
@@ -25,7 +27,7 @@ Lalu pakai `tema.bahaya` sebagai `warna` di `daftar.json` untuk garis tepi poton
 
 | Bahan | Pilihan |
 |---|---|
-| `kertas` | krem, gelap, kraft, kotak (buku tulis), koran, warna |
+| `kertas` | krem, gelap, kraft, kotak (buku tulis), koran, warna, titik |
 | `bentuk` | kotak, lingkaran, sobek, lengkung, belah, garis, kuas |
 
 Satu video memakai satu kertas; boleh satu adegan `gelap` atau `warna` sebagai puncak lewat prop `kertas` di `Kolase`. `bentuk` boleh berganti sekali di tengah.

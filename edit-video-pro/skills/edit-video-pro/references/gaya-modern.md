@@ -4,7 +4,7 @@ Hasil bedah frame demi frame potongan podcast dan konten bisnis Indonesia. Yang 
 
 ## Pilih satu paket
 
-Baca isi videonya dulu, lalu pilih SATU paket sebagai bahasa utama dan paling banyak satu adegan pinjaman dari paket lain. Mencampur semuanya membuat video terasa seperti katalog efek.
+**Bakunya Kolase**, dengan susunan di `patokan.md`. Paket lain dipakai kalau isinya jelas menuntut itu atau user memintanya. Baca isi videonya dulu, lalu pilih SATU paket sebagai bahasa utama dan paling banyak satu adegan pinjaman dari paket lain. Mencampur semuanya membuat video terasa seperti katalog efek.
 
 | Paket | Cocok untuk | Teks | Latar dan gambar | Transisi |
 |---|---|---|---|---|
@@ -14,8 +14,6 @@ Baca isi videonya dulu, lalu pilih SATU paket sebagai bahasa utama dan paling ba
 | **Meja digital** | teknologi, data, penjelasan istilah, produktivitas | `Definisi`, `Kedip`, `PilKecil` | `LatarMeja`, `Meja`, `KartuMiring`, `Grafik` | `Blok`, potong bersih |
 | **Sinematik** (bawaan skill) | curhat, emosi, kisah pelan | `Susun`, `W` | `Bicara`, `Siluet`, `FilmLama`, `Neon` | `Leak`, potong bersih |
 
-Kolom Transisi di atas adalah bumbu paketnya. Sambungan utamanya tetap estafet dari `transisi-mulus.md`.
-
 ## Ukuran waktu
 
 Hasil ukur di 30 fps. Sudah menjadi nilai bawaan komponen; pakai ini kalau menulis gerak sendiri.
@@ -23,7 +21,7 @@ Hasil ukur di 30 fps. Sudah menjadi nilai bawaan komponen; pakai ini kalau menul
 | Gerak | Ukuran |
 |---|---|
 | Teks berkedip masuk | 0,2 dtk: tampil 100-25-50-25-67-100 %, bersamaan kabur mendatar ke tajam dan warna aksen ke putih |
-| Teks keluar | tidak memudar: `Huruf` terbang keluar 0,3 dtk selagi kata baru masuk; `Kedip` kabur mendatar 0,1 dtk |
+| Teks keluar | tidak memudar: kabur mendatar 0,1 dtk lalu hilang bersama potongan gambar |
 | Blok glitch | mulai 0,07 dtk sebelum sambungan, bertambah satu per satu, habis 0,34 dtk setelahnya |
 | Raster / dorong / batang | 0,42 / 0,38 / 0,62 dtk |
 | Siluet putih pembuka | tiga kedipan @ 0,033 dtk, selang 0,033 dtk, hanya di detik pertama video |
@@ -44,7 +42,7 @@ Hasil ukur di 30 fps. Sudah menjadi nilai bawaan komponen; pakai ini kalau menul
 
 **Coretan** `<Coret j at out x y s h r col tebal>`; `j`: `lingkar` `oval` (melingkari benda), `ombak` `garis` (bawah kata), `panah`, `percik`, `gelembung`, `silang`. Maksimal tiga per layar.
 
-**Transisi** (bumbu; penyambung utama antar-adegan ada di `transisi-mulus.md`)
+**Transisi**
 - `<Blok at seed?>` taruh di akhir `Kanvas`. Ganti `seed` tiap pemakaian.
 - `<Raster at id x? y?>` dan `<Batang at warna?>` membungkus adegan MASUK. Adegan masuk ditulis SETELAH adegan lama, dan `Ad` adegan lama diperpanjang sampai `at + 0.42` / `at + 0.62`, kalau tidak dasarnya hitam.
 

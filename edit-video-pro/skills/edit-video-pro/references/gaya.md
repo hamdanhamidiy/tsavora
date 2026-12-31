@@ -42,8 +42,6 @@ Geser ke warna merek atau footage. Satu aksen saja.
 
 ## Transisi
 
-Pilihan pertama selalu estafet (`transisi-mulus.md`). Tabel ini untuk bumbu di sela-selanya.
-
 | Sambungan | Pilihan |
 |---|---|
 | Gagasan baru, suasana sama | `Leak` 'warm' atau 'aksen' |
@@ -51,7 +49,7 @@ Pilihan pertama selalu estafet (`transisi-mulus.md`). Tabel ini untuk bumbu di s
 | Turun ke detail atau penjelasan | `Dorong` 'atas' |
 | Kejutan | potong langsung + `Kilat` + `hentak` |
 | Masuk ke pikiran | kamera maju ke wajah (`cam2.s` besar, `fokus`), lalu adegan grafis |
-| Kalimat yang sama berlanjut, orang yang sama | potong bersih, ubah `s` minimal 20% supaya tidak terasa melompat |
+| Kalimat yang sama berlanjut | potong bersih, ubah `s` minimal 20% supaya tidak terasa melompat |
 
 Jangan memakai transisi yang sama dua kali berturut-turut.
 

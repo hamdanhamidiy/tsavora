@@ -69,7 +69,7 @@ Semua waktu = detik di video jadi. Semua posisi = piksel kanvas (`VW` x `VH`), k
 | `Gambar` | `src a b kotak?=[x, y, w, h]`; simpan file di `media/gambar/` |
 | `Penutup` | `a miring? tebal sub? warna?` |
 
-Teks berkedip, blok glitch, raster, panggung, kolase, meja, kerumunan, grafik: `./modern`, lihat `gaya-modern.md`.
+Teks berkedip, blok glitch, raster, panggung, kolase, meja, kerumunan, grafik: `./modern`, lihat `gaya-modern.md`. Tangga, timbangan, penggaris, panel foto, foto penuh, tulisan tangan, bingkai panah: `./ilustrasi`, lihat `patokan.md`.
 
 ## Menulis adegan baru
 

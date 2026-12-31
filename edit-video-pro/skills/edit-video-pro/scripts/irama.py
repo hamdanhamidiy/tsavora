@@ -1,7 +1,9 @@
-"""Ukur kehalusan transisi video jadi (atau video referensi). python3 mulus.py [video.mp4]
+"""Ukur irama video jadi (atau video referensi) dan bandingkan dengan patokan user. python3 irama.py [video.mp4] [--estafet]
+Tanpa pilihan: harus ada perubahan gambar cukup sering, seperti references/patokan.md; potongan bersih itu wajar. --estafet = harus nyaris tanpa potongan keras (hanya kalau user meminta transisi menyambung).
 Potongan keras = beda antarframe yang melonjak sendirian; transisi mulus = beda yang naik lalu turun bertahap. Hasil: laporan + out/mulus.jpg (frame di sekitar tiap potongan keras)."""
 import sys,glob,os,json,subprocess as sp,numpy as np
-f=sys.argv[1] if len(sys.argv)>1 else (glob.glob('hasil/*1080p.mp4') or glob.glob('hasil/*.mp4'))[0]
+A=[x for x in sys.argv[1:] if not x.startswith('--')];EST='--estafet' in sys.argv
+f=A[0] if A else (glob.glob('hasil/*1080p.mp4') or glob.glob('hasil/*.mp4'))[0]
 v=json.loads(sp.run(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height,avg_frame_rate','-of','json',f],capture_output=True,text=True,check=True).stdout)['streams'][0]
 a,b=map(int,v['avg_frame_rate'].split('/'));fps=a/b;W=96;H=max(2,round(W*v['height']/v['width']/2)*2)
 r=sp.run(['ffmpeg','-v','error','-i',f,'-vf',f'scale={W}:{H}:flags=area','-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True,check=True).stdout
@@ -28,6 +30,11 @@ n=len(keras)+len(halus);print(f"{f}: {len(d)/fps:.1f} dtk, {fps:.0f} fps")
 print(f'potongan keras : {len(keras)}  '+', '.join(f'{q/fps:.2f}' for q in keras))
 print(f'gerak menyambung: {len(halus)}  '+', '.join(f'{p/fps:.2f}-{q/fps:.2f}' for p,q in halus))
 print(f'diam terlama   : {m/fps:.2f} dtk'+(f' sampai {akhir/fps:.2f}' if m else ''))
+L=len(d)/fps;q=sorted([0,L]+[x/fps for x in keras]+[x/fps for h in halus for x in h]);jeda,di=max((b-a,a) for a,b in zip(q,q[1:]))
+print(f'perubahan besar : tiap {L/max(1,n):.1f} dtk; terlama tanpa perubahan {jeda:.1f} dtk mulai {di:.1f}')
+if not EST:
+    ok=L/max(1,n)<=3.2 and jeda<=7 and m/fps<=.8
+    print('SESUAI PATOKAN' if ok else 'BELUM SESUAI PATOKAN: '+'; '.join(x for x,y in((f'perubahan terlalu jarang (patokan tiap 1,3-2,2 dtk)',L/max(1,n)>3.2),(f'terlalu lama tanpa perubahan mulai {di:.1f} dtk',jeda>7),(f'gambar diam sampai {akhir/fps:.2f} dtk, beri gerak kecil',m/fps>.8)) if y));sys.exit()
 if keras:
     os.makedirs('out',exist_ok=True);p=[q for s in keras[:8] for q in (s-2,s-1,s,s+1)];sp.run(['ffmpeg','-v','error','-y','-i',f,'-vf','select='+"'"+'+'.join(f'eq(n,{max(0,q)})' for q in p)+"'"+f',scale=200:-2,tile=4x{len(keras[:8])}','-frames:v','1','out/mulus.jpg'],check=True);print('lihat out/mulus.jpg: tiap baris = 2 frame sebelum, 2 frame sesudah')
 ok=len(keras)<=max(1,n*.3) and m/fps<.5

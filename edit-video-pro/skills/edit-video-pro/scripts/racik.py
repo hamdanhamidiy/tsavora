@@ -26,14 +26,14 @@ calon=W+R.sample(dasar,len(dasar));hue=next((h for h in calon if all(jauh(h,q)>=
 a2=(hue+R.choice([150,180,210,120]))%360
 def pilih(k,op,n=3):
     baru=[o for o in op if o not in [x.get(k) for x in H[-n:]]] or op;return R.choice(baru)
-kertas=pilih('kertas',{'gelap':['gelap','koran','warna'],'ceria':['warna','kotak','krem','kraft'],'tenang':['kotak','krem','warna','koran']}.get(su,['krem','gelap','kraft','kotak','koran','warna']))
+kertas=pilih('kertas',{'gelap':['gelap','koran','warna'],'ceria':['warna','titik','kotak','krem','kraft'],'tenang':['kotak','krem','warna','titik','koran']}.get(su,['krem','gelap','kraft','kotak','koran','warna','titik']))
 L=lambda h:.42 if 40<=h<=200 else .5
 utama=hx(hue,.82,L(hue)+.05 if kertas!='kraft' else .38);aksen=hx(a2,.95,.62 if not 215<=a2<=285 else .74)
 r={'sumber':nama,'hue':hue,'warna_dari':'footage' if hue in W else 'suasana','kertas':kertas,'bentuk':pilih('bentuk',['kotak','lingkaran','sobek','lengkung','belah','garis','kuas']),
- 'huruf':pilih('huruf',['bawaan','archivo playfair-display','bricolage-grotesque instrument-serif','space-grotesk fraunces','sora lora','familjen-grotesk newsreader','unbounded cormorant-garamond']),
- 'transisi':pilih('transisi',['Estafet kartu jadi latar + Huruf','Estafet latar jadi kartu berbalik + Dorong kiri','Kisi menukik ke wajah + Estafet','Piksel di belakang orang + Estafet','Orbit kartu + Dorong atas','Estafet label jadi latar + Kisi','Estafet + Raster sebagai bumbu','Estafet + Batang sebagai bumbu']),
+ 'huruf':pilih('huruf',['bawaan','archivo playfair-display','bricolage-grotesque instrument-serif','space-grotesk fraunces','sora lora','outfit cormorant-garamond','familjen-grotesk newsreader','unbounded cormorant-garamond']),
+ 'transisi':pilih('transisi',['Blok + potong bersih','Raster + Dorong kiri','Batang + potong bersih','Dorong atas + Kilat','Raster + Blok','Leak aksen + Dorong kiri']),
  'pembuka':pilih('pembuka',['strobo siluet','kolase penuh dengan pembicaranya di dalam','kartu foto berjatuhan lalu wajah','kata raksasa di belakang kepala','satu potongan foto besar + satu kata']),
- 'susunan':pilih('susunan',['kolase utama, 2 kartu di belakang orang, 1 meja','kartu di belakang orang utama, 2 kolase','Bingkai dan KartuMiring berfoto utama, 1 kolase','kolase + potongan foto mengitari orang','meja di awal sebagai peta cerita, lalu kolase per gagasan']),
+ 'susunan':pilih('susunan',['kolase utama, 2 kartu di belakang orang, 1 meja','kartu di belakang orang utama, 2 kolase','Bingkai dan KartuMiring berfoto utama, 1 kolase','kolase + potongan foto mengitari orang','meja di awal sebagai peta cerita, lalu kolase per gagasan','kolase utama, 1 adegan penjelas (./ilustrasi), foto di samping kepala','2 adegan penjelas (./ilustrasi), 1 kolase, 1 FotoPenuh']),
  'penutup':pilih('penutup',['potongan foto kunci + selotip','Bingkai mengecil','kartu Penutup cahaya','meja dilihat dari jauh','wajah pembicara jadi kolase']),
  'tema':{'gelap':hx(hue,.32,.065),'terang':'#FFF9F2','aksen':aksen,'bahaya':utama,'aman':'#3DBE7B'}}
 print(json.dumps(r,indent=1,ensure_ascii=False));print('dihindari dari riwayat:',[(x['sumber'],x['kertas'],x['bentuk']) for x in H] or 'belum ada riwayat')

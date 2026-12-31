@@ -16,9 +16,8 @@
 | `cek.mjs` macet atau error cache webpack | Beberapa proses membundel bersamaan. Jalankan satu per satu |
 | Adegan masuk `Raster`/`Batang` berdasar hitam | `Ad` adegan lama berakhir terlalu cepat; perpanjang sampai transisinya selesai |
 | Teks menyentuh wajah, rambut, atau HP | Ekor huruf g, j, p, y turun 0,2 kali ukurannya. Naikkan `y` atau `rapat` |
-| `mulus.py` menemukan potongan keras | Lihat `out/mulus.jpg`, sambungkan dengan `Estafet`, `Kisi`, `Piksel`, atau `Dorong` |
-| Gambar meloncat di akhir `Estafet` atau `Kisi` | Adegan sesudahnya tidak menggambar isi yang sama persis, atau mulainya bukan tepat di `at + len` |
-| Render transisi sangat lambat | Banyak `Gerak` sekaligus. Satukan dengan `GerakBanyak`, turunkan `maks` ke 8 |
+| `irama.py` bilang terlalu lama tanpa perubahan | Di rentang itu tambah satu pergantian: `cam` lain, foto di samping kepala, atau kolase. Jangan menambah efek kosong |
+| `Tangga`, `Penggaris`: benda menabrak teks | Teks di atas y 480. `Penggaris`: `dasar` - `tinggi` - tinggi benda `puncak` harus tetap di bawah teks |
 | Gambar bergetar kasar | Guncangan di atas 12 Hz di 60 fps terlihat seperti gambar rusak. Pakai `shake()` bawaan |
 | `qc.py` menandai kedipan | Lihat frame-nya. Neon, kilatan, dan guncangan memang terdeteksi; selain itu render ulang potongan itu |
 | Kata terakhir tertelan efek | Efek jatuh di atas kata. Turunkan `g` efek |

@@ -140,15 +140,16 @@ export const Bola: React.FC<{x: number; y: number; r: number; warna?: string; ti
 };
 
 /* ---------- adegan ---------- */
-export type Kertas = 'krem' | 'gelap' | 'kraft' | 'kotak' | 'koran' | 'warna';
+export type Kertas = 'krem' | 'gelap' | 'kraft' | 'kotak' | 'koran' | 'warna' | 'titik';
 export type Bentuk = 'kotak' | 'lingkaran' | 'sobek' | 'lengkung' | 'belah' | 'garis' | 'kuas';
 const GAYA = {kertas: ((P as any).gaya?.kertas ?? 'krem') as Kertas, bentuk: ((P as any).gaya?.bentuk ?? 'kotak') as Bentuk};
-const KERTAS: Record<Kertas, {bg: string; teks: string}> = {krem: {bg: '#EDEAE4', teks: '#141210'}, gelap: {bg: '#16151A', teks: '#FFFAF2'}, kraft: {bg: '#C9A67A', teks: '#1E140A'}, kotak: {bg: '#F3F5F7', teks: '#12151C'}, koran: {bg: '#DEDACF', teks: '#141210'}, warna: {bg: '', teks: '#141210'}};
+const KERTAS: Record<Kertas, {bg: string; teks: string}> = {krem: {bg: '#EDEAE4', teks: '#141210'}, gelap: {bg: '#16151A', teks: '#FFFAF2'}, kraft: {bg: '#C9A67A', teks: '#1E140A'}, kotak: {bg: '#F3F5F7', teks: '#12151C'}, koran: {bg: '#DEDACF', teks: '#141210'}, warna: {bg: '', teks: '#141210'}, titik: {bg: '', teks: '#141210'}};
 /** Alas kolase. Pilihan bawaan diambil dari "gaya" di project.json supaya satu video konsisten dan tiap video berbeda. */
 export const AlasKertas: React.FC<{jenis?: Kertas; warna?: string}> = ({jenis = GAYA.kertas, warna = RED}) => {
-  const bg = jenis === 'warna' ? campur(warna, '#FFFFFF', 0.72) : KERTAS[jenis].bg, g = jenis === 'gelap' ? '255,250,240' : '90,80,60';
+  const bg = jenis === 'warna' || jenis === 'titik' ? campur(warna, '#FFFFFF', 0.72) : KERTAS[jenis].bg, g = jenis === 'gelap' ? '255,250,240' : '90,80,60';
   return <AbsoluteFill style={{background: bg, overflow: 'hidden'}}>
     <AbsoluteFill style={{background: jenis === 'gelap' ? `radial-gradient(90% 60% at 50% 30%, ${hex(warna, 0.28)}, rgba(0,0,0,0) 70%)` : 'radial-gradient(120% 90% at 30% 10%, rgba(255,255,255,.75), rgba(255,255,255,0) 60%), radial-gradient(90% 60% at 90% 100%, rgba(70,60,45,.25), rgba(0,0,0,0))'}} />
+    {jenis === 'titik' ? <AbsoluteFill style={{backgroundImage: `radial-gradient(circle, ${hex(warna, 0.3)} 6px, transparent 7px)`, backgroundSize: '56px 56px'}} /> : null}
     {jenis === 'kotak' ? <AbsoluteFill style={{backgroundImage: 'linear-gradient(rgba(60,90,150,.16) 2px, transparent 2px), linear-gradient(90deg, rgba(60,90,150,.16) 2px, transparent 2px)', backgroundSize: '72px 72px'}} /> : null}
     {jenis === 'koran' ? <AbsoluteFill style={{columnCount: 4, columnGap: 26, padding: 34, fontFamily: 'IS', fontSize: 21, lineHeight: 1.25, color: 'rgba(30,26,20,.15)'}}>{Array.from({length: 190}).map((_, i) => <div key={i} style={{height: 13, marginBottom: 13, width: `${72 + random(`kr${i}`) * 28}%`, background: 'rgba(30,26,20,.10)'}} />)}</AbsoluteFill> : null}
     <AbsoluteFill style={{backgroundImage: `repeating-linear-gradient(91deg, rgba(${g},.03) 0 2px, transparent 2px 7px), repeating-linear-gradient(2deg, rgba(${g},.024) 0 1px, transparent 1px 5px)`}} />
