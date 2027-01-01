@@ -7,7 +7,7 @@ export const bagiTakarir = (kata, {maks = 17, jumlah = 4, sela = 0.32} = {}) => 
   for (let i = g.length - 1; i > 0; i--) if (g[i].length === 1 && g[i][0].w.length <= 4 && g[i - 1].length < jumlah && g[i - 1].at(-1).k === g[i][0].k && !/[.!?]$/.test(g[i - 1].at(-1).w) && g[i - 1].reduce((a, b) => a + b.w.length + 1, 0) + g[i][0].w.length <= maks + 3) { g[i - 1].push(...g[i]); g.splice(i, 1); }
   return g.map((w, i) => ({w, a: w[0].t - 0.05, b: Math.min(w.at(-1).e + 0.42, g[i + 1] ? g[i + 1][0].t - 0.05 : 1e9)})); };
 const huruf = (x, z, f) => { x.font = `${f === 'Besar' ? 400 : 800} ${z}px ${f}, sans-serif`; };
-const tinta = (x, s, X, Y, z, isi, {tepi = GARIS, lebar = 0.2, bayang = 0.055} = {}) => { x.lineJoin = 'round'; x.miterLimit = 2; x.strokeStyle = tepi; x.lineWidth = z * lebar; if (bayang) { x.save(); x.translate(0, z * bayang); x.strokeText(s, X, Y); x.restore(); } x.strokeText(s, X, Y); x.fillStyle = isi; x.fillText(s, X, Y); };
+const tinta = (x, s, X, Y, z, isi, {tepi = GARIS, lebar = 0.17, bayang = 0.05} = {}) => { x.lineJoin = 'round'; x.miterLimit = 2; x.strokeStyle = tepi; x.lineWidth = z * lebar; if (bayang) { x.save(); x.translate(0, z * bayang); x.strokeText(s, X, Y); x.restore(); } x.strokeText(s, X, Y); x.fillStyle = isi; x.fillText(s, X, Y); };
 const muat = (x, L, z, f, lebar) => { huruf(x, z, f); const w = Math.max(...L.map((s) => x.measureText(s).width)); if (w > lebar) { z *= lebar / w; huruf(x, z, f); } return z; };
 /** lewati(kelompok) = true bila teks besar di layar sudah berbunyi sama, supaya tidak tampil dua kali */
 /** orang(idKalimat) = {nama, warna} bila kalimat itu diucapkan tokoh: warna kata aktif ikut tokohnya dan namanya tampil kecil di atas takarir */

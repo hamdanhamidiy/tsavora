@@ -40,6 +40,9 @@ Kalau alat data media sosial tersambung (misalnya Windsor untuk TikTok), ambil s
 | ditonton tapi tidak dibagikan | tidak ada yang bisa ditandai | premis yang lebih dekat, kalimat yang bisa dikutip |
 Patokan empat video pertama user: detik 10 tersisa 40 sampai 51%, tuntas rata-rata 24 sampai 27%. Video baru dibandingkan dengan itu, lalu catat di memori. Komentar yang meminta sesuatu (jadi warga, lanjutan, topik) adalah ide gratis.
 
+## Menguji dugaan sebelum dijadikan aturan
+Menonton yang viral saja selalu menghasilkan "rahasia" yang ternyata juga ada di video sepi. Kalau menemukan ciri baru: ambil empat video teratas dan empat terbawah **di akun yang sama**, minta Gemini menilainya tanpa menyebut tayangannya, lalu hitung di berapa akun arahnya sama. Kurang dari 70 video atau searah di bawah tiga perempat akun: tulis sebagai dugaan. Satu video menghabiskan satu permintaan, jadi jatah harian habis di sekitar 70.
+
 ## Supaya tidak mandek
 - Buka memori: jenis pelaku, tempat, warna, ilmu, dan bentuk pembuka tiga video terakhir tidak dipakai lagi.
 - Sesudah riset menemukan kejanggalan, rahasia, atau ilmu yang bagus, **tambahkan ke `bank.json` milik proyek atau ke memori**, supaya kocokan berikutnya makin kaya.

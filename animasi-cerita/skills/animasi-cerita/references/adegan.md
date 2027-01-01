@@ -55,10 +55,11 @@ Suasana dalam ruang: `ruang` (siang) atau `lampu` (malam). Ganti warna dan nama 
 **Dasar:** `kotak(p,[w,h,t],bahan)`, `silinder(p,r,h,bahan,{r2})`, `bola(p,r,bahan)`, `prisma`, `bidang`, `pipa(titik,r,bahan)`, `papan(p,[w,h],{teks,warna,tulisan})`, `grup(p,(d)=>{…},{nama,hidup:true})`, `gerak((t)=>{…})`. Benda yang akan digerakkan harus dalam `grup` dengan `nama` dan `hidup: true`, lalu diakses lewat `d.benda.nama`. `p` adalah titik tengah alas.
 **Tanah dan alam:** `lantai(pola,warna,[w,t],[x,y,z])`, `lantaiBasah(0.5)` (pantulan hujan), `air([w,t],[x,y,z],warna,gelombang)`, `bukit([warna],z,tinggi)`, `gunung([x,y,z],[w,h],warna,salju)`, `pohon(p,{jenis: rindang|kelapa|cemara|kering|pisang|sakura, tinggi, warna, buah})`, `rumputan(n,[w,t],[x,y,z])`, `batuBesar(p,s)`, `langitBenda({bulan,matahari,awan})`.
 **Cuaca dan partikel:** `hujan(n)`, `salju(n)`, `debu(n)`, `kunang(n)`, `bara(n)`, `bintang(n)`, `butir({…})`.
-**Cahaya:** `lampuTitik(p,warna,kuat,jauh)`, `sorot(p,{tinggi,lebar,kuat})`, `lampuJalan([x,z],nyala)`, `lampuGantung(p)`, `jendela(p,[w,h],nyala)`, `apiUnggun(p)`, `api(p,s)`.
+**Cahaya:** `lampuTitik(p,warna,kuat,jauh)`, `sorot(p,{tinggi,lebar,kuat})` (berkas cahaya berdebu), `lampuJalan([x,z],nyala)`, `lampuGantung(p)`, `jendela(p,[w,h],nyala)`, `apiUnggun(p)`, `api(p,s)`.
 **Bangunan:** `bangunan([x,z],{w,h,t,dinding:[pola,warna],atap: datar|genteng|seng|benteng|pagoda,toko,papan})`, `deret({tema: kampung|kota|tua|jepang|istana, z: -10})`, `ruangan({w,h,t,dinding,lantai,jendela:[[x,y,w,h]]})`, `tiang([x,z],h)`, `pagar`, `kabel`.
 **Perabot dan barang:** `meja, kursi, ranjang, rak, tong, karung(p,s,warna,isi), petiKayu(p,s), lapak([x,z],{teks,isi: sayur|buah|ikan|telur|beras|rempah})`.
-**Kendaraan:** `motor, mobil({jenis:'truk'}), gerobak, kapal, rel, kereta` (beri `nama` untuk digerakkan).
+**Benda 3D sungguhan (`benda3d.md`, `katalog-benda3d.jpg`):** `model('bajaj', p, {nama, warna, rot})`; ada motor, bajaj, gerobak, kipas, galon, ricecooker, gas. Jok, setang, tutup, lampu, dan rodanya bergerak lewat `bagian` di bidikan. Benda yang belum ada dan jadi pusat cerita dibuat dari foto aslinya.
+**Kendaraan:** `motor` (3D), `mobil({jenis:'truk'}), gerobak, kapal, rel, kereta` (beri `nama` untuk digerakkan).
 **Orang latar:** `kerumunan(n,[x0,x1,z0,z1],{tema,pose,muka,hadap,tetap})`. Tema: kampung, kantor, kuno, kerajaan, eropa, prajurit, samurai, pelaut, pekerja, koboi, sekolah. Taruh di belakang atau di samping tokoh utama, jangan di depannya.
 **Benda datar bertinta:** `kartu('guci',p,{skala})`; daftar di `katalog-benda.jpg` (termasuk hewan dan `piring` nasi goreng).
 **Peta:** `peta(p,[w,h],{pusat:[bujur,lintang],lebar: derajat,titik:{TERNATE:[127.33,0.8]}})`, lalu di bidikan `peta: {titik: [['TERNATE','+0.2']], rute: [{dari,ke,di,lama}]}` dan kamera `ke: 'peta:TERNATE'` atau titik tengah papan. Garis pantai Asia Tenggara otomatis lebih rinci bila `lebar` 52 atau kurang.
@@ -120,11 +121,17 @@ Video di atas 40 detik wajib punya paling sedikit satu, sebaiknya tiga sampai de
 
 **Kamera pengintai:** `rekaman: {nama: 'TERAS', jam: '21.10.04', tanggal: '28-01-2027', cepat: 1}` pada bidikan membuatnya hitam putih, dilihat dari atas, bergaris, dengan REC dan jam berjalan (`cepat: 60` untuk waktu dipercepat). Hanya bila di ceritanya memang ada kamera.
 
+**nada: satu perasaan, satu warna.** `nada: 'tegang'` mewarnai bidikan itu: `hangat`, `dingin`, `tegang`, `sepi`, `marah`, `lega`, `konyol`. `nadaDi: 's28:nungguin'` membuatnya bergeser pelan mulai kata itu, tepat saat artinya berubah. Dua sampai empat adegan per video; kalau semuanya diwarnai, tidak ada yang terasa. Bidikan berurutan di saat yang sama memakai nada yang sama.
+
+**bingkai: melihat dari mata orang.** `bingkai: 'celah'` (pintu sedikit terbuka), `'lubang'` (lubang kunci), `'teropong'`. Hanya bila di ceritanya memang ada yang mengintip; sasarannya di tengah layar, paling banyak tiga per video.
+
 **lihat:** `lihat: 'meterAir'` atau titik `[x, y, z]` membuat mata dan kepala menuju ke sana; `lihat: null` kembali biasa. Pendengar otomatis menoleh ke orang yang sedang berbicara, jadi `hadap` cukup diisi kalau mau berbeda.
 
 **main:** `pose` dan `muka` dari `katalog-pose.jpg` dan `katalog-muka.jpg`; `hadap` 1 kanan, -1 kiri; `tengok` -0,9 sampai 0,9 (0 menatap kamera); `pegang` dari `katalog-benda.jpg`; `ke` + `lama` untuk berjalan (otomatis lari bila cepat); `ikut: 'kapal'` untuk menempel di benda bergerak. Tokoh yang `tokoh`-nya sedang bicara di naskah mulutnya bergerak sendiri; `bicara: true` memaksa.
 Tokoh berkumis: `senyum` tertutup kumis dan terlihat murung, pakai `tertawa`.
-Reaksi yang meyakinkan: ubah `tengok` dulu, 0,2 dtk kemudian baru `muka` dan `pose`.
+**Reaksi siap pakai** (mata, jeda, alis, lalu badan, sudah berurutan): `akting: [['s21:mana', {reaksi: 'sadar'}]]`. Pilihan: `sadar`, `ketahuan`, `telan` (menelan ludah), `luluh`, `malu`, `curiga`, `tersinggung`, `lega`, `menahanTawa`, `pucat`. Beri bidikannya 1 detik atau lebih sesudah kata pemicunya. Paling sedikit tiga per video pada orang yang **mendengar**.
+Muka campuran: `cemas`, `tahu`, `gengsi`, `perih`, `hangat`, `tahan`, `pucat`, `menahanTawa`, `berkaca`. Mulut orang yang bicara mengikuti huruf di naskah dengan sendirinya. Tangan berjari: `jari: 'buka'|'santai'|'kepal'` di pose buatan sendiri. Tokoh baru: `mata: '#5a3a1e'` (warna mata), `bulu: 1` (bulu mata).
+Reaksi buatan sendiri: ubah `tengok` dulu, 0,2 dtk kemudian baru `muka` dan `pose`.
 
 **teks:** `besar` (judul pendek atas, pakai \n), `pil` (keterangan tempat atau waktu; warna biru, merah, hijau, ungu, kuning, jingga, putih), `angka` ({dari, ke, awalan, akhiran, tahun: true untuk tahun}), `bunyi` ('BRUK!' dengan ledakan), `tanda` ('?', '!', 'Zzz' di atas kepala, pakai `pada`), `label` (panah ke benda, pakai `pada`), `cap` (keterangan pojok: TAMPAK SAMPING, KEMARIN, PERAGAAN), `chat` (pemberitahuan HP: `isi`, `dari`, `ikon`, `warna`), `panah` (arah gaya: `dari`, `ke`, `isi`, `warna`), `lingkar` (menandai petunjuk: `pada`, `besar`), `akhir` (kartu penutup, `ket` baris kecil), `kenalan` (kartu nama dan peran: `{jenis: 'kenalan', pada: 'tiwi', di: '+0.2', lama: 1.8}`; isinya diambil dari tokohnya), `hp` (layar HP dengan `isi` judul, angka naik `dari` `ke` `ket`, dan `komentar: […]`; letak `x`, `y`, `lebar`), `komentar` (gelembung komentar melayang: `isi: […]`, `jarak`, `besar`). Paling banyak satu teks besar per bidikan; takarir yang isinya sama dengan teks besar otomatis disembunyikan.
 
@@ -166,6 +173,13 @@ Paling sedikit empat tempat untuk cerita 75 detik ke atas, dan warna tiap tempat
 - Petunjuk ditanam terlihat di latar sejak awal, tanpa ditunjuk; ditandai `lingkar` baru saat terbongkar.
 - Pencerita "gue" tampil di dalam adegannya sendiri dan bereaksi; mulutnya diam saat kalimat `batin`.
 - Jangan mengulang set, kostum, dan urutan kamera dari video sebelumnya.
+
+**Yang dikerjakan acuan dan sering terlewat:**
+- Bukti penuh layar (`detail`) tiap kali benda itu disebut pertama kali.
+- Satu orang kecil di tempat luas (`jauh`, `pandang: 25`, resep `tinggal`) tepat sesudah ia ditinggal atau kalah. Jangan diisi teks.
+- Empat tempat atau lebih untuk cerita 90 detik ke atas, atau satu tempat yang jelas berubah: malam, hujan, kosong, ramai.
+- Ilmunya diperagakan **di tempat kejadian**, dengan benda yang ada di situ. Ruang peraga kosong memutus cerita.
+- Sesudah belokan, tahan satu muka 0,8 sampai 1,5 detik tanpa kalimat baru (`"jeda"` di naskah).
 
 ## Sepuluh detik pertama
 Di akun user separuh penonton pergi sebelum detik 10, jadi bagian ini dikerjakan paling lama. Pemeriksa meminta paling sedikit **6 perubahan** (potongan, kedatangan kamera, teks, kejadian), **3 ukuran bidikan**, dan **satu sudut** dari samping, atas, atau bawah. Susunan yang terbukti enak:

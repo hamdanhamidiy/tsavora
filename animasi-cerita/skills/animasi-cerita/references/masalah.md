@@ -35,3 +35,6 @@
 | Ingin menulis adegan sebelum suaranya ada | `python3 $S/scripts/taksir.py` membuat `waktu.json` perkiraan. Wajib ditimpa `suara.py` sebelum render. |
 | Dari belakang bahu, punggungnya menutupi lawan bicara | Geser orang yang membelakangi 0,6 m dari garis kamera ke wajah: pada `sudut` s dan beda z sebesar d, garisnya bergeser d × tan(s). |
 | Jatah satu model suara Gemini habis | `gemini-3.8-flash-tts` dan `gemini-3.8-flash-lite-tts` jatahnya terpisah; pindah model untuk tokoh yang belum selesai, jangan di tengah satu tokoh. |
+| Benda 3D tampak miring atau badannya pipih aneh | Tanda `miring` di `loft` terbalik: badan yang turun ke kanan miringnya negatif. |
+| `bagian "x.y" tidak ada` | Salah nama bagian atau benda belum diberi `nama`; pilihan yang benar ada di pesannya. |
+| `cari_foto.py`: situs menolak (429) | Alamat server ini sedang dibatasi situs itu. Jangan diulang-ulang; pakai cara Pexels yang tertulis di pesannya. |

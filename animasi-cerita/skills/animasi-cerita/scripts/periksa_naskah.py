@@ -11,6 +11,14 @@ Ambangnya dari video acuan yang dibedah satu per satu (references/viral.md). Bid
   "rahasia": "…"                 alasan manusiawi di balik kejanggalannya, satu kalimat, TIDAK diucapkan utuh di naskah
   "petunjuk": [{"tanam": "s7", "petik": "s27", "isi": "…"}]      hal kecil di awal yang baru berarti di akhir, paling sedikit dua
   "benang": [{"buka": "s1", "tanya": "siapa yang pesan?", "jawab": "s18"}]   pertanyaan di kepala penonton; jawab "lanjut" = dijawab di bagian berikutnya
+  "alat": pilihan, 2 atau 3 dari daftar di drama.md bagian "Alat yang membuat drama nempel":
+     {"ulang": {"di": ["s3", "s33"], "arti": ["galak", "sayang"]},                 kalimat yang sama, artinya lain
+      "pilihan": {"di": "s20", "untung": "diam dan dapat uang", "benar": "mengaku"}, tokohnya harus memilih
+      "tahu": {"di": "s5", "apa": "pipanya bocor"},                                  penonton tahu, tokohnya belum
+      "palsu": {"di": "s25", "apa": "semua mengira sudah selesai"},                 selesai palsu
+      "tangga": {"di": ["s9", "s11", "s13"], "apa": "satu benda, satu pengakuan"},   pengakuan beruntun
+      "lawan": {"siapa": "ratmi", "alasan": "…"}}                                    lawan yang alasannya masuk akal
+  "beda": "…"                    satu hal yang hanya ada di cerita ini, belum pernah di video acuan atau video sendiri
   "ilmu": {"isi": "…", "sumber": ["https://…"], "kalimat": ["s12", "s13"]}"""
 OBROL=set('nggak ngga gak udah terus mana tuh sih kan deh dong loh lah kok nih aja cuma ya kek banget gitu gini tapi malah eh oh emang padahal soalnya'.split())
 import sys,json,re,os,glob,statistics as st
@@ -113,6 +121,26 @@ def periksa(f):
         if N.get('pencerita'):
             gw=100*sum(w in('gue','gua','aku','saya') for q in W for w in q)/n
             if gw<2.5:R.append(f'kata "gue" cuma {gw:.1f} per 100 kata; pencerita harus mengalami, bukan merangkum. Acuan 4 sampai 6')
+    # alat drama: pilihan, bukan kewajiban (uji buta 2 Januari 2027 tidak membuktikan alat ini menambah tayangan)
+    AL=N.get('alat') or {};KENAL=('ulang','pilihan','tahu','palsu','tangga','lawan')
+    if r in DIALOG or r in('aturan-aneh','cara-kerja'):
+        for a in AL:
+            if a not in KENAL:H.append(f'alat "{a}" tidak dikenal. Pilihan: '+', '.join(KENAL))
+        for a,v in AL.items():
+            if a=='lawan' or a not in KENAL:continue
+            d=v.get('di') if isinstance(v,dict) else None;d=d if isinstance(d,list) else [d]
+            if any(i not in urut for i in d):H.append(f'alat.{a}: id kalimat tidak ada');continue
+            if a=='ulang':
+                q=[set(W[urut[i]]) for i in d]
+                if len(d)<2 or min(len(q[0]&x)/max(1,min(len(q[0]),len(x))) for x in q[1:] or [set()])<.6:H.append('alat.ulang: kalimatnya tidak benar-benar terulang; tulis ulang dengan kata yang sama supaya dikenali')
+                elif len(set(v.get('arti') or []))<2:H.append('alat.ulang: tulis dua arti yang berbeda; kalimat yang diulang dengan arti sama cuma pengulangan')
+                elif awal[urut[d[-1]]]-awal[urut[d[0]]]<.3*lama:R.append('alat.ulang: jaraknya kurang dari 30% video; artinya belum sempat berubah')
+            if a=='tangga' and len(d)<3:H.append('alat.tangga butuh paling sedikit tiga anak tangga')
+            if a=='palsu' and not .38<awal[urut[d[0]]]/lama<.9:R.append('alat.palsu sebaiknya di 40 sampai 90% video; terlalu awal belum ada yang dikira selesai')
+            if a=='tahu' and awal[urut[d[0]]]>.35*lama:R.append('alat.tahu: penonton baru diberi tahu di tengah; makin awal, makin lama tegangnya')
+        if len(AL)<2:R.append(f'baru {len(AL)} alat drama; pilih dua atau tiga (ulang, pilihan, tahu, palsu, tangga, lawan) dari drama.md')
+        elif len(AL)>4:R.append(f'{len(AL)} alat drama sekaligus; tiga sudah cukup, sisanya membuat cerita berdesakan')
+        if not N.get('beda'):R.append('"beda" belum diisi: satu hal yang hanya ada di cerita ini. Kalau tidak bisa ditulis, premisnya mungkin sudah pernah dibuat orang')
     # benang pertanyaan
     B=N.get('benang') or []
     if not B:H.append('"benang" belum ditulis: daftar pertanyaan yang dibuka dan dijawab. Tanpa ini tidak ketahuan di detik mana penonton kehilangan alasan bertahan')

@@ -55,5 +55,14 @@
  },
  "ruanganpsikologi": {
   "jenis": "kalimat yang bisa dipakai saat bertengkar"
+ },
+ "mfzanid": {
+  "jenis": "kiriman user; sebagian dibatasi wilayah atau berupa foto"
+ },
+ "cerita.indonesia7": {
+  "jenis": "kiriman user; sebagian dibatasi wilayah"
+ },
+ "timy.trav": {
+  "jenis": "kiriman user; sebagian dibatasi wilayah"
  }
 }

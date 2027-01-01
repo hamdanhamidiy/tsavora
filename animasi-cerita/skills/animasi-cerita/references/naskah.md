@@ -58,6 +58,16 @@ Angka akun user sendiri (Januari 2027, empat video, 97% lebih penontonnya dari F
 - Kalimat penutup memanggil kembali satu kata dari kalimat pertama.
 Uji sebelum merekam: baca hanya kalimat pertama tiap adegan. Kalau ceritanya masih bisa diikuti, alurnya sudah jelas.
 
+## 0d. Alat dan pembeda
+Sebelum kalimatnya, pilih dua atau tiga alat dari `drama.md` ("Alat yang membuat drama nempel") dan tulis satu hal yang hanya ada di cerita ini:
+```json
+"alat": {"tahu": {"di": "s4", "apa": "genset di lorong tertutup itu berbahaya"},
+         "palsu": {"di": "s15", "apa": "malingnya mengaku, semua tertawa"},
+         "pilihan": {"di": "s26", "untung": "diam, orang lain yang disalahkan", "benar": "mengaku"}},
+"beda": "malingnya memayungi barang curiannya"
+```
+Pemeriksa menolak `ulang` yang kalimatnya tidak sama atau artinya tidak berubah. Alat ini saran, bukan syarat; cerita yang jalan tanpa alat jangan dipaksa.
+
 ## 1. Benang dulu
 Penonton bertahan selama ada pertanyaan yang belum dijawab. Tulis daftarnya sebelum kalimat apa pun:
 ```json

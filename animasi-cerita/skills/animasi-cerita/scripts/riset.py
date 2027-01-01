@@ -187,6 +187,10 @@ Tiap tokoh: nama | rupa dan benda khas | maunya apa | kelemahannya | cara bicara
 Satu kalimat "X malah Y padahal Z". Lalu kejadian nyata sehari-hari apa akarnya.
 ## EDITAN
 Hitung dan uraikan: kira-kira berapa bidikan; rata-rata lama bidikan; jenis sambungan yang dipakai dengan contoh detiknya (potong biasa, potong di tengah gerakan, kamera meluncur tanpa potong, geser cepat kabur, zoom tembus, benda menutup layar, bentuk berubah jadi benda berikut, suara mendahului gambar); gerak kamera; benda/tokoh yang bergerak atau berubah bentuk; kapan gambar DIAM; cara menonjolkan hal penting (zoom, panah, warna, lambat). Apa yang membuatnya terasa mulus atau kasar.
+## MUKA DAN WARNA
+Daftar muka yang bereaksi TANPA bicara (detik, siapa, urutan perubahan wajahnya). Warna dan cahaya tiap adegan, kapan berubah dan perasaan apa yang ikut berubah. Gambar dari mata orang, benda bukti penuh layar, orang kecil di tempat luas: detiknya.
+## ALAT DRAMA
+Ada atau tidak, dengan detiknya; jangan dipaksakan ada: kalimat yang diulang dengan arti berubah; tokoh yang harus memilih padahal bisa diam; penonton tahu duluan; selesai palsu; pengakuan beruntun; lawan yang alasannya masuk akal; pencerita yang ikut salah. Satu gambar yang belum pernah ada di video lain.
 ## SUARA
 Cara bicara narator/tokoh (kecepatan, akting), musik latar (ada/tidak, suasananya, kapan berubah/berhenti), daftar efek bunyi dengan detiknya.
 ## TEKS LAYAR
@@ -250,7 +254,9 @@ def tonton():
         r=sp.run([ytdlp(),'-q','--no-warnings','-S','+size','-f','b[vcodec=h264][height<=1024]/b[vcodec^=h265]/bv*[height<=960]+ba/b','--print','after_move:%(uploader)s-%(id)s|%(view_count)s|%(description).300s','-o','riset/tonton/%(uploader)s-%(id)s.%(ext)s','--no-simulate',u],capture_output=True,text=True,timeout=170)
         if r.returncode:
             g=r.stderr.strip().split('\n')[-1];return u,None,'dibatasi wilayah oleh TikTok, lewati' if '10231' in g else g[:160]
-        k,v,c=r.stdout.replace('\n',' ').split('|',2);return u,(k.strip(),v,c.strip()),None
+        k,v,c=r.stdout.replace('\n',' ').split('|',2);k=k.strip()
+        if not any(os.path.exists(f'riset/tonton/{k}.{x}') for x in('mp4','webm','mkv')):return u,None,f'postingan foto, bukan video ({jt(int(v)) if v.isdigit() else v} tayangan: {c.strip()[:160]}), lewati'
+        return u,(k,v,c.strip()),None
     with Kolam(4) as p:H=list(p.map(unduh,T))
     import glob;ada=[]
     for u,d,e in H:

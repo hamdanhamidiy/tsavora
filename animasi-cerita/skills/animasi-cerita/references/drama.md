@@ -175,6 +175,23 @@ Bentuk tuduhan yang berulang di video teratas, semuanya milik umum: utang yang t
 - **Satu orang, satu cara bicara** (`semesta.md`). Tutup namanya, harus tetap ketahuan.
 - **Penonton punya pihak.** Di tengah video harus jelas ada dua kubu.
 
+## Alat yang membuat drama nempel
+Pilih **dua atau tiga** per video dan tulis di `"alat"` (`naskah.md`). Semuanya dibongkar dari video 2 sampai 12 juta tayangan. Uji buta tidak membuktikan alat ini menambah tayangan (`viral.md`, riset keempat); gunanya supaya penonton peduli dan ceritanya tidak datar.
+| Alat | Cara kerja | Contoh buatan sendiri | Salahnya |
+|---|---|---|---|
+| `pilihan` | Tokohnya bisa selamat dengan diam. Tunjukkan dulu untungnya diam, tahan satu napas, baru dia memilih. | "Padahal dia liat gue yang dorong. Gue tinggal diem, terus selesai." "Saya, Pak." | Pilihannya gampang; tidak ada yang hilang |
+| `tahu` | Penonton melihat bahayanya di awal, orang di cerita belum. Tegangnya berjalan sendiri. | Genset dimasukkan ke lorong, pintunya ditutup, semua memuji. | Dijelaskan narator; cukup diperlihatkan |
+| `palsu` | Di 40 sampai 90% semua lega, lalu satu pertanyaan kecil membuka yang lebih besar. | "Malingnya ngaku, ya udah kelar." "Kakek Salim mana?" | Masalah baru yang tidak ada hubungannya |
+| `tangga` | Satu benda ditemukan, tiap orang mengaku satu hal yang bukan dicari, makin lama makin berat. Tiga sampai enam anak tangga. | Dompet jatuh di rapat RT; tiga orang mengaku hal lain sebelum pemiliknya ketemu | Semua pengakuan sama beratnya |
+| `ulang` | Kalimat yang sama persis kembali dengan arti lain. Jaraknya 30% video atau lebih. | "Sebelas menit. Merem aja dulu." galak, lalu sayang | Diulang dengan arti yang sama |
+| `lawan` | Yang menghalangi punya alasan yang penonton setujui, lalu satu fakta mematahkannya. | "Itu iuran empat bulan." Benar, tapi ada orang di kamar tiga | Orang jahat karena jahat |
+
+**Pencerita ikut salah.** Yang paling keras menuduh ternyata penyebabnya. Tanam perbuatannya di 15% awal sebagai hal yang dibanggakan, petik sebagai pengakuan.
+**Aturan dibalik** (`aturan-aneh`): perlihatkan aturannya dari yang untung, lalu dari yang rugi, lalu tukar tempat keduanya.
+**Jalan keluar yang melahirkan masalah** (`cara-kerja`): ganti penyambungnya tiap kali: masalahnya, makanya, eh, sayangnya, akhirnya. Satu penyambung dipakai terus terdengar seperti daftar.
+**Satu hal yang hanya ada di cerita ini.** Tulis di `"beda"`. Kalau isinya bisa dipakai untuk video orang lain, cari lagi: yang mengingatkan orang pada satu video adalah satu gambar yang belum pernah mereka lihat (maling yang memayungi barang curiannya).
+Contoh utuh: `contoh/genset-dicolong/naskah.json` (empat alat) dan `contoh/sebelas-menit/` (dua alat).
+
 ## Meramu drama dengan ilmu
 Mulai dari ilmunya, cari tindakan yang **terlihat jahat atau bodoh bagi orang yang tidak tahu**: satu sebab-akibat yang bisa digambar → tindakan aneh yang lahir darinya → orang yang paling berhak marah → waktu yang mendesak → kejadian yang membuktikan → perbandingan dapur.
 Uji: ilmunya dicabut dan ceritanya masih jalan, berarti tempelan. Dramanya dicabut dan masih jalan, berarti cuma fakta.

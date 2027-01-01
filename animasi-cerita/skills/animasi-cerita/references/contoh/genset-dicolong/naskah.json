@@ -1,0 +1,213 @@
+{
+ "judul": "Mas Guntur Nyolong Genset Kontrakan",
+ "slug": "genset-dicolong",
+ "bahasa": "id",
+ "fps": 30,
+ "rumus": "dibenci-menjaga",
+ "pencerita": "bayu",
+ "suara": {
+  "mesin": "gratis",
+  "penutur": 5,
+  "tempo": 1.16,
+  "ekor": 0.9,
+  "tokoh": {
+   "bayu": {
+    "penutur": 5,
+    "suara": "Puck",
+    "arahan": "24-year-old courier telling a close friend about his landlady, wry, fairly quick. Casual Jakarta Indonesian. Says exactly the written words, adds nothing, no filler words. "
+   },
+   "ratmi": {
+    "penutur": 3,
+    "suara": "Kore",
+    "arahan": "62-year-old landlady, short flat sentences, hides worry behind a stern face. Casual Jakarta Indonesian. Says exactly the written words, adds nothing, no filler words. "
+   },
+   "tiwi": {
+    "penutur": 1,
+    "suara": "Leda",
+    "arahan": "Night-shift nurse, always exhausted, dry humour. Casual Jakarta Indonesian. Says exactly the written words, adds nothing, no filler words. "
+   },
+   "fikri": {
+    "penutur": 9,
+    "suara": "Fenrir",
+    "arahan": "Overconfident engineering student, always sure, usually wrong. Casual Jakarta Indonesian. Says exactly the written words, adds nothing, no filler words. "
+   },
+   "guntur": {
+    "penutur": 6,
+    "suara": "Umbriel",
+    "tempo": 1.05,
+    "arahan": "Big quiet repairman, soft voice, apologetic. Casual Jakarta Indonesian. Says exactly the written words, adds nothing, no filler words. "
+   },
+   "cici": {
+    "penutur": 4,
+    "suara": "Zephyr",
+    "arahan": "Curious 8-year-old girl, plain questions. Casual Jakarta Indonesian. Says exactly the written words, adds nothing, no filler words. "
+   },
+   "rt": {
+    "penutur": 7,
+    "suara": "Algieba",
+    "arahan": "Self-important neighbourhood chief, speaks like an announcement. Casual Jakarta Indonesian. Says exactly the written words, adds nothing, no filler words. "
+   },
+   "salim": {
+    "penutur": 8,
+    "suara": "Charon",
+    "arahan": "Retired sailor, gravelly, two-word complaints. Casual Jakarta Indonesian. Says exactly the written words, adds nothing, no filler words. "
+   }
+  }
+ },
+ "alur": [
+  "Mas Guntur membawa kabur genset saat listrik mati",
+  "JADI satu kontrakan mengejar dan meneriakinya maling",
+  "TAPI gensetnya dipayungi dan dia sendiri kehujanan",
+  "JADI dia dicoret dari ronda dan semua merasa urusannya selesai",
+  "TAPI Pak Salim tidak ikut keluar kamar",
+  "KARENA ITU ketahuan asap genset di lorong sudah masuk ke kamarnya",
+  "TAPI yang memasukkan genset ke lorong ternyata Bayu, dan dia bisa saja diam"
+ ],
+ "jelas": {
+  "siapa": "s1",
+  "masalah": "s1",
+  "mau": "s2"
+ },
+ "belok": [
+  {
+   "di": "s3",
+   "isi": "yang paling keras menuduh adalah penceritanya"
+  },
+  {
+   "di": "s9",
+   "isi": "layarnya gelap, gensetnya hilang"
+  },
+  {
+   "di": "s11",
+   "isi": "gensetnya dipayungi, orangnya basah"
+  },
+  {
+   "di": "s16",
+   "isi": "satu orang tidak ikut keluar"
+  },
+  {
+   "di": "s21",
+   "isi": "Pak Salim tidak mengenali Bayu"
+  },
+  {
+   "di": "s27",
+   "isi": "Bayu mengaku padahal bisa diam"
+  }
+ ],
+ "taruhan": {
+  "siapa": "salim",
+  "apa": "tertidur di kamar yang terisi gas buang dan tidak bangun lagi"
+ },
+ "rahasia": "Mas Guntur menjauhkan genset karena gas buangnya masuk kamar; ia sudah bilang dengan pelan dan tidak ada yang mendengar",
+ "petunjuk": [
+  {
+   "tanam": "s4",
+   "petik": "s26",
+   "isi": "Bayu sendiri yang memasukkan genset ke lorong"
+  },
+  {
+   "tanam": "s7",
+   "petik": "s28",
+   "isi": "ucapan pelan yang tidak ditanggapi"
+  },
+  {
+   "tanam": "s11",
+   "petik": "s29",
+   "isi": "payung genset menjadi tenda tetap di lapangan"
+  }
+ ],
+ "benang": [
+  {
+   "buka": "s1",
+   "tanya": "kenapa Mas Guntur mengambil gensetnya?",
+   "jawab": "s23"
+  },
+  {
+   "buka": "s11",
+   "tanya": "kenapa dipayungi, bukan dijual?",
+   "jawab": "s23"
+  },
+  {
+   "buka": "s16",
+   "tanya": "Pak Salim di mana, selamat tidak?",
+   "jawab": "s29"
+  },
+  {
+   "buka": "s24",
+   "tanya": "Bayu mengaku atau diam?",
+   "jawab": "s27"
+  },
+  {
+   "buka": "s7",
+   "tanya": "kapan orang akhirnya mendengar Mas Guntur?",
+   "jawab": "s33"
+  }
+ ],
+ "alat": {
+  "tahu": {
+   "di": "s4",
+   "apa": "penonton sadar genset di lorong tertutup itu berbahaya, orang-orangnya belum"
+  },
+  "palsu": {
+   "di": "s15",
+   "apa": "genset ketemu, malingnya mengaku, semua tertawa"
+  },
+  "pilihan": {
+   "di": "s26",
+   "untung": "diam, Mas Guntur yang disalahkan",
+   "benar": "mengaku di depan semua orang"
+  },
+  "lawan": {
+   "siapa": "rt",
+   "alasan": "gensetnya dibeli dari iuran empat bulan dan hujan memang bisa merusaknya"
+  }
+ },
+ "beda": "malingnya memayungi barang curiannya, dan bahayanya bukan di barang itu tetapi di tempat si pencerita menaruhnya",
+ "ilmu": {
+  "isi": "Gas buang genset mengandung karbon monoksida: tidak berbau dan tidak terlihat. Orang yang tidur bisa meninggal sebelum merasakan gejala. Genset hanya dipakai di luar, lebih dari 20 kaki (sekitar 6 meter) dari pintu dan jendela; bila pusing atau lemas segera ke udara segar dan minta bantuan medis.",
+  "sumber": [
+   "https://www.cdc.gov/carbon-monoxide/factsheets/generator-safety-fact-sheet.html",
+   "https://www.cdc.gov/carbon-monoxide/about/index.html",
+   "https://www.cpsc.gov/s3fs-public/Portable_Generator_Safety_Alert_2017_5123.pdf"
+  ],
+  "kalimat": [
+   "s23",
+   "s29"
+  ]
+ },
+ "kalimat": [
+  {"id": "s1", "teks": "Mas Guntur nyolong genset kontrakan, pas listrik mati, pas adu penalti.", "tokoh": "bayu", "batin": true, "nada": "telling a friend, outraged"},
+  {"id": "s2", "teks": "Dimohon balikin! Itu iuran empat bulan!", "tokoh": "rt", "nada": "official and furious"},
+  {"id": "s3", "teks": "Dan yang paling kenceng neriakin dia maling, ya gue.", "tokoh": "bayu", "batin": true, "nada": "dry, a little ashamed"},
+  {"id": "s4", "teks": "Soalnya gini. Listrik mati dari sore, ujan nggak berenti, jadi gensetnya gue masukin ke lorong. Biar nggak basah.", "tokoh": "bayu", "batin": true, "nada": "explaining, proud of the idea"},
+  {"id": "s5", "teks": "Bagus. Pintunya ditutup sekalian, biar nggak berisik.", "tokoh": "rt", "nada": "approving, official"},
+  {"id": "s6", "teks": "Semua setuju. Cuma Mas Guntur yang ngomong sesuatu, tapi pelan banget.", "tokoh": "bayu", "batin": true, "nada": "casual, brushing it off"},
+  {"id": "s7", "teks": "Maaf, Pak. Itu jangan di dalem.", "tokoh": "guntur", "nada": "very soft, apologetic"},
+  {"id": "s8", "teks": "Menurut teori, asepnya dikit kok, Mas.", "tokoh": "fikri", "nada": "confident, eyes on the screen"},
+  {"id": "s9", "teks": "Nggak ada yang nanggepin. Terus pas bolanya mau ditendang, layarnya gelap. Gensetnya udah nggak ada.", "tokoh": "bayu", "batin": true, "nada": "tense, then flat"},
+  {"id": "s10", "teks": "Nyarinya gampang. Ada garis lumpur dari lorong sampe lapangan, dan sendalnya ukuran empat lima.", "tokoh": "bayu", "batin": true, "nada": "detective voice, smug"},
+  {"id": "s11", "teks": "Kok gensetnya dipayungin?", "tokoh": "cici", "nada": "puzzled"},
+  {"id": "s12", "teks": "Beneran. Gensetnya udah mati, tapi dipayungin. Orangnya sendiri basah kuyup.", "tokoh": "bayu", "batin": true, "nada": "puzzled, slowing"},
+  {"id": "s13", "teks": "Mas Guntur, mulai besok nggak usah ikut ronda. Ini soal kepercayaan.", "tokoh": "rt", "nada": "cold, official"},
+  {"id": "s14", "teks": "Iya, Pak. Tapi semuanya udah keluar kamar, kan?", "tokoh": "guntur", "nada": "soft, really worried"},
+  {"id": "s15", "teks": "Kita malah ketawa. Genset ketemu, malingnya ngaku, ya udah kelar.", "tokoh": "bayu", "batin": true, "nada": "relieved, careless"},
+  {"id": "s16", "teks": "Kakek Salim mana?", "tokoh": "cici", "nada": "small, sudden"},
+  {"id": "s17", "teks": "Pak Salim itu kamar tiga, paling deket sama lorong. Dari jam tujuh dia bilang kepalanya pusing.", "tokoh": "bayu", "batin": true, "nada": "voice drops, realising"},
+  {"id": "s18", "teks": "Gue kira masuk angin. Gue suruh tidur aja.", "tokoh": "bayu", "batin": true, "nada": "quiet dread", "jeda": 0.45},
+  {"id": "s19", "teks": "Buka pintunya! Sekarang!", "tokoh": "guntur", "nada": "a huge shout, first time ever"},
+  {"id": "s20", "teks": "Tiga tahun gue tinggal di sini, baru sekali itu gue denger Mas Guntur teriak.", "tokoh": "bayu", "batin": true, "nada": "stunned"},
+  {"id": "s21", "teks": "Pak Salim di lantai. Matanya setengah melek, tapi dia nggak ngenalin gue.", "tokoh": "bayu", "batin": true, "nada": "whisper, scared"},
+  {"id": "s22", "teks": "Bawa keluar dulu, jangan ditolong di dalem! Telepon satu satu sembilan!", "tokoh": "tiwi", "nada": "sharp, fully awake"},
+  {"id": "s23", "teks": "Asep mesin ada racunnya, Bay. Nggak keliatan, nggak ada baunya. Orang tidur bisa nggak bangun lagi.", "tokoh": "tiwi", "nada": "low, tired, serious"},
+  {"id": "s24", "teks": "Siapa yang masukin genset ke dalem?", "tokoh": "rt", "nada": "quiet, for once not official"},
+  {"id": "s25", "teks": "Semua nengok ke Mas Guntur. Dia cuma nunduk.", "tokoh": "bayu", "batin": true, "nada": "heavy", "jeda": 0.45},
+  {"id": "s26", "teks": "Padahal dia liat gue yang dorong. Gue tinggal diem, terus selesai.", "tokoh": "bayu", "batin": true, "nada": "tempted, ashamed"},
+  {"id": "s27", "teks": "Saya, Pak. Saya yang masukin.", "tokoh": "bayu", "nada": "small, honest"},
+  {"id": "s28", "teks": "Saya juga salah. Ngomongnya kurang kenceng.", "tokoh": "guntur", "nada": "gentle, means it", "jeda": 0.45},
+  {"id": "s29", "teks": "Pak Salim pulang dua hari kemudian. Gensetnya sekarang di lapangan, ada tendanya sendiri, dua belas langkah dari pintu.", "tokoh": "bayu", "batin": true, "nada": "warm, settled"},
+  {"id": "s30", "teks": "Dan tiap listrik mati, Pak RT ngabsen semua kamar, satu-satu.", "tokoh": "bayu", "batin": true, "nada": "light"},
+  {"id": "s31", "teks": "Kamar delapan! Mas Guntur!", "tokoh": "rt", "nada": "official roll call"},
+  {"id": "s32", "teks": "HADIR, PAK!", "tokoh": "guntur", "nada": "enormous joyful shout"},
+  {"id": "s33", "teks": "Kurang kenceng.", "tokoh": "salim", "nada": "deadpan, sipping coffee"}
+ ]
+}

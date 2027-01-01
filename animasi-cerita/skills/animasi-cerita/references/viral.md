@@ -103,6 +103,32 @@ Daftar ini cepat basi. Topiknya jangan disalin; yang dipakai bentuknya. Tabel ha
 
 Tiga akun terakhir pelajaran yang murah: 47 dari 61 videonya **sudah berbentuk cerita** dan tetap sepi. Bentuk cerita saja tidak cukup. Yang tertinggi di masing-masing akun justru yang punya kecurangan, perlawanan, atau kejutan.
 
+## Riset keempat: kiriman user dan uji buta (2 Januari 2027)
+User mengirim 16 tautan (15 video). Sembilan ditonton utuh; lima dibatasi wilayah (@cerita.indonesia7, @cheff_tiktok, @katanya.s1h.gitu, @mfzanid, @timy.trav) dan satu berupa foto. Mekanisme yang terlihat, untuk dipakai sebagai **bahan kerajinan**:
+| Video | Tayangan | Yang dikerjakannya |
+|---|---|---|
+| @kacaurus, lomba kampung | 12,7 jt | Hadiah yang diperebutkan; satu benda memancing enam pengakuan beruntun; selesai palsu; pencarinya sendiri ternyata penyebabnya dan mengaku padahal bisa diam |
+| @ploxbox.id, aturan aneh | 8,6 jt | Satu kalimat diulang dengan arti baru; aturannya dilihat dari atas, dari bawah, lalu dibalik; gambar pembuka dibalik di akhir |
+| @kapten.arsitek | 6,7 / 3,9 / 2,0 jt | Tiap jalan keluar melahirkan masalah baru; penyambungnya bergantian; tetangga yang iri muncul terus |
+| @nirnalar_official, bagian 2 | 6,5 jt | Batas waktu yang diketahui semua orang; angka tanpa penjelasan; penonton tahu bahayanya duluan; berhenti satu detik sebelum hasilnya |
+| @saktibayang | 5,7 jt | Kalimat 3 sampai 6 kata, satu gambar per kalimat; ciri pelaku ditanam di detik 11 dan dipetik di 2:52 |
+| @ruanganpsikologi | 2,2 jt | Satu kalimat yang bisa langsung dipakai, diucapkan di detik 0 |
+
+**Lalu diuji.** Empat video teratas dan empat terbawah di tiap akun dinilai model yang **tidak diberi tahu tayangannya**: 71 video dari 11 akun (38 atas, 33 bawah; jatah habis sebelum rencana 96 selesai). p = peluang selisih sebesar itu muncul karena kebetulan; sekitar 28 ciri diuji, jadi satu p di bawah 0,05 memang wajar muncul sendiri.
+| Ciri | Atas | Bawah | p | Bacaan |
+|---|---|---|---|---|
+| Muka bereaksi tanpa bicara, per video | 7,5 | 5,2 | 0,29 | searah di 7 dari 9 akun, belum terbukti; murah, jadi dipakai |
+| Tokohnya harus memilih | 86% | 76% | 0,64 | tidak terbukti |
+| Kalimat diulang dengan arti baru | 44% | 39% | 0,89 | tidak terbukti |
+| Pencerita ikut bersalah | 56% | 48% | 0,97 | tidak terbukti |
+| Skor kejelasan alur | 8,8 | 8,8 | 0,56 | sama; jelas itu syarat masuk, bukan pembeda |
+| Skor kejutan | 6,9 | 7,4 | 0,04 | yang sepi malah sedikit lebih mengejutkan; jangan mengejar pelintiran demi pelintiran |
+| Jumlah tempat, tokoh, lelucon visual, hitung mundur | sama | sama | | bukan pembeda |
+
+Kesimpulannya: video sepi di akun yang sama **ditulis dan diedit hampir sama rapinya**. Yang membedakan ada di luar kerajinan: premis, pembuka, waktunya, dan undian penyebaran. Alat di `drama.md` membuat ceritanya lebih enak ditonton dan itu permintaan user, tetapi jangan pernah disebut kunci viral.
+
+Yang sedang ramai saat diukur: balas dendam dan strategi 2,7 kali biasanya, jalan dan kendaraan 2,2, sekolah 1,5, tetangga dan RT 1,3; sejarah 0,1, cinta 0,5, makanan 0,6. Paling banyak dibagikan: satu aturan absurd (@zukoanimate, 7 sampai 11% penonton) dan permainan kata 12 detik (@katanya.s1h.gitu, 10%). Angka ini cepat basi, jalankan `riset.py pantau` lagi.
+
 ## Akun user sendiri (@tsavorastudio, TikTok, empat video pertama)
 | Video | Detik | Tayangan | Ditonton tuntas (bagian rata-rata) |
 |---|---|---|---|
@@ -110,7 +136,7 @@ Tiga akun terakhir pelajaran yang murah: 47 dari 61 videonya **sudah berbentuk c
 | kunci motor disita | 122 | 1.764 | 25% |
 | toa Pak RT | 59 | 448 | 27% |
 | pisang goreng | 61 | 321 | 26% |
-Yang masih menonton: detik 1 86 sampai 88%, detik 3 63 sampai 70%, detik 5 56 sampai 64%, **detik 10 40 sampai 51%**, detik 20 29 sampai 39%, akhir 13 sampai 22%. Lebih dari 97% dari For You. Separuh penonton pergi sebelum detik 10, sesudah itu turunnya pelan. Jadi ceritanya menahan orang, pembukanya yang membocorkan mereka. Contohnya masih sedikit; ambil angka baru tiap lima video (`riset.md`).
+Yang masih menonton: detik 1 86 sampai 88%, detik 3 63 sampai 70%, detik 5 56 sampai 64%, **detik 10 40 sampai 51%**, detik 20 29 sampai 39%, akhir 13 sampai 22%. Lebih dari 97% dari For You. Separuh penonton pergi sebelum detik 10, sesudah itu turunnya pelan. Jadi ceritanya menahan orang, pembukanya yang membocorkan mereka. Tempat jatuhnya paling tajam: toa detik 6 ke 8, cengkeh detik 5 ke 8. Dibagikan nol atau satu kali per video, jadi belum ada alasan orang mengirimnya ke teman. Gambarnya dibanding acuan: hampir satu tempat, orang berbaris setinggi mata, bagian ilmu pindah ke ruang kosong. Contohnya masih sedikit; ambil angka baru tiap lima video (`riset.md`).
 
 ## Riset kedua, 427 video: yang membedakan dan yang tidak
 Angka = tayangan tengah **di dalam akun yang sama** (n = jumlah video).

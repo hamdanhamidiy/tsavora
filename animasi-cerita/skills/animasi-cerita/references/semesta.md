@@ -48,6 +48,10 @@ Lubang logika dan wajah kaku sama seringnya di video yang meledak dan yang sepi,
 - **Reaksi lebih dulu daripada jawaban.** Mata bergeser, baru bicara. Muka pendengar diperlihatkan saat kalimat penting, bukan muka yang mengucapkan.
 - **Salah dengan alasan yang benar.** Bayu menuduh karena buktinya memang menunjuk ke sana. Penonton harus ikut salah bersamanya.
 
+- **Peran tetap di kejadian besar**, supaya dikenali tanpa dijelaskan: yang menuduh (Bayu), yang membenarkan dengan teori (Fikri), yang meresmikan kesalahan (Pak RT), yang melihat duluan (Cici), yang sudah bilang (Mas Guntur), yang mengakhiri debat (Mbak Tiwi). Sekali-sekali tukar satu peran; penonton lama merasakannya.
+- **Wajah bertahap.** Orang tidak langsung kaget: matanya berhenti, alisnya naik, baru mulutnya. Pakai `{reaksi: 'sadar'}` dan kawan-kawannya (`adegan.md`), bukan satu `muka` yang meloncat.
+- **Perasaan dicampur.** `gengsi`, `tahan`, `menahanTawa`, `berkaca`, `hangat` lebih terasa orang daripada `marah` dan `sedih` penuh. Simpan yang penuh untuk satu saat saja.
+
 ## Hubungan yang menghasilkan cerita
 - Bayu menghindari Bu Ratmi tiap tanggal 5; Bu Ratmi tahu persis dia bersembunyi di mana.
 - Fikri dan Mas Guntur: teori lawan tangan. Yang satu keras dan salah, yang satu pelan dan benar.
