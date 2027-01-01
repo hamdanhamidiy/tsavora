@@ -1,6 +1,6 @@
 # Naskah
 
-Naskah menentukan hampir segalanya. Urutannya: pilih mesin di `drama.md`, tulis benang pertanyaannya, baru kalimatnya, lalu jalankan pemeriksa sampai bersih. Jangan membuat suara sebelum itu.
+Naskah menentukan hampir segalanya. Urutannya: pilih mesin di `drama.md`, tulis **alur, belokan, rahasia, dan benang**, baru kalimatnya, lalu jalankan pemeriksa sampai bersih. Jangan membuat suara sebelum itu.
 
 ## 0. Harus terdengar seperti orang curhat
 Video pertama skill ini lolos semua pemeriksaan, tetapi user menilainya tidak natural: suaranya seperti AI, dramanya tidak masuk akal, ilmunya ceramah, leluconnya tidak lucu. Bandingkan dua pembukaan dengan ilmu yang sama:
@@ -37,6 +37,27 @@ Tes cepat: ceritakan ulang ke teman dalam tiga kalimat **tanpa satu lelucon pun*
 
 Lelucon yang dipakai acuan, semuanya diucapkan serius: orang yang membela diri dengan alasan yang lebih memalukan; prioritas yang salah ("abis ini, sayang nasinya"); jawaban yang terlalu jujur; menghitung hal yang tidak perlu dihitung; lelucon lama yang kembali dengan arti baru. Sekitar satu atau dua per menit sudah cukup.
 
+## 0c. Jelas dulu, baru menarik
+Angka akun user sendiri (Januari 2027, empat video, 97% lebih penontonnya dari For You): tinggal 86 sampai 88% di detik 1, 63 sampai 70% di detik 3, **40 sampai 51% di detik 10**, 13 sampai 22% di akhir. Jadi yang harus dibenahi lebih dulu sepuluh detik pertama, dan di sana orang pergi karena belum paham atau belum peduli.
+```json
+"alur": ["Ibu kontrakan mematikan air sebelas menit tiap malam",
+         "JADI Bayu mengajak semua orang mogok bayar",
+         "TAPI ada garis kapur bertanggal di bawah kasurnya",
+         "JADI Bayu mengira mau diusir",
+         "PADAHAL airnya dimatikan untuk mencari bocor di bawah kamar itu",
+         "TAPI uang tukang galinya ada di sewa yang tidak dibayar"],
+"jelas": {"siapa": "s1", "masalah": "s1", "mau": "s8"},
+"belok": [{"di": "s9", "isi": "garis kapur bertanggal"}, {"di": "s19", "isi": "meterannya masih muter"}]
+```
+- `alur`: 5 sampai 9 langkah. Mulai langkah kedua diawali **TAPI, PADAHAL, JADI, atau KARENA ITU**. "Terus" dan "lalu" ditolak: itu urutan waktu, bukan sebab. Paling sedikit dua TAPI.
+- `jelas`: kalimat tempat penonton baru paham siapa dia (paling lambat detik 6), masalahnya (detik 8), dan dia mau apa (detik 22).
+- `belok`: saat keadaan berubah arah. Yang pertama sebelum detik 11, tiga atau lebih untuk video 50 detik ke atas, dan tidak lebih dari 30 detik tanpa belokan.
+- Paling banyak tiga orang muncul di 15 detik pertama. Orang baru dikenalkan **dengan perbuatan dan perannya**, bukan dengan nama saja; gambarnya dibantu teks `kenalan`.
+- Pindah tempat atau hari selalu ditandai di kalimatnya ("malemnya", "Jumatnya", "besoknya") atau dengan `pil` di layar.
+- Setiap 20 sampai 25 detik sebut lagi masalahnya dengan kata lain. Orang menonton sambil lalu.
+- Kalimat penutup memanggil kembali satu kata dari kalimat pertama.
+Uji sebelum merekam: baca hanya kalimat pertama tiap adegan. Kalau ceritanya masih bisa diikuti, alurnya sudah jelas.
+
 ## 1. Benang dulu
 Penonton bertahan selama ada pertanyaan yang belum dijawab. Tulis daftarnya sebelum kalimat apa pun:
 ```json
@@ -45,21 +66,24 @@ Penonton bertahan selama ada pertanyaan yang belum dijawab. Tulis daftarnya sebe
 ```
 - Yang pertama terbuka sebelum detik 5. Yang baru dibuka **sebelum** yang lama dijawab. Pemeriksa menunjukkan detik mana yang kosong.
 - Jawaban terakhir datang di 15% akhir. Sesudahnya paling banyak dua kalimat.
+- Yang terbuka di kalimat terakhir boleh dibiarkan: dari 276 video, 28% yang teratas berakhir menggantung, yang terbawah 17%.
 - Cerita bersambung: satu benang `"jawab": "lanjut"`, dibuka di kalimat terakhir.
 
 ## 2. Panjang
 | Rumus | Detik | Kata |
 |---|---|---|
-| misteri-hangat, drama-ilmu, sedih (satu bagian) | 75 sampai 125 | 180 sampai 285 |
-| salah-paham, absurd | 60 sampai 100 | 150 sampai 250 |
+| misteri-hangat, drama-ilmu, dibenci-menjaga (satu bagian) | **90 sampai 145** | 230 sampai 350 |
+| akal-akalan, aturan-aneh | 80 sampai 160 | 200 sampai 380 |
+| salah-paham | 75 sampai 110 | 190 sampai 270 |
+| syarat-aneh | 50 sampai 90 | 130 sampai 230 |
 | cara-kerja | 90 sampai 150 | 230 sampai 380 |
 | fakta, kisah-nyata | 30 sampai 65 | 80 sampai 165 |
 | strategi, versi lengkap | 180 sampai 540 | 450 sampai 1350 |
-Di @kalbotau dan @nirnalar_official yang 90 detik ke atas jauh lebih banyak ditonton, tetapi @garispustaka_ meledak dengan 72 detik. Dugaan terkuat: yang penting ceritanya sempat berbalik dua kali, bukan panjangnya. Kalau ceritamu habis di detik 50, jangan dipanjangkan.
+Di @kalbotau dan @nirnalar_official yang 90 detik ke atas jauh lebih banyak ditonton, tetapi @garispustaka_ meledak dengan 72 detik. Di 276 video pembanding, yang teratas bertengah 105 detik dan yang terbawah 88. Setelah dibandingkan dengan tetangga waktunya, 90 sampai 160 detik ditonton sekitar 1,4 kali lebih banyak daripada yang lebih pendek, dan di bawah 45 detik kurang dari separuhnya; di atas 160 detik turun lagi. Panjang itu harus diisi belokan dan napas, bukan isian: "terlalu cepat" lebih sering tercatat di video yang sepi. Di akun user yang masih baru, video 59 sampai 61 detik dan 122 detik sama-sama ditonton tuntas sekitar seperempat. Kalau ceritamu habis di detik 50, jangan dipanjangkan.
 
 ## 3. Kalimat
 - Satu kalimat satu gagasan, 3 sampai 18 kata, selang-seling panjang dan pendek. Kalimat pertama paling banyak 12 kata, atau dua sampai tiga kalimat pendek yang menyambung.
-- **Porsi dialog menurut mesin.** Di `misteri-hangat` pencerita memegang 60 sampai 75% kata, tokoh lain menyela pendek. Di `drama-ilmu` separuh kata atau lebih diucapkan tokoh. Narator hanya mengisi yang tidak bisa dikatakan orang: waktu, tempat, loncatan.
+- **Porsi dialog menurut mesin.** Di `misteri-hangat` pencerita memegang 60 sampai 75% kata, tokoh lain menyela pendek. Di `drama-ilmu` dan `syarat-aneh` separuh kata atau lebih diucapkan tokoh. Di `dibenci-menjaga` sekitar sepertiga. Di `akal-akalan` dan `aturan-aneh` narator dominan dan tokoh menyela satu baris. Narator hanya mengisi yang tidak bisa dikatakan orang: waktu, tempat, loncatan.
 - Cara bicara tiap orang berbeda: satu memotong, satu berbelit, satu cuma dua kata. Tutup nama pembicaranya; kalau masih ketahuan siapa, dialognya sudah jadi.
 - Bahasa lisan: "nggak", "udah", "malah", "ngapain". Hindari "merupakan", "tersebut", "kemudian", "namun".
 - Tiap kalimat harus bisa digambar.
@@ -80,7 +104,7 @@ Di @kalbotau dan @nirnalar_official yang 90 detik ke atas jauh lebih banyak dito
 2. Siapa yang akan kutandai di kolom komentar, dan kenapa?
 3. Kalimat mana yang bisa dibuang tanpa ada yang hilang? Buang.
 
-Contoh yang lolos: `contoh/token-nambah/naskah.json` (misteri-hangat, utuh, **acuan utama cerita**), `contoh/kunci-disita/naskah.json` (drama-ilmu, utuh, cara bicaranya natural), `contoh/gas-dapur/naskah.json` (drama-ilmu, utuh) dan `contoh/listrik-jeglek/naskah-1.json` (komedi-kampung, bagian 1 dari 3). Semuanya contoh bentuk, jangan dipakai ulang isinya.
+Contoh yang lolos: `contoh/sebelas-menit/naskah.json` (dibenci-menjaga, utuh, **acuan utama: alur, belokan, penutup yang kembali ke awal**), `contoh/token-nambah/naskah.json` (misteri-hangat, utuh), `contoh/kunci-disita/naskah.json` (drama-ilmu, utuh, cara bicaranya natural), `contoh/gas-dapur/naskah.json` (drama-ilmu, utuh) dan `contoh/listrik-jeglek/naskah-1.json` (misteri-hangat, bagian 1 dari 3). Semuanya contoh bentuk, jangan dipakai ulang isinya.
 
 ## Fakta
 - Klaim ilmu, sejarah, dan kisah nyata diperiksa lewat WebSearch sebelum direkam: dua sumber untuk klaim utama dan semua angka, tahun, nama. Tautannya di `sumber.md` dan `ilmu.sumber`.
@@ -93,7 +117,7 @@ Contoh yang lolos: `contoh/token-nambah/naskah.json` (misteri-hangat, utuh, **ac
 ```json
 {"judul": "…", "slug": "nama-berkas", "bahasa": "id", "fps": 30, "rumus": "misteri-hangat", "pencerita": "bayu", "bagian": 1, "dari": 3,
  "suara": {"mesin": "gratis", "penutur": 5, "tempo": 1.14, "ekor": 0.3, "tokoh": {"bayu": {"penutur": 5}, "guntur": {"penutur": 6, "tempo": 1.0}}},
- "taruhan": {}, "rahasia": "", "petunjuk": [], "benang": [], "ilmu": {},
+ "alur": [], "jelas": {}, "belok": [], "taruhan": {}, "rahasia": "", "petunjuk": [], "benang": [], "ilmu": {},
  "kalimat": [
    {"id": "s1", "teks": "Jangan sentuh saklarnya!", "tokoh": "guntur"},
    {"id": "s2", "teks": "Jam lima pagi, dia nahan tangan orang.", "tokoh": "bayu", "batin": true}]}

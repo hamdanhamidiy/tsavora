@@ -27,6 +27,11 @@
 | Label nama tidak diinginkan | `takarir: {nama: false}` di naskah.json. |
 | Pencerita "gue" mulutnya ikut bergerak | Kalimatnya belum diberi `"batin": true`. |
 | `cek.mjs`: orang berjajar dari depan, kurang benda | Ganti sebagian bidikan menurut tabel "Jangan membariskan orang" di `adegan.md`; contoh: `contoh/token-nambah/cerita.js`. |
+| Pemeriksa naskah menolak `alur` | Langkahnya diawali "terus" atau "lalu". Cari sebabnya: langkah ini terjadi KARENA apa? Kalau tidak ada sebabnya, buang. |
+| `cek.mjs`: 10 detik pertama kurang hidup | Tambah satu `kamera.jalur` dari benda ke muka, satu sudut samping atau atas, dan satu teks angka. Jangan hanya memotong lebih sering. |
+| Gerak kamera terasa menyentak | `lama` terlalu pendek untuk jaraknya, atau dua titik jalur terlalu rapat. Beri 0,7 dtk atau lebih tiap perpindahan dekat, 1,2 untuk yang jauh. |
+| `waktu "+NaN"` atau resep gagal | `tiba` harus waktu (`'+2.4'`, `'s5:kata'`) atau daftar waktu, satu untuk tiap sasaran di `lewat`. |
+| `qc.py`: gerak gambar di bawah acuan | Beri `kamera.jalur` pada bidikan terpanjang, orang yang berjalan, dan benda latar yang hidup; render ulang bidikan itu saja. |
 | Ingin menulis adegan sebelum suaranya ada | `python3 $S/scripts/taksir.py` membuat `waktu.json` perkiraan. Wajib ditimpa `suara.py` sebelum render. |
 | Dari belakang bahu, punggungnya menutupi lawan bicara | Geser orang yang membelakangi 0,6 m dari garis kamera ke wajah: pada `sudut` s dan beda z sebesar d, garisnya bergeser d × tan(s). |
 | Jatah satu model suara Gemini habis | `gemini-3.8-flash-tts` dan `gemini-3.8-flash-lite-tts` jatahnya terpisah; pindah model untuk tokoh yang belum selesai, jangan di tengah satu tokoh. |

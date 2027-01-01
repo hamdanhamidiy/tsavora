@@ -14,8 +14,13 @@ Kenapa perlu warga tetap: dua akun acuan yang tokohnya tetap (@kacaurus dan @sis
 | `cici` | Cici, 8 tahun, cucu Bu Ratmi. | Mau tahu semuanya. | Bertanya "kenapa?" sampai orang dewasa menyerah. Selalu melihat petunjuknya duluan. | pertanyaan polos | 4, tempo 1.12 |
 | `rt` | Pak RT (RT 09), berpeci dan batik hijau. | Mau dihormati; takut rapat sepi. | Semua hal dijadikan pengumuman resmi, lalu melanggarnya duluan. | aturan, administrasi, suara, listrik umum | 7 atau Gemini Algieba |
 | `salim` | Pak Salim, pensiunan pelaut, kamar 3. | Mau didatangi; tidak pernah bilang kesepian. | Satu kalimat dingin, lalu minum kopi. Ramalan hujannya tidak pernah meleset. | cuaca, laut, sejarah, arah | 8, tempo 1.0 |
+| `azam` | Azam, rumah nomor 10 bergarasi mobil, jaket biru, topi kuning. Masuk karena penonton memintanya. | Mau punya teman ngobrol; malu mengaku tidak bisa menyetir. | Punya mobil, tapi selalu menebeng motor Bayu. | mobil, gas buang, barang mahal yang tidak dipakai | 9 atau Gemini Achird |
 
-`boneka` adalah boneka uji untuk peragaan di `ruangUji`.
+Suara Gemini yang sudah dipakai, jangan diganti antar episode: Bayu Puck, Pak Salim Charon, Fikri Fenrir, Bu Ratmi Kore, Mas Guntur Umbriel, Mbak Tiwi Leda, Cici Zephyr, Pak RT Algieba, Azam Achird.
+
+`boneka` adalah boneka uji untuk peragaan di `ruangUji`. Tiap warga punya `peran` yang tampil di layar saat pertama bicara.
+
+**Penonton boleh jadi warga.** Azam lahir dari permintaan di komentar. Kalau ada komentar semacam itu dan user menyuruh, buat satu warga baru: satu benda khas, satu kebohongan kecil, satu alasan memaafkannya. Jangan memakai nama lengkap, foto, atau ciri asli orangnya.
 
 **Kamar sembilan** selalu terkunci, tetapi lampunya menyala tiap Jumat malam. Ini rahasia semusim: beri satu petunjuk tiap lima atau enam episode, jawab saat channel merayakan angka besar. Jangan dijawab lebih cepat.
 
@@ -30,9 +35,18 @@ Dipakai untuk memilih siapa pelakunya dan bagaimana dia mengelak. Satu orang = s
 | Fikri | yakin, sok ilmiah, tidak pernah mundur ("ya berarti salahnya rapi") | "bentar lagi sidang" | mengajari Cici berhitung | memakai istilah yang tidak ada | kacamata, sendok mi |
 | Cici | pertanyaan satu baris yang menohok | "aku nggak lihat" | menyimpan barang kecil orang supaya tidak hilang | menatap lama | kantong kresek isi temuan |
 | Pak Salim | dua sampai lima kata, keluhan | "ganggu" | melakukan hal yang dia keluhkan | menyalahkan bendanya | senter, kopi, peluit kapal |
+| Azam | sopan, kebanyakan alasan, selalu "sekalian" | "mobilnya lagi diservis" | menalangi bensin Bayu diam-diam | menawari jajan | kunci mobil yang masih berplastik |
 | Pak RT | kalimat pengumuman ("dimohon", "sesuai edaran") | "sudah koordinasi" | membayar dulu kekurangan iuran warga | menyebut pasal yang tidak ada | map, toa, stempel |
 
 Boleh berkembang, tidak boleh bertentangan: yang sudah terungkap di satu episode tetap berlaku di episode berikutnya. Catat ke memori satu baris per episode: siapa pelakunya, rahasianya, benda buktinya.
+
+## Supaya tokohnya terasa orang
+Lubang logika dan wajah kaku sama seringnya di video yang meledak dan yang sepi, jadi ini bukan kunci viral. Tetapi user meminta karakternya lebih hidup, dan penonton kembali untuk orangnya. Sebelum menulis, isi satu baris untuk tiap orang yang bicara lebih dari dua kali: **mau apa hari ini, takut apa, menyembunyikan apa dari siapa.**
+- **Muncul lewat perbuatan.** Bu Ratmi dikenalkan saat memutar keran, bukan dengan "ini Bu Ratmi, galak". Perannya cukup lewat teks layar.
+- **Satu hal kecil yang selalu dia lakukan** (kolom benda khas dan cara mengelak) muncul paling sedikit dua kali per video; yang kedua dengan arti lain.
+- **Berubah sedikit.** Yang paling yakin jadi diam; yang paling pelan jadi berteriak. Satu orang saja per video.
+- **Reaksi lebih dulu daripada jawaban.** Mata bergeser, baru bicara. Muka pendengar diperlihatkan saat kalimat penting, bukan muka yang mengucapkan.
+- **Salah dengan alasan yang benar.** Bayu menuduh karena buktinya memang menunjuk ke sana. Penonton harus ikut salah bersamanya.
 
 ## Hubungan yang menghasilkan cerita
 - Bayu menghindari Bu Ratmi tiap tanggal 5; Bu Ratmi tahu persis dia bersembunyi di mana.
@@ -43,9 +57,9 @@ Boleh berkembang, tidak boleh bertentangan: yang sudah terungkap di satu episode
 - Pak Salim dan Cici: satu tidak menjawab, satu tidak berhenti bertanya.
 
 ## Bibit misteri-hangat
-Kejanggalan → pelaku → rahasia → ilmu. Semua ilmunya wajib diperiksa dulu. Tambah lagi dengan `riset.py kocok`.
+Kejanggalan → pelaku → rahasia → ilmu. Semua ilmunya wajib diperiksa dulu. Tambah lagi dengan `riset.py kocok` (`--mesin dibenci-menjaga`, `akal-akalan`, `syarat-aneh`, `aturan-aneh`, `cara-kerja`). Yang bertanda **(sudah)** pernah dipakai di channel user.
 1. Token listrik Bayu tidak pernah habis → contoh naskah **dan adegan** sudah ada, jangan diulang.
-2. Struk belanja di dompet Bu Ratmi jadi kosong semua, dan hanya struk milik satu orang yang hilang tulisannya. (kertas struk peka panas; dia menyimpannya di dekat kompor supaya tidak ada yang tahu siapa yang dia belanjai)
+2. **(sudah)** Struk belanja di dompet Bu Ratmi jadi kosong semua, dan hanya struk milik satu orang yang hilang tulisannya. (kertas struk peka panas; dia menyimpannya di dekat kompor supaya tidak ada yang tahu siapa yang dia belanjai)
 3. Jemuran Mbak Tiwi sudah terlipat rapi tiap dia bangun, lipatannya segitiga. (cara melipat bendera dan layar di kapal; hujan bisa dibaca dari awan dan angin)
 4. Jam dinding kontrakan dimajukan tujuh menit oleh orang yang sama, tiap Senin. (kebiasaan telat; selisih jam)
 5. Fikri menerima surat "peringatan drop out" yang ejaannya terlalu bagus untuk kampus. (ciri surat palsu, modus penipuan)
@@ -56,9 +70,9 @@ Kejanggalan → pelaku → rahasia → ilmu. Semua ilmunya wajib diperiksa dulu.
 10. Kursi plastik di ujung gang selalu kembali ke tempatnya walau sudah dipindah tiga kali.
 
 ## Bibit salah-paham dan drama-ilmu baru
-1. Mas Guntur mencabut colokan kulkas warung Bu Ratmi di depan pembeli. (stopkontak bertumpuk yang panas; penghasutnya yang menambah cabang)
+1. **(sudah)** Mas Guntur mencabut colokan kulkas warung Bu Ratmi di depan pembeli. (stopkontak bertumpuk yang panas; penghasutnya yang menambah cabang)
 2. Pak Salim menahan pintu kamar mandi, padahal Fikri sudah kebelet dan semua orang marah. (cairan pemutih tercampur pembersih kerak menghasilkan gas beracun)
-3. Cici menolak mengembalikan dompet kepada orang yang menangis mencarinya. (cara memastikan pemilik: tanyakan isi yang tidak bisa dilihat dari luar)
+3. **(sudah)** Cici menolak mengembalikan dompet kepada orang yang menangis mencarinya. (cara memastikan pemilik: tanyakan isi yang tidak bisa dilihat dari luar)
 4. Bu Ratmi menyobek kuitansi pembayaran Bayu di depan semua warga. (nota tanpa tanggal dan nomor, cara membuktikan pembayaran)
 
 ## Dua belas bibit drama-ilmu
@@ -67,11 +81,19 @@ Kolom ilmu masih wajib diperiksa lewat WebSearch sebelum dipakai.
 2. Mas Guntur menahan tangan Mbak Tiwi di dapurnya sendiri. (gas lebih berat dari udara) → contoh naskah sudah ada
 3. Bayu dituduh menggelapkan paket yang isinya batu. (modus paket kosong dan bayar di tempat)
 4. Bu Ratmi membagi air panas gratis, got satu gang mampet. (minyak jelantah membeku di pipa)
-5. Toa musala menjerit tiap Pak RT pidato. (umpan balik suara)
-6. Satu kontrakan disuruh Pak Salim gelap-gelapan pas hujan pertama. (laron dan cahaya)
-7. HP Fikri dikubur di beras empat kilo milik Bu Ratmi. (kenapa beras tidak menolong)
+5. **(sudah)** Toa musala menjerit tiap Pak RT pidato. (umpan balik suara)
+6. **(sudah)** Satu kontrakan disuruh Pak Salim gelap-gelapan pas hujan pertama. (laron dan cahaya)
+7. **(sudah)** HP Fikri dikubur di beras empat kilo milik Bu Ratmi. (kenapa beras tidak menolong)
 8. Ada asap tebal dari kamar sembilan, pintunya didobrak warga. (pengasapan nyamuk dikira kebakaran)
 9. Cici menabur garam dua kilo keliling rumah karena ular. (kulit ular bersisik, garam tidak berpengaruh)
-10. Uang dua juta masuk ke rekening Bayu, orangnya minta balik. (modus salah transfer)
-11. Motor Bayu mati di banjir, Mas Guntur menyita kuncinya. (air di ruang bakar)
-12. Semua mengira Pak Salim pikun karena tiap sore menghitung detik setelah kilat. (jarak petir)
+10. **(sudah)** Uang dua juta masuk ke rekening Bayu, orangnya minta balik. (modus salah transfer)
+11. **(sudah)** Motor Bayu mati di banjir, Mas Guntur menyita kuncinya. (air di ruang bakar)
+12. **(sudah)** Semua mengira Pak Salim pikun karena tiap sore menghitung detik setelah kilat. (jarak petir)
+
+## Bibit untuk mesin lain
+Semua buatan sendiri dan belum dipakai. Ilmunya wajib diperiksa.
+**dibenci-menjaga:** Pak Salim membunyikan peluit tiap jam dua malam (memastikan tetangga bergenset masih menjawab; gas buang tak berbau). Mas Guntur mencopot tangga depan sebelas hari (tulangan besinya berkarat di dalam). Pak RT menebang satu-satunya pohon rindang dan diam waktu dimaki (batangnya kosong, condong ke kamar Cici).
+**akal-akalan:** Pak RT dan Bu Ratmi sama-sama menyewa pawang hujan, orangnya sama. Lima saksi melihat Bayu mencuri dari tempat yang ternyata tertutup tembok. Kas ronda hilang, gemboknya utuh, tetapi engselnya baru.
+**syarat-aneh:** Bayu mau pindah; Bu Ratmi setuju asal tiga malam dia yang mematikan lampu teras. Fikri mau berhenti kuliah; Mbak Tiwi setuju asal dia mengajari Cici pecahan sampai bisa.
+**aturan-aneh:** Di gang ini utang muncul di dahi orangnya; Bayu satu-satunya yang nol, dan semua orang takut. Di kontrakan ini barang pinjaman tumbuh makin besar sampai dikembalikan.
+**cara-kerja:** Kalau kamu punya warung dan satu colokan, kamu udah punya kebakaran. Kalau kamu gali lubang dan naruh gentong, kamu udah punya kulkas.

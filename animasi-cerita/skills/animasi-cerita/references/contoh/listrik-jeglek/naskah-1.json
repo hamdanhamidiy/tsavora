@@ -1,16 +1,21 @@
-{"judul": "Listrik Mati Tiap Jam 19.04 (Bagian 1)", "slug": "listrik-jeglek-1", "bahasa": "id", "fps": 30, "rumus": "komedi-kampung", "pencerita": "bayu", "bagian": 1, "dari": 3,
+{
+ "judul": "Listrik Mati Tiap Jam 19.04 (Bagian 1)",
+ "slug": "listrik-jeglek-1",
+ "bahasa": "id",
+ "fps": 30,
+ "rumus": "komedi-kampung",
+ "pencerita": "bayu",
+ "bagian": 1,
+ "dari": 3,
  "suara": {"mesin": "gratis", "penutur": 5, "tempo": 1.14, "ekor": 0.8, "tokoh": {"bayu": {"penutur": 5, "tempo": 1.14}, "guntur": {"penutur": 6, "tempo": 1.0}, "ratmi": {"penutur": 3, "tempo": 1.14}, "fikri": {"penutur": 9, "tempo": 1.16}, "cici": {"penutur": 4, "tempo": 1.12}}},
  "taruhan": {"siapa": "bayu", "apa": "semua warga ikut membayar tagihan yang naik"},
  "rahasia": "semua kamar menanak nasi di jam yang sama, jadi semuanya ikut bersalah",
  "petunjuk": [{"tanam": "s2", "petik": "s21", "isi": "jamnya selalu tujuh lewat empat"}],
- "benang": [
-  {"buka": "s1", "tanya": "kenapa mati di jam yang sama?", "jawab": "lanjut"},
-  {"buka": "s5", "tanya": "siapa yang nyolong listrik?", "jawab": "s24"},
-  {"buka": "s14", "tanya": "Fikri pelakunya?", "jawab": "s19"},
-  {"buka": "s25", "tanya": "kenapa baunya nasi?", "jawab": "lanjut"}],
- "ilmu": {"isi": "Pengaman meteran (MCB) memutus sendiri saat beban melebihi batas daya; itu melindungi kabel, bukan tanda rusak.",
-  "sumber": ["https://rri.co.id/palu/berita-lain/2669720/mcb-jadi-pengaman-utama-listrik-rumah-dari-korsleting", "https://new.abb.com/news/detail/81318/cegah-bahaya-korsleting-listrik-dengan-mcb-dari-abb"],
-  "kalimat": ["s16", "s17"]},
+ "benang": [{"buka": "s1", "tanya": "kenapa mati di jam yang sama?", "jawab": "lanjut"}, {"buka": "s5", "tanya": "siapa yang nyolong listrik?", "jawab": "s24"}, {"buka": "s14", "tanya": "Fikri pelakunya?", "jawab": "s19"}, {"buka": "s25", "tanya": "kenapa baunya nasi?", "jawab": "lanjut"}],
+ "ilmu": {"isi": "Pengaman meteran (MCB) memutus sendiri saat beban melebihi batas daya; itu melindungi kabel, bukan tanda rusak.", "sumber": ["https://rri.co.id/palu/berita-lain/2669720/mcb-jadi-pengaman-utama-listrik-rumah-dari-korsleting", "https://new.abb.com/news/detail/81318/cegah-bahaya-korsleting-listrik-dengan-mcb-dari-abb"], "kalimat": ["s16", "s17"]},
+ "alur": ["Satu kontrakan gelap tiap jam 19.04", "TAPI kamar sembilan yang kosong malah nyala", "JADI Bu Ratmi menggelar sidang", "TAPI tersangka paling diam cuma punya kipas", "JADI komputer Fikri yang disita", "TAPI besoknya tetap gelap", "JADI Bayu berjaga, dan bunyinya datang dari semua kamar"],
+ "jelas": {"siapa": "s1", "masalah": "s1", "mau": "s7"},
+ "belok": [{"di": "s3", "isi": "kamar kosong malah nyala"}, {"di": "s11", "isi": "tersangka pertama bersih"}, {"di": "s19", "isi": "tetap gelap walau komputernya disita"}, {"di": "s23", "isi": "bunyinya dari semua kamar"}],
  "kalimat": [
   {"id": "s1", "teks": "Gue lagi nyuap mi pas satu kontrakan gelap.", "tokoh": "bayu", "batin": true},
   {"id": "s2", "teks": "Jam tujuh lewat empat. Enam malam berturut-turut.", "tokoh": "bayu", "batin": true},
@@ -36,4 +41,6 @@
   {"id": "s22", "teks": "Cetek. Cetek. Cetek. Cetek.", "tokoh": "bayu", "batin": true},
   {"id": "s23", "teks": "Dari semua kamar. Barengan.", "tokoh": "bayu", "batin": true},
   {"id": "s24", "teks": "Berarti pelakunya bukan satu orang.", "tokoh": "bayu", "batin": true},
-  {"id": "s25", "teks": "Dan anehnya, habis gelap, satu kontrakan bau nasi.", "tokoh": "bayu", "batin": true}]}
+  {"id": "s25", "teks": "Dan anehnya, habis gelap, satu kontrakan bau nasi.", "tokoh": "bayu", "batin": true}
+ ]
+}

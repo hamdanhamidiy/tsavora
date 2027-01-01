@@ -7,7 +7,8 @@
   python3 riset.py tonton --shorts 4 ["kata kunci"]     cari Shorts paling ramai minggu ini lalu ditonton Gemini langsung dari tautannya
   python3 riset.py pola                                hitung pola dari semua yang sudah ditonton di riset/tonton/
   python3 riset.py nyata ["kata kunci" …]              berita receh yang benar-benar terjadi dan yang sedang dicari orang -> riset/nyata.md
-  python3 riset.py kocok [--n 8] [--benih kata]        campuran acak warga x kejanggalan x rahasia x ilmu, supaya tidak mandek
+  python3 riset.py kocok [--n 8] [--mesin nama]        bibit acak untuk enam mesin drama, supaya tidak mandek
+  python3 riset.py ukur [berkas.mp4|id …]              ukur editannya: potongan, gerak, gambar diam, dibanding acuan (tanpa nama: semua yang sudah ditonton)
   python3 riset.py tonton --teratas 6                  enam yang paling meledak di laporan terakhir
   python3 riset.py kalender [--hari 45]                momen Indonesia yang akan datang + bibit cerita
   python3 riset.py tambah akun [yt:channel] …          tambah akun acuan
@@ -71,12 +72,14 @@ TEMA={'uang & utang':r'utang|bon\b|ribu|juta|bayar|harga|murah|mahal|gaji|uang|d
 CIRI={'dibuka ucapan tokoh':r'^\s*[“"]','ada angka pasti':r'\d|\b(dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh|puluh|ratus|ribu|juta)\b','ada yang dilarang/dimarahi/dituduh':r'malah|padahal|dimarah|ngamuk|diusir|dipecat|dilarang|dituduh|ngelarang|murka|diseret','mengajak memihak/menebak':r'tebak|belain|menurut kamu|kalau kamu|pantas .* nggak|yang salah','bersambung':r'bagian \d|part ?\d|episode ?\d|eps ?\d|bersambung','ada iklan':r'kunjungi|pakai kode|promo|daftar sekarang|#ad\b|#iklan'}
 IKLAN=r'kunjungi|pakai kode|promo\b|daftar sekarang|#ad\b|#iklan|pesan animasi|pesan jasa|jasa animasi|link di bio|saweria'
 def nilai(V):
-    """kali = tayang dibanding kebiasaan akunnya sendiri; video muda disetarakan ke umur 3 hari (perkiraan)"""
+    """kali = tayang dibanding video lain di akun dan masa yang sama; video muda disetarakan ke umur 3 hari (perkiraan)"""
     g=collections.defaultdict(list)
     for x in V:x['jam']=max((KINI-x['t'])/3600,1);x['setara']=x['v']/min(1,(x['jam']/72)**.55);g[x['akun']].append(x)
     for L in g.values():
-        m=st.median([x['setara'] for x in L]) or 1
-        for x in L:x['kali']=x['setara']/max(m,1);x['perjam']=x['v']/x['jam'];x['pbagi']=100*x['bagi']/max(x['v'],1);x['psuka']=100*x['suka']/max(x['v'],1)
+        for x in L:
+            # dibanding delapan video yang tayangnya paling berdekatan, supaya akun yang sedang naik tidak menipu
+            T=sorted((y for y in L if y is not x),key=lambda y:abs(y['t']-x['t']))[:8];x['kali']=x['setara']/max(st.median([y['setara'] for y in T]) if T else x['setara'],1)
+        for x in L:x['perjam']=x['v']/x['jam'];x['pbagi']=100*x['bagi']/max(x['v'],1);x['psuka']=100*x['suka']/max(x['v'],1)
     return g
 def baris(x,n=130):
     w=dt.datetime.fromtimestamp(x['t'],W);return f"| {x['akun']} | {w:%d/%m %H}.00 | {jt(x['v'])} | {x['kali']:.1f}x | {x['pbagi']:.1f}% | {x['d']:.0f} | {x['c'][:n].replace('|','/')} | {x['id']} |"
@@ -104,6 +107,7 @@ def pantau():
     if gagal:o+=['**Gagal dibuka:** '+'; '.join(gagal)]
     o+=['\n## Meledak (paling banyak 4 per akun)',KEP]+[baris(x) for x in campur(sorted(N,key=lambda x:-skor(x)),4,18)]
     M=[x for x in N if x['jam']<=72 and x['kali']>=1];o+=['\n## Sedang naik (umur di bawah 3 hari)',KEP]+[baris(x) for x in campur(sorted(M,key=lambda x:-x['perjam']),4,12)]
+    Z=sorted([x for x in B if x['jam']>=12],key=lambda x:-x['v']/max(x['jam'],24));o+=['\n## Paling kencang: tayangan per hari (inilah yang sedang viral, bukan yang terbesar sepanjang masa)','| per hari | '+KEP.split('\n')[0][2:],'|---'+KEP.split('\n')[1]]+[f"| {jt(x['v']*24/max(x['jam'],24))} {baris(x)}" for x in campur(Z,3,16)]
     o+=['\n## Paling dibagikan (tanda orang menyuruh temannya menonton)',KEP]+[baris(x) for x in campur(sorted([x for x in B if x['v']>5e4],key=lambda x:-x['pbagi']),3,10)]
     o+=['\n## Yang tidak jalan (pelajari bedanya)',KEP]+[baris(x) for x in campur(sorted([x for x in N if x['jam']>48],key=lambda x:x['kali']),2,8)]
     def tabel(R,jud):
@@ -169,27 +173,34 @@ def ramal():
     with contextlib.redirect_stdout(s):kalender()
     print(s.getvalue());open('riset/ramalan.md','w').write('\n'.join(o)+'\n\n'+s.getvalue());print('-> riset/ramalan.md')
 # ---------- menonton
-BEDAH="""Kamu penulis naskah komedi/drama pendek Indonesia yang membedah MEKANISME video ini. Tonton gambar DAN suaranya sampai habis. Bahasa Indonesia, konkret, jangan mengarang; kalau tidak terdengar tulis (tidak jelas).
+BEDAH="""Kamu dosen penulisan naskah dan penyunting video yang membedah video pendek ini untuk dipelajari MEKANISME-nya. Tonton gambar DAN suaranya sampai habis. Bahasa Indonesia, konkret, tanpa basa-basi, tanpa memuji. Jangan mengarang; kalau tidak terdengar tulis (tidak jelas).
+
 ## TRANSKRIP
-Semua ucapan berurutan, tiap baris: [m:ss] NAMA/NARATOR: kata-kata persis seperti diucapkan.
-## GAMBAR
-Teknik, sudut kamera, apa yang diperlihatkan selain orang (benda, kertas, tangan, rekaman kamera), mimik.
+Semua ucapan berurutan, tiap baris: [m:ss] NAMA/NARATOR: kata-kata persis seperti diucapkan (bahasa gaul dipertahankan).
+## SEPULUH DETIK PERTAMA
+Baris per detik dari 0 sampai 10: [detik] yang TERLIHAT bergerak di layar | yang TERDENGAR | teks. Lalu: pertanyaan apa yang muncul di kepala penonton, di detik berapa sudah jelas SIAPA, DI MANA, dan MASALAHNYA APA.
+## ALUR
+Ceritakan ulang dalam 5 kalimat. Lalu rantai: kejadian 1 -> karena itu -> 2 -> tapi -> 3 (tandai detik tiap belokan). Lalu: bagian mana yang membingungkan penonton baru, dan cara video menjaga supaya jelas (menyebut nama, mengulang, teks, benda, peta, dll).
+## KARAKTER
+Tiap tokoh: nama | rupa dan benda khas | maunya apa | kelemahannya | cara bicaranya + satu kutipan khas | diperkenalkan dengan perbuatan apa di detik berapa | berubah jadi apa di akhir.
 ## PREMIS
-Satu kalimat "X malah Y padahal Z".
-## RANTAI SEBAB
-Kejadian 1 -> karena itu -> 2 -> tapi -> 3, beserta detik saat ceritanya berbalik.
-## PETUNJUK
-Hal kecil yang ditanam di awal dan baru berarti belakangan: [detik tanam] -> [detik petik].
-## LELUCON
-[m:ss] kutipan | kenapa lucu (watak, akibat, panggilan balik, muka datar, kontras).
+Satu kalimat "X malah Y padahal Z". Lalu kejadian nyata sehari-hari apa akarnya.
+## EDITAN
+Hitung dan uraikan: kira-kira berapa bidikan; rata-rata lama bidikan; jenis sambungan yang dipakai dengan contoh detiknya (potong biasa, potong di tengah gerakan, kamera meluncur tanpa potong, geser cepat kabur, zoom tembus, benda menutup layar, bentuk berubah jadi benda berikut, suara mendahului gambar); gerak kamera; benda/tokoh yang bergerak atau berubah bentuk; kapan gambar DIAM; cara menonjolkan hal penting (zoom, panah, warna, lambat). Apa yang membuatnya terasa mulus atau kasar.
+## SUARA
+Cara bicara narator/tokoh (kecepatan, akting), musik latar (ada/tidak, suasananya, kapan berubah/berhenti), daftar efek bunyi dengan detiknya.
+## TEKS LAYAR
+Takarir: letak, jumlah kata sekali tampil, warna, animasi. Teks lain: label, angka, judul.
+## LUCU ATAU HARU
+Tiap momen: [m:ss] kutipan/kejadian | kenapa kena (pemasangan di detik berapa, pelunasan di mana, jenisnya).
 ## ILMU
-Pengetahuan nyata, di detik berapa, lewat kejadian apa; atau "tidak ada".
+Pengetahuan nyata, di detik berapa, lewat kejadian atau gambar apa, berapa lama; atau "tidak ada".
 ## KENAPA DITONTON SAMPAI HABIS
-Pertanyaan yang menggantung per bagian waktu, dan kalimat penutup persisnya.
+Pertanyaan yang menggantung per bagian waktu. Kalimat penutup persisnya. Kenapa orang membagikan atau berkomentar.
 ## LEMAHNYA
 Yang paling lemah.
 ## DATA
-Satu baris JSON sahih: {"jenis":"cerita|fakta|campuran","pov":"gue|narator|kamu","tokoh_bicara":n,"jumlah_lelucon":n,"ada_ilmu":true,"ilmu":"singkat","detik_konflik":n,"detik_balik":[n],"taruhan":"singkat","pemicu":"singkat","sebab_sebenarnya":"singkat","akhir":"lelucon|haru|gantung|nasihat|ajakan","emosi":"singkat"}"""
+Satu baris JSON sahih: {"jenis":"cerita|fakta|proses|andai-andai|nasihat|campuran","pov":"gue|narator|tokoh|kamu","tokoh_bicara":n,"tokoh_bernama":n,"jumlah_lelucon":n,"ada_ilmu":true,"ilmu":"singkat","detik_siapa_jelas":n,"detik_masalah_jelas":n,"detik_balik":[n],"jumlah_bidikan":n,"sambungan_utama":"singkat","kamera_bergerak_terus":true,"musik":true,"jumlah_efek_bunyi":n,"taruhan":"singkat","pemicu":"singkat","sebab_sebenarnya":"singkat","akhir":"lelucon|haru|gantung|nasihat|fakta|ajakan|puas","emosi":"singkat","tempat":"singkat","pembuka":"ucapan tokoh|kejadian|pertanyaan|pernyataan aneh|angka|ajakan kamu|judul"}"""
 MODEL=['gemini-3.5-flash-lite','gemini-flash-lite-latest','gemini-3.1-flash-lite']
 def gemini(isi,mulai=0):
     """tiga model ringan bergantian; jatah gratisnya sekitar 15 permintaan per menit per model. None bila semuanya menolak"""
@@ -269,8 +280,8 @@ def pola():
         except ValueError:continue
         d.update(v=float(v[1])*{'jt':1e6,'rb':1e3}.get(v[2],1),d=int(v[3]),n=os.path.basename(f)[:-3]);D.append(d)
     if len(D)<4:sys.exit(f'baru {len(D)} video yang terbedah lengkap; tonton paling sedikit 4')
-    D.sort(key=lambda d:-d['v']);o=['| video | dilihat | dtk | konflik dtk | berbalik | lelucon/menit | ilmu | sebab sebenarnya | akhir |','|---|---|---|---|---|---|---|---|---|']
-    for d in D:o.append(f"| {d['n'][:34]} | {jt(d['v'])} | {d['d']} | {d.get('detik_konflik')} | {len(d.get('detik_balik') or [])} | {60*(d.get('jumlah_lelucon') or 0)/d['d']:.1f} | {str(d.get('ilmu') if d.get('ada_ilmu') else '-')[:40]} | {str(d.get('sebab_sebenarnya','-'))[:60]} | {d.get('akhir')} |")
+    D.sort(key=lambda d:-d['v']);o=['| video | dilihat | dtk | masalah jelas dtk | berbalik | bidikan | lelucon | ilmu | sebab sebenarnya | akhir |','|---|---|---|---|---|---|---|---|---|---|']
+    for d in D:o.append(f"| {d['n'][:34]} | {jt(d['v'])} | {d['d']} | {d.get('detik_masalah_jelas',d.get('detik_konflik'))} | {len(d.get('detik_balik') or [])} | {d.get('jumlah_bidikan','-')} | {d.get('jumlah_lelucon') or 0} | {str(d.get('ilmu') if d.get('ada_ilmu') else '-')[:40]} | {str(d.get('sebab_sebenarnya','-'))[:60]} | {d.get('akhir')} |")
     open('riset/pola.md','w').write('\n'.join(o)+'\n');print('\n'.join(o))
 # ---------- kejadian nyata
 BERAT=r'tewas|jasad|bayi|tikam|rampok|menyusup|makar|presiden|menteri|pemkab|trump|kebakaran|mengungsi|tentara|polisi sita|mayat|jenazah|janin|bunuh|habisi|meninggal|korban|perkosa|cabul|pelecehan|kumpul kebo|suntik mati|euthanasia|curas|begal|narkoba|sabu|kecelakaan|tersangka|ditangkap|polres|polda|penganiayaan|aniaya|tergeletak|terjebak|dalam got|film|trailer|sinopsis|nuklir|perang|pilkada|korupsi'
@@ -299,11 +310,27 @@ def nyata():
     if gagal:o+=['\n**Gagal dibuka:** '+'; '.join(gagal[:3])+'. Pakai WebSearch dengan kata kunci yang sama.']
     os.makedirs('riset',exist_ok=True);open('riset/nyata.md','w').write('\n'.join(o)+'\n');print('\n'.join(o))
 def kocok():
+    """bibit untuk enam mesin; --mesin nama membatasi ke satu mesin"""
     import random;B=json.load(open(S+'/assets/bank.json'));r=random.Random(opsi('--benih','')+dt.datetime.fromtimestamp(KINI,W).strftime('%Y%m%d%H%M'));n=opsi('--n',8)
-    O=['Bayu','Mbak Tiwi','Mas Guntur','Bu Ratmi','Fikri','Cici','Pak Salim','Pak RT'];J=r.sample(B['janggal'],n);I=r.sample(B['ilmu'],n);o=['# Kocokan ide','Pemantik, bukan cerita jadi. Ambil satu atau dua yang sebab-akibatnya bisa dibuat masuk akal, ganti bagian yang dipaksakan, buang sisanya.']
-    for i in range(n):
-        p,t,m=r.sample(O,3);o+=[f"\n**{i+1}. {J[i].capitalize()}**",f"- dituduh: {t}; yang menuduh: {m}; taruhannya: {r.choice(B['taruhan'])}",f"- pelaku sebenarnya: {p}, karena {r.choice(B['rahasia'])}",f"- ilmu: {I[i][0]} ({I[i][1]})",f"- cara membongkar: {r.choice(B['jebakan'])}; akhir: {r.choice(B['akhir'])}"]
+    O=['Bayu','Mbak Tiwi','Mas Guntur','Bu Ratmi','Fikri','Cici','Pak Salim','Pak RT','Azam'];M=['misteri-hangat','dibenci-menjaga','akal-akalan','syarat-aneh','aturan-aneh','cara-kerja'];m=opsi('--mesin','');G=([m] if m else [M[i%6] for i in range(n)])*(n if m else 1);G=G[:n]
+    if m and m not in M:sys.exit('mesin yang punya bibit: '+', '.join(M))
+    K={k:r.sample(B[k],len(B[k])) for k in('janggal','ilmu','dibenci','akal','syarat','aturan','bangun')};c=collections.Counter();o=['# Kocokan ide','Pemantik, bukan cerita jadi. Ambil satu atau dua yang sebab-akibatnya masuk akal, tukar tokoh dan bendanya, buang sisanya. Ilmunya wajib diperiksa lagi lewat WebSearch.']
+    def ambil(k):c[k]+=1;return K[k][(c[k]-1)%len(K[k])]
+    for i,g in enumerate(G):
+        p,t,u=r.sample(O,3);o.append(f'\n**{i+1}. [{g}]**')
+        if g=='misteri-hangat':J=ambil('janggal');I=ambil('ilmu');o+=[f"- {J.capitalize()}",f"- dituduh: {t}; yang menuduh: {u}; taruhannya: {r.choice(B['taruhan'])}",f"- pelaku sebenarnya: {p}, karena {r.choice(B['rahasia'])}",f"- ilmu: {I[0]} ({I[1]})",f"- cara membongkar: {r.choice(B['jebakan'])}; akhir: {r.choice(B['akhir'])}"]
+        elif g=='dibenci-menjaga':x=ambil('dibenci');o+=[f'- yang dibenci: {x[0]}',f'- yang sebenarnya dijaga: {x[1]}',f'- ilmu: {x[2]}',f"- yang dirugikan: {t}, {u}; taruhannya: {r.choice(B['taruhan'])}"]
+        elif g=='akal-akalan':x=ambil('akal');o+=[f'- akalnya: {x[0]}',f'- yang membongkar: {x[1]}',f'- ilmu: {x[2]}',f'- yang hampir kena: {t}; yang tenang dan bertanya: {p}']
+        elif g=='syarat-aneh':x=ambil('syarat');o+=[f'- pengakuan: {x[0]} ({t})',f'- syarat dari {p}: "{x[1]}"',f'- yang berubah: {x[2]}']
+        elif g=='aturan-aneh':x=ambil('aturan');o+=[f'- aturan: {x[0]}',f'- pengecualian: {x[1]}',f'- balikannya: {x[2]}']
+        else:x=ambil('bangun');o+=[f'- {x[0]}',f'- masalah pertama: {x[1]}',f'- ilmunya: {x[2]}',f'- musuh pribadi yang selalu nebeng: {t}']
     os.makedirs('riset',exist_ok=True);open('riset/kocok.md','w').write('\n'.join(o)+'\n');print('\n'.join(o))
+def ukur():
+    """ukuran editan satu atau beberapa video: berkas .mp4, tautan, atau akun/id yang sudah pernah ditonton"""
+    import glob,importlib.util;q=importlib.util.spec_from_file_location('ukur_editan',S+'/scripts/ukur_editan.py');m=importlib.util.module_from_spec(q);q.loader.exec_module(m)
+    L=[x if os.path.exists(x) else next(iter(glob.glob(f"riset/tonton/*{re.sub(r'.*/','',x.rstrip('/'))}*.mp4")),None) for x in bebas()];L=[x for x in L if x] or glob.glob('riset/tonton/*.mp4')
+    if not L:sys.exit('belum ada berkas video; jalankan tonton dulu atau sebut berkasnya')
+    with Kolam(3) as p:print(m.tabel([(os.path.basename(f)[:-4],d) for f,d in zip(L,p.map(m.ukur,L))]))
 # ---------- kalender
 TETAP={'01-01':('Tahun Baru','resolusi yang gagal hari pertama; sampah terompet; kembang api patungan'),'02-14':('Valentine','cokelat tanpa nama pengirim; salah kirim bunga'),'04-21':('Hari Kartini','sewa baju adat kehabisan; lomba peragaan se-RT'),'05-01':('Hari Buruh','lembur yang tidak pernah dihitung'),'05-02':('Hari Pendidikan','guru yang diam-diam membayari'),'06-01':('Hari Lahir Pancasila','gotong royong yang cuma difoto'),'08-17':('17 Agustus','panjat pinang, hadiah kulkas, panitia kabur, lomba makan kerupuk'),'10-28':('Sumpah Pemuda','lomba pidato, teks hilang'),'11-10':('Hari Pahlawan','kakek yang medalinya selalu disembunyikan'),'11-12':('Hari Ayah','ayah yang diam-diam melakukan sesuatu'),'11-25':('Hari Guru','kado patungan satu kelas, guru paling galak'),'12-22':('Hari Ibu','hadiah yang ketahuan; ibu yang hilang seharian'),'12-25':('Natal','gang dengan dua perayaan; kado tertukar'),'12-31':('Malam Tahun Baru','jagung bakar, terompet sisa, hujan')}
 GESER={2027:{'01-05':('Isra Mikraj','panitia pengajian kekurangan konsumsi'),'02-06':('Imlek 2578','angpau salah orang; barongsai masuk gang'),'02-08':('Awal Ramadan 1448 H (perkiraan, tunggu sidang isbat)','rebutan takjil; sahur kesiangan; bukber yang cuma wacana; anak puasa setengah hari'),'03-03':('THR dan persiapan mudik (sekitar)','THR habis sebelum Lebaran; tiket mudik; baju seragam keluarga'),'03-08':('Nyepi','satu hari tanpa lampu'),'03-10':('Idulfitri 1448 H','pertanyaan "kapan nikah"; kaleng biskuit isi rengginang; sandal tertukar; amplop anak dipegang ibu'),'03-15':('Arus balik','oleh-oleh berat; kampung sepi lagi'),'03-26':('Wafat Yesus Kristus',''),'05-06':('Kenaikan Yesus Kristus',''),'05-17':('Iduladha 1448 H','sapi kabur; kupon daging kurang satu'),'05-20':('Waisak 2571',''),'06-06':('Tahun Baru Islam 1449 H','pawai obor'),'08-15':('Maulid Nabi','berkat yang tertukar'),'12-26':('Isra Mikraj 1449 H','')}}
@@ -327,4 +354,4 @@ def tambah():
 def sendiri():
     a=bebas()[0].lstrip('@');V=[x for x in tiktok(a,200) if x['v']>0];nilai(V);V.sort(key=lambda x:-x['kali']);n=max(3,len(V)//5);o=[f"# @{a}: {len(V)} video, tengah {jt(st.median([x['v'] for x in V]))}",'\n## Paling jalan',KEP]+[baris(x) for x in V[:n]]+['\n## Paling tidak jalan',KEP]+[baris(x) for x in V[-n:]];os.makedirs('riset',exist_ok=True);open('riset/sendiri.md','w').write('\n'.join(o)+'\n');print('\n'.join(o))
 if __name__=='__main__':
-    f={'pantau':pantau,'cari':cari,'tonton':tonton,'kalender':kalender,'ramal':ramal,'tambah':tambah,'sendiri':sendiri,'pola':pola,'nyata':nyata,'kocok':kocok}.get(A[0] if A else '');f() if f else print(__doc__)
+    f={'pantau':pantau,'cari':cari,'tonton':tonton,'kalender':kalender,'ramal':ramal,'tambah':tambah,'sendiri':sendiri,'pola':pola,'nyata':nyata,'kocok':kocok,'ukur':ukur}.get(A[0] if A else '');f() if f else print(__doc__)

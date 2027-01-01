@@ -1,17 +1,19 @@
-{"judul": "Jangan Sentuh Saklarnya", "slug": "gas-dapur", "bahasa": "id", "fps": 30, "rumus": "drama-ilmu", "pencerita": "bayu",
+{
+ "judul": "Jangan Sentuh Saklarnya",
+ "slug": "gas-dapur",
+ "bahasa": "id",
+ "fps": 30,
+ "rumus": "drama-ilmu",
+ "pencerita": "bayu",
  "suara": {"mesin": "gratis", "penutur": 5, "tempo": 1.14, "ekor": 0.3, "tokoh": {"bayu": {"penutur": 5, "tempo": 1.14}, "tiwi": {"penutur": 1, "tempo": 1.1}, "guntur": {"penutur": 6, "tempo": 1.04}, "ratmi": {"penutur": 3, "tempo": 1.14}, "fikri": {"penutur": 9, "tempo": 1.16}, "cici": {"penutur": 4, "tempo": 1.12}}},
  "taruhan": {"siapa": "guntur", "apa": "diusir besok pagi"},
  "rahasia": "Mas Guntur sudah mengetuk tiga kali dan malu mengulanginya",
  "petunjuk": [{"tanam": "s6", "petik": "s17", "isi": "orang yang suaranya paling pelan"}, {"tanam": "s7", "petik": "s22", "isi": "saran menyalakan kipas"}],
- "benang": [
-  {"buka": "s1", "tanya": "kenapa saklarnya tidak boleh disentuh?", "jawab": "s20"},
-  {"buka": "s2", "tanya": "ngapain Mas Guntur di dapur orang jam lima pagi?", "jawab": "s16"},
-  {"buka": "s10", "tanya": "kenapa tabungnya diseret ke luar?", "jawab": "s18"},
-  {"buka": "s9", "tanya": "Mas Guntur jadi diusir?", "jawab": "s26"},
-  {"buka": "s26", "tanya": "Bu Ratmi bakal minta maaf atau tidak?", "jawab": "s29"}],
- "ilmu": {"isi": "Elpiji lebih berat dari udara sehingga menumpuk di lantai; percikan kecil di saklar atau kipas bisa menyulutnya. Buka pintu, cabut regulator, bawa tabung ke tempat terbuka.",
-  "sumber": ["https://migas.esdm.go.id/post/Menggunakan-Tabung-LPG-Secara-Aman", "https://megapolitan.antaranews.com/berita/547964/damkar-bekasi-ingatkan-warga-waspadai-kebocoran-gas-di-rumah", "https://www.viva.co.id/bisnis/1127087-sering-bocor-begini-tips-aman-pertamina-untuk-pelanggan-lpg"],
-  "kalimat": ["s18", "s19", "s20", "s21", "s22", "s23"]},
+ "benang": [{"buka": "s1", "tanya": "kenapa saklarnya tidak boleh disentuh?", "jawab": "s20"}, {"buka": "s2", "tanya": "ngapain Mas Guntur di dapur orang jam lima pagi?", "jawab": "s16"}, {"buka": "s10", "tanya": "kenapa tabungnya diseret ke luar?", "jawab": "s18"}, {"buka": "s9", "tanya": "Mas Guntur jadi diusir?", "jawab": "s26"}, {"buka": "s26", "tanya": "Bu Ratmi bakal minta maaf atau tidak?", "jawab": "s29"}],
+ "ilmu": {"isi": "Elpiji lebih berat dari udara sehingga menumpuk di lantai; percikan kecil di saklar atau kipas bisa menyulutnya. Buka pintu, cabut regulator, bawa tabung ke tempat terbuka.", "sumber": ["https://migas.esdm.go.id/post/Menggunakan-Tabung-LPG-Secara-Aman", "https://megapolitan.antaranews.com/berita/547964/damkar-bekasi-ingatkan-warga-waspadai-kebocoran-gas-di-rumah", "https://www.viva.co.id/bisnis/1127087-sering-bocor-begini-tips-aman-pertamina-untuk-pelanggan-lpg"], "kalimat": ["s18", "s19", "s20", "s21", "s22", "s23"]},
+ "alur": ["Mas Guntur menahan tangan Mbak Tiwi di saklar", "JADI dia dikira maling", "TAPI dia malah menyeret tabung gasnya keluar", "JADI Bu Ratmi mengusirnya", "TAPI tabungnya berdesis", "JADI semua paham klik saklar bisa meledakkan dapur", "TAPI Bu Ratmi gengsi minta maaf"],
+ "jelas": {"siapa": "s2", "masalah": "s1", "mau": "s4"},
+ "belok": [{"di": "s3", "isi": "itu dapur orang yang ditahan"}, {"di": "s10", "isi": "tabung diseret ke luar"}, {"di": "s13", "isi": "tabungnya berdesis"}, {"di": "s26", "isi": "digratiskan, airnya saja"}],
  "kalimat": [
   {"id": "s1", "teks": "Jangan sentuh saklarnya!", "tokoh": "guntur"},
   {"id": "s2", "teks": "Jam lima pagi, Mas Guntur nahan tangan Mbak Tiwi.", "tokoh": "bayu", "batin": true},
@@ -42,4 +44,6 @@
   {"id": "s27", "teks": "Beneran, Bu?", "tokoh": "guntur"},
   {"id": "s28", "teks": "Gratis airnya.", "tokoh": "ratmi", "jeda": 0.3},
   {"id": "s29", "teks": "Sama… maaf, ya.", "tokoh": "ratmi"},
-  {"id": "s30", "teks": "Apa, Bu? Nggak kedengeran.", "tokoh": "guntur"}]}
+  {"id": "s30", "teks": "Apa, Bu? Nggak kedengeran.", "tokoh": "guntur"}
+ ]
+}

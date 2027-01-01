@@ -5,7 +5,7 @@ Kalau user tidak memberi topik, pilih sendiri dan langsung kerjakan. Kalau user 
 ## Cara
 1. Jalankan `riset.md` (pantau, ramal, cari, tonton, nyata, WebSearch), lalu `riset.py kocok --n 8` untuk mendobrak kebiasaan.
 2. Buka memori: topik, tokoh, tempat, dan warna yang sudah dipakai tidak diulang.
-3. Tulis **delapan calon**, masing-masing satu baris: `mesin | premis dengan kata "malah" atau "padahal" | pelaku dan rahasianya | ilmunya | siapa yang dirugikan | kenapa sekarang`. Paling sedikit dua calon berasal dari kejadian nyata, dua dari kocokan, satu dari bentuk yang sedang naik di riset.
+3. Tulis **delapan calon**, paling sedikit dari empat mesin yang berbeda, masing-masing satu baris: `mesin | premis dengan kata "malah" atau "padahal" | pelaku dan rahasianya | ilmunya | siapa yang dirugikan | kenapa sekarang`. Paling sedikit dua calon berasal dari kejadian nyata, dua dari kocokan, satu dari bentuk yang sedang naik di riset.
 4. Nilai 0 sampai 2 untuk tiap kolom, ambil yang tertinggi. Di bawah 13 dari 18, cari lagi.
 
 | Kolom | 2 kalau |
@@ -62,4 +62,8 @@ Sumber awal sudah dibuka hasil pencariannya; **baca lagi sebelum menulis**, kare
 
 Bibit lain yang **belum** diperiksa: jembatan disuruh dilewati satu-satu; melarang minum es setelah kepanasan (mitos atau bukan); pramugari memaksa jendela dibuka saat mendarat; kopi panas dituang ke gelas dingin; durian dan minuman bersoda; menolak memindahkan korban kecelakaan; mengetuk tabung gas; menolak menambah angin ban di siang bolong.
 
-Sudah dipakai contoh bawaan: token listrik yang tidak pernah habis; pohon cengkeh Afo di Ternate; Pak Darto dan kursi kosong; gas di dapur; listrik mati tiap jam 19.04.
+## Topik yang sudah dipakai user (sampai 2 Januari 2027)
+Jangan diulang ceritanya; tokohnya tentu boleh muncul lagi. Memori bisa lebih baru daripada daftar ini.
+- **Contoh bawaan:** air mati sebelas menit tiap malam; token listrik yang tidak pernah habis; gas di dapur; listrik mati tiap jam 19.04; Pak Darto dan kursi kosong; pohon cengkeh Afo.
+- **Kontrakan:** kunci motor disita waktu banjir; toa Pak RT menjerit; pisang goreng radioaktif; struk kosong; garasi Azam dan gas knalpot; langkah di atap (seng memuai); laron satu RT; dompet yang tidak dikembalikan Cici; salah transfer dua juta; HP di karung beras; menghitung detik petir; tulisan di cermin beruap; telur mentah atau matang; Bu Ratmi dan bawang jam lima; kulkas dicabut.
+- **Sejarah:** naskah Proklamasi di tempat sampah; jahitan Bendera Pusaka; Sultan HB IX mengangkut beras; Agus Salim dan kambing; Raden Wijaya dan pasukan Yuan; Pulau Run dan Manhattan; De Houtman di Banten; Gunting Syafruddin; waktu Tokyo; ejaan lama.

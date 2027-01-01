@@ -1,23 +1,19 @@
-{"judul": "Token Listrik Gue Nggak Pernah Habis", "slug": "token-nambah", "bahasa": "id", "fps": 30, "rumus": "misteri-hangat", "pencerita": "bayu",
- "suara": {"mesin": "gemini", "ekor": 0.9, "tokoh": {
-   "bayu": {"suara": "Puck", "arahan": "24-year-old Jakarta courier telling a close friend something odd that happened at his boarding house. Calm, a bit puzzled, never shouting"},
-   "ratmi": {"suara": "Kore", "arahan": "Strict landlady in her fifties, tired rather than angry, every word is a calculation"},
-   "fikri": {"suara": "Fenrir", "arahan": "Overconfident engineering student, explains wrong things with total certainty"},
-   "guntur": {"suara": "Umbriel", "arahan": "Big gentle repairman, very soft-spoken, almost apologetic for being right"},
-   "salim": {"suara": "Charon", "arahan": "Retired sailor in his sixties, gruff, very few words, hides that he is lonely"}}},
+{
+ "judul": "Token Listrik Gue Nggak Pernah Habis",
+ "slug": "token-nambah",
+ "bahasa": "id",
+ "fps": 30,
+ "rumus": "misteri-hangat",
+ "pencerita": "bayu",
+ "suara": {"mesin": "gemini", "ekor": 0.9, "tokoh": {"bayu": {"suara": "Puck", "arahan": "24-year-old Jakarta courier telling a close friend something odd that happened at his boarding house. Calm, a bit puzzled, never shouting"}, "ratmi": {"suara": "Kore", "arahan": "Strict landlady in her fifties, tired rather than angry, every word is a calculation"}, "fikri": {"suara": "Fenrir", "arahan": "Overconfident engineering student, explains wrong things with total certainty"}, "guntur": {"suara": "Umbriel", "arahan": "Big gentle repairman, very soft-spoken, almost apologetic for being right"}, "salim": {"suara": "Charon", "arahan": "Retired sailor in his sixties, gruff, very few words, hides that he is lonely"}}},
  "taruhan": {"siapa": "bayu", "apa": "diusir dari kamar lima hari Jumat kalau tidak bisa menjelaskan"},
  "rahasia": "Pak Salim yang mengisi token Bayu, karena suara TV Bayu satu-satunya yang membuat kamarnya tidak sepi",
- "petunjuk": [
-   {"tanam": "s7", "petik": "s27", "isi": "meteran bunyi malam, paginya sudah penuh: yang mengisi orang yang mendengar bunyinya"},
-   {"tanam": "s10", "petik": "s23", "isi": "token dikunci ke satu meteran: bukan salah ketik, yang mengisi tahu dan sengaja"},
-   {"tanam": "s16", "petik": "s31", "isi": "tiap malam tembok diketok karena TV berisik"}],
- "benang": [
-   {"buka": "s1", "tanya": "kenapa tokennya tidak pernah habis?", "jawab": "s23"},
-   {"buka": "s5", "tanya": "Bayu jadi diusir?", "jawab": "s33"},
-   {"buka": "s13", "tanya": "siapa yang mengisi, dan sengaja?", "jawab": "s24"},
-   {"buka": "s20", "tanya": "kenapa orang yang marah soal TV malah mencarinya?", "jawab": "s31"},
-   {"buka": "s33", "tanya": "habis ini mereka bagaimana?", "jawab": "s36"}],
+ "petunjuk": [{"tanam": "s7", "petik": "s27", "isi": "meteran bunyi malam, paginya sudah penuh: yang mengisi orang yang mendengar bunyinya"}, {"tanam": "s10", "petik": "s23", "isi": "token dikunci ke satu meteran: bukan salah ketik, yang mengisi tahu dan sengaja"}, {"tanam": "s16", "petik": "s31", "isi": "tiap malam tembok diketok karena TV berisik"}],
+ "benang": [{"buka": "s1", "tanya": "kenapa tokennya tidak pernah habis?", "jawab": "s23"}, {"buka": "s5", "tanya": "Bayu jadi diusir?", "jawab": "s33"}, {"buka": "s13", "tanya": "siapa yang mengisi, dan sengaja?", "jawab": "s24"}, {"buka": "s20", "tanya": "kenapa orang yang marah soal TV malah mencarinya?", "jawab": "s31"}, {"buka": "s33", "tanya": "habis ini mereka bagaimana?", "jawab": "s36"}],
  "ilmu": {"isi": "Token listrik 20 angka dibuat terkunci untuk satu nomor meter; dimasukkan ke meteran lain ditolak, dan hanya berlaku sekali", "sumber": ["https://radarbojonegoro.jawapos.com/nasional/2612250020/token-listrik-ditolak-meteran-cek-pesannya-satu-per-satu", "https://www.tpulsadigital.com/2022/12/apakah-token-listrik-bisa-dipindahkan.html", "https://www.tempo.co/digital/ini-penyebab-token-listrik-bunyi-dan-cara-mematikannya-37193"], "kalimat": ["s9", "s10", "s12"]},
+ "alur": ["Token Bayu nggak pernah habis", "TAPI dia malah dituduh nyolong dan diancam diusir Jumat", "JADI dia cari tahu siapa yang salah ketik", "TAPI token nggak bisa nyasar, berarti ada yang sengaja", "JADI dia mengintip dari kamar yang gelap", "TAPI yang datang orang yang paling dia kira benci", "PADAHAL Pak Salim cuma takut kamarnya sepi lagi"],
+ "jelas": {"siapa": "s1", "masalah": "s1", "mau": "s5"},
+ "belok": [{"di": "s2", "isi": "isinya malah nambah"}, {"di": "s5", "isi": "ada hari pengusiran"}, {"di": "s12", "isi": "token nggak bisa nyasar, berarti sengaja"}, {"di": "s21", "isi": "yang marah malah mencari suara TV-nya"}, {"di": "s24", "isi": "ketahuan Pak Salim"}, {"di": "s31", "isi": "alasan sebenarnya"}],
  "kalimat": [
   {"id": "s1", "tokoh": "bayu", "batin": true, "teks": "Gue dituduh nyolong listrik, gara-gara token gue nggak pernah habis.", "nada": "flat, still not believing it"},
   {"id": "s2", "tokoh": "bayu", "batin": true, "teks": "Awal bulan gue isi dua puluh ribu. Sekarang tanggal dua delapan, malah nambah.", "nada": "puzzled, slows down on the last words"},
@@ -53,4 +49,6 @@
   {"id": "s33", "tokoh": "bayu", "batin": true, "teks": "Dia diem lama, terus nyoret satu baris di bukunya. Katanya salah hitung.", "nada": "warm, sees through her"},
   {"id": "s34", "tokoh": "bayu", "batin": true, "teks": "Sekarang tiap jam sembilan, TV gue taruh di teras. Kursinya dua.", "nada": "content"},
   {"id": "s35", "tokoh": "salim", "teks": "Kecilin.", "nada": "gruff as ever"},
-  {"id": "s36", "tokoh": "salim", "teks": "Ya jangan kecil-kecil amat.", "nada": "a beat later, softer"}]}
+  {"id": "s36", "tokoh": "salim", "teks": "Ya jangan kecil-kecil amat.", "nada": "a beat later, softer"}
+ ]
+}

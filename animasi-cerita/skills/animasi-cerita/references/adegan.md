@@ -1,6 +1,6 @@
 # Menulis cerita.js
 
-Satu berkas berisi tiga bagian: `tokoh`, `set`, `bidikan`. Salah ketik nama pose, set, atau kata akan dijawab mesin dengan daftar pilihan yang benar. Contoh lengkap: **`contoh/token-nambah/cerita.js` (mulai dari sini: ragam kamera yang benar, 51 bidikan, 12 set)**, `contoh/gas-dapur/cerita.js` (drama-ilmu dengan tempat siap pakai, warga tetap, dan peragaan), `contoh/kunci-disita/cerita.js` (benda buatan sendiri, tangan dekat kamera, kilas balik, kendaraan datang) dan `contoh/pohon-afo/cerita.js` (sejarah dengan peta).
+Satu berkas berisi tiga bagian: `tokoh`, `set`, `bidikan`. Salah ketik nama pose, set, atau kata akan dijawab mesin dengan daftar pilihan yang benar. Contoh lengkap: **`contoh/sebelas-menit/cerita.js` (mulai dari sini: kamera yang bergerak di ruang, sambungan mulus, benda bukti, ilmu di bawah tanah)**, `contoh/token-nambah/cerita.js` (ragam sudut, 51 bidikan, 12 set), `contoh/gas-dapur/cerita.js` (drama-ilmu dengan tempat siap pakai, warga tetap, dan peragaan), `contoh/kunci-disita/cerita.js` (benda buatan sendiri, tangan dekat kamera, kilas balik, kendaraan datang) dan `contoh/pohon-afo/cerita.js` (sejarah dengan peta).
 
 Satuan meter. x ke kanan, y ke atas, z ke arah kamera. Panggung di sekitar z = 0, latar di z negatif. Orang dewasa tingginya sekitar 1,6.
 
@@ -13,7 +13,7 @@ export const tokoh = {
 ```
 Lihat semua rambut, topi, baju, dan muka di `katalog-rupa.jpg`, `katalog-baju.jpg`, `katalog-muka.jpg`. Pilihan lain: `motif: ['batik'|'titik'|'garis'|'tegak'|'kotak', warna]`, `celanaPendek`, `lengan` 0 sampai 1, `warnaLengan`, `sepatu: 'sandal'`, `sarungTangan`, `kacamata: 'bulat'|'hitam'`, `tinggi` (1 = biasa), `gemuk` 0 sampai 1, `anak: 1`, `sabuk`, `celemek`, `warnaAlis`, `hias(x, t)` untuk gambar tambahan sendiri.
 **Warga tetap channel:** `import {WARGA} from './mesin/semesta.js'` lalu `tokoh = {bayu: WARGA.bayu, guntur: WARGA.guntur}` (lihat `semesta.md`, `katalog-semesta.jpg`). `WARGA.boneka` adalah boneka uji kuning untuk peragaan ilmu. `nama: 'BU RATMI'` mengatur label di takarir, `warnaNama` warnanya.
-Supaya mudah dikenali: tiap tokoh satu warna baju yang tidak dipakai tokoh lain, dan satu ciri di kepala (topi, rambut, atau jenggot).
+Supaya mudah dikenali: tiap tokoh satu warna baju yang tidak dipakai tokoh lain, dan satu ciri di kepala (topi, rambut, atau jenggot). `peran: 'KURIR PAKET'` tampil di bawah namanya saat pertama kali bicara; warga tetap sudah punya.
 
 ## Set
 ```js
@@ -24,7 +24,7 @@ export const set = {
     d.gerak((t) => { d.benda.kapal.position.y = -0.5 + Math.sin(t) * 0.1; }); }},
 };
 ```
-- `suasana`: pagi, siang, sore, malam, mendung, badai, lampu (dalam ruang malam), ruang (dalam ruang siang), gua, laut, bawahlaut, antariksa. Bisa diganti per bidikan.
+- `suasana`: pagi, siang, sore, **senja** (jingga keemasan), **magrib** (ungu merah muda, lampu mulai menyala), malam, **subuh** (biru dingin), mendung, badai, lampu (dalam ruang malam), ruang (dalam ruang siang), gua, laut, bawahlaut, antariksa. Ganti suasana adalah cara tercepat memberi tahu waktu sudah berjalan. Bisa diganti per bidikan.
 - `ambien` (suara latar, gabungkan dengan +): hujan, angin, laut, malam, pagi, pasar, kota, ruang, api, gua, dengung, kereta.
 - Bahan = `[pola, warna]`. Pola: polos, plester, bata, papan, batujalan, aspal, tanah, rumput, ubin, catur, genteng, seng, logam, anyam, batu, kain, garis2, salju, pasir, langit2.
 
@@ -41,7 +41,7 @@ export const set = {
 | `sekolahLuar` | nama | `ruangUji` | warna, garis, penggaris |
 Suasana dalam ruang: `ruang` (siang) atau `lampu` (malam). Ganti warna dan nama tiap cerita supaya tidak terlihat sama.
 
-**Rekuisit misteri** (`import {meteran, struk, senter, sabun, tv, tembok} from './mesin/rekuisit.js'`): `meteran(d, p, s)` layar token yang isinya bisa diganti lewat `s.teks`, `s.merah`, `s.kedip`; `tv(d, p, s)`; `tembok(d)` dua kamar bersebelahan dalam satu gambar; `pegang: struk()`, `senter`, `sabun`. Tambah rekuisit baru di berkas itu supaya episode berikutnya tinggal memakai.
+**Rekuisit misteri** (`import {meteran, struk, senter, sabun, tv, tembok, meteranAir, retakLantai, lubangLantai, busa} from './mesin/rekuisit.js'`): `meteran(d, p, s)` layar token yang isinya bisa diganti lewat `s.teks`, `s.merah`, `s.kedip`; `tv(d, p, s)`; `tembok(d)` dua kamar bersebelahan dalam satu gambar; `meteranAir(d, p, s)` jarumnya berputar menurut `s.jalan`; `retakLantai(d, p, s)` retak yang memanjang (`s.maju` 0 sampai 1) dengan garis kapur bertanggal (`s.garis: [[0.5, '4/1']]`); `lubangLantai(d, p, s)` lantai ambles (`s.buka`); `pegang: struk()`, `senter`, `sabun`; `hiasKepala: busa` pada tokoh untuk busa sampo. Tambah rekuisit baru di berkas itu supaya episode berikutnya tinggal memakai.
 
 **Alat bukti dan peragaan** (inilah yang membuat drama dan ilmunya terbaca):
 - `d.catatan(p,[w,h],{judul, baris: ['teks', ['kiri','kanan']], centang, coret, merah, cap})`: buku utang, bon, surat, daftar tersangka. `coret: [0]` mencoret baris pertama. Ambil close-up dengan `ukuran: 'detail'`.
@@ -78,18 +78,55 @@ export const bidikan = [
 ```
 **Waktu** (`di`, akting, teks, bunyi): `'s3'` awal kalimat, `'s3.b'` akhirnya, `'s3:kata'` saat kata itu diucapkan, `'s3:kata#2'` kemunculan kedua, `'+0.4'` sejak awal bidikan, `'akhir'`, semuanya boleh ditambah `+0.3` atau `-0.2`. Ikat ke kata, bukan ke angka detik, supaya tetap pas kalau suaranya diganti.
 
-**masuk:** potong, terbang (kamera meluncur, hanya di set yang sama), sapu (pindah tempat), zoom (kejutan), putih (pindah waktu, ingatan), hitam (babak baru). Campuran sehat: separuh potong, sisanya dibagi; putih dan hitam paling banyak dua kali per video.
+**masuk** (cara bidikan ini menggantikan yang sebelumnya):
+| Jenis | Kapan |
+|---|---|
+| `potong` | tempat yang sama, ganti orang atau ukuran. Lebih dari separuh bidikan; di video acuan pun potong biasa yang terbanyak |
+| `terbang` | kamera meluncur ke sudut lain, hanya di set yang sama |
+| `lewat` | tiang buram melintas di depan lensa dan menyembunyikan potongan: **pindah ruangan atau jam** |
+| `usap` | tepi gambar tersapu halus: pindah tempat yang sejajar, "sementara itu" |
+| `larut` | gambar lama memudar: waktu berjalan, atau benda yang sama di dua tempat |
+| `tembus` | kamera maju menembus benda ke ruang di dalamnya: lantai ke tanah, dinding ke kabel, layar ke isinya. Dipakai untuk **masuk ke ilmunya** |
+| `lingkar` | bulatan membuka dari satu titik (`titikMasuk: 'bayu'`): kejutan lucu, ingatan |
+| `sapu`, `zoom` | pindah kilat, dan hantaman atau teriakan |
+| `putih`, `hitam` | ingatan dan babak baru, paling banyak dua kali per video |
+Penghalus: `lamaMasuk` (detik), `arahMasuk: 'kiri'|'kanan'|'atas'|'bawah'`. Sasaran sehat: 5 sampai 25% bidikan, pada pindah waktu terpenting dan saat masuk ke ilmunya. Di 11 dari 13 akun acuan video yang disambung potong biasa lebih ramai; kesan mulus datang dari kamera yang bergerak halus **di dalam** bidikan. Jangan memakai dua jenis berbeda berturut-turut tanpa alasan.
 
 **kamera.ukuran:** lanskap, jauh, penuh (kepala sampai kaki), sedang, dekat, muka, detail. `gerak`: dorong, mundur, orbit, geser, naik, turun, ikut (mengikuti orang berjalan), diam. Penghalus: `sudut` (derajat ke samping), `pandang` (derajat dari atas), `letak` (tinggi wajah di layar, 0 atas), `geser: [x,y]`, `tinggiBingkai` (meter), `kuat`, `miring`, `goyang`.
-Dua tokoh tampak berdua: `ke: ['a','b']`, jarak keduanya paling jauh 2 m untuk ukuran penuh, karena layar tegak itu sempit.
+Dua tokoh tampak berdua: `ke: ['a','b']`, jarak keduanya paling jauh 2 m untuk ukuran penuh, karena layar tegak itu sempit. Orang yang berjalan diikuti kamera dengan sendirinya bila dia ada di `ke`.
+
+**kamera.jalur: satu bidikan, beberapa sasaran, tanpa potongan.** Inilah yang membuat video terasa mulus sekaligus mengarahkan mata:
+```js
+kamera: {ukuran: 'detail', ke: 'meterAir', sudut: 12,
+         jalur: [['s19:jarumnya', {ukuran: 'penuh', ke: 'ratmi', sudut: -10, lama: 0.9}],
+                 ['s19.b', {ukuran: 'dekat'}]]}
+```
+Waktu = saat kamera **tiba**; `lama` = lama perjalanannya (tanpa itu kamera melaju terus). Yang tidak disebut tetap seperti titik sebelumnya. Ikat kedatangannya ke kata yang membicarakan sasarannya.
+
+**kamera.resep** (jalur siap pakai; `tiba` mengatur kapan sampai):
+| Resep | Gerak | Untuk |
+|---|---|---|
+| `ungkap` (`dari`, `ke`) | dari benda, mundur sampai orangnya kelihatan | bukti lalu reaksi |
+| `mendarat` | turun dari langit ke kejadian | pembuka, tempat baru |
+| `hampiri` | dari jauh dan tinggi ke muka | menemukan orang sendirian |
+| `susur` (`lewat: [a, b, c]`, `tiba: ['s5:b', 's5:c']`) | menyusur beberapa muka atau benda | deretan tersangka, saksi, orang yang diam |
+| `keliling` | mengitari dua orang yang berhadapan | adu mulut, tawar-menawar |
+| `intip` | muncul dari balik sesuatu | mengikuti, mengintai |
+| `jatuh` (`dari`, `ke`) | turun cepat mengikuti benda jatuh | tetes, barang pecah, melihat ke lantai |
+| `tinggal` | naik menjauh, orangnya mengecil | kalah, sepi, penutup |
+Video di atas 40 detik wajib punya paling sedikit satu, sebaiknya tiga sampai delapan. Ganti-ganti; jangan memakai resep yang sama tiga kali.
+
+**depan:** benda buram di depan lensa supaya ruangnya terasa dalam: `daun`, `kusen`, `tiang`, `kain`, `pagar`, `orang` (`depan: ['daun', {jenis: 'orang', sisi: 'kanan'}]`). Bidikan jauh mendapat satu otomatis; `depan: []` mematikannya. Bisa dipasang di set sebagai bawaan.
 
 **Kamera pengintai:** `rekaman: {nama: 'TERAS', jam: '21.10.04', tanggal: '28-01-2027', cepat: 1}` pada bidikan membuatnya hitam putih, dilihat dari atas, bergaris, dengan REC dan jam berjalan (`cepat: 60` untuk waktu dipercepat). Hanya bila di ceritanya memang ada kamera.
+
+**lihat:** `lihat: 'meterAir'` atau titik `[x, y, z]` membuat mata dan kepala menuju ke sana; `lihat: null` kembali biasa. Pendengar otomatis menoleh ke orang yang sedang berbicara, jadi `hadap` cukup diisi kalau mau berbeda.
 
 **main:** `pose` dan `muka` dari `katalog-pose.jpg` dan `katalog-muka.jpg`; `hadap` 1 kanan, -1 kiri; `tengok` -0,9 sampai 0,9 (0 menatap kamera); `pegang` dari `katalog-benda.jpg`; `ke` + `lama` untuk berjalan (otomatis lari bila cepat); `ikut: 'kapal'` untuk menempel di benda bergerak. Tokoh yang `tokoh`-nya sedang bicara di naskah mulutnya bergerak sendiri; `bicara: true` memaksa.
 Tokoh berkumis: `senyum` tertutup kumis dan terlihat murung, pakai `tertawa`.
 Reaksi yang meyakinkan: ubah `tengok` dulu, 0,2 dtk kemudian baru `muka` dan `pose`.
 
-**teks:** `besar` (judul pendek atas, pakai \n), `pil` (keterangan tempat atau waktu; warna biru, merah, hijau, ungu, kuning, jingga, putih), `angka` ({dari, ke, awalan, akhiran, tahun: true untuk tahun}), `bunyi` ('BRUK!' dengan ledakan), `tanda` ('?', '!', 'Zzz' di atas kepala, pakai `pada`), `label` (panah ke benda, pakai `pada`), `cap` (keterangan pojok: TAMPAK SAMPING, KEMARIN, PERAGAAN), `chat` (pemberitahuan HP: `isi`, `dari`, `ikon`, `warna`), `panah` (arah gaya: `dari`, `ke`, `isi`, `warna`), `lingkar` (menandai petunjuk: `pada`, `besar`), `akhir` (kartu penutup, `ket` baris kecil). Paling banyak satu teks besar per bidikan; takarir yang isinya sama dengan teks besar otomatis disembunyikan.
+**teks:** `besar` (judul pendek atas, pakai \n), `pil` (keterangan tempat atau waktu; warna biru, merah, hijau, ungu, kuning, jingga, putih), `angka` ({dari, ke, awalan, akhiran, tahun: true untuk tahun}), `bunyi` ('BRUK!' dengan ledakan), `tanda` ('?', '!', 'Zzz' di atas kepala, pakai `pada`), `label` (panah ke benda, pakai `pada`), `cap` (keterangan pojok: TAMPAK SAMPING, KEMARIN, PERAGAAN), `chat` (pemberitahuan HP: `isi`, `dari`, `ikon`, `warna`), `panah` (arah gaya: `dari`, `ke`, `isi`, `warna`), `lingkar` (menandai petunjuk: `pada`, `besar`), `akhir` (kartu penutup, `ket` baris kecil), `kenalan` (kartu nama dan peran: `{jenis: 'kenalan', pada: 'tiwi', di: '+0.2', lama: 1.8}`; isinya diambil dari tokohnya), `hp` (layar HP dengan `isi` judul, angka naik `dari` `ke` `ket`, dan `komentar: […]`; letak `x`, `y`, `lebar`), `komentar` (gelembung komentar melayang: `isi: […]`, `jarak`, `besar`). Paling banyak satu teks besar per bidikan; takarir yang isinya sama dengan teks besar otomatis disembunyikan.
 
 **bunyi** `[waktu, jenis, keras]`: wus wusLembut buk boom pop klik ting salah hitung koin koinBanyak langkah ketuk pintu krak pecah logam palu pedang gong lonceng petir kilat ledak cebur tetes kertas sret jantung detak peluit klakson peluitKereta mesin tembak cambuk tepuk riuh kilau tegang jatuh lompat kuda ayam. Perpindahan, langkah kaki, dan kemunculan teks sudah berbunyi sendiri. Rekaman sungguhan di `audio/sfx/<jenis>.mp3` otomatis dipakai menggantikan yang bawaan.
 
@@ -123,9 +160,28 @@ Simpanan tiap bidikan batal bila isi berkas **di atas** `export const bidikan` b
 Paling sedikit empat tempat untuk cerita 75 detik ke atas, dan warna tiap tempat jelas berbeda.
 - Ganti ukuran tiap bidikan; jangan tiga kali berturut-turut sama.
 - Tiap bidikan ada satu kejadian: orang bergerak, benda jatuh, muka berubah, atau teks muncul.
-- Kalimat lebih dari 3,5 dtk dipecah jadi dua sudut.
+- Kalimat lebih dari 3,5 dtk dipecah jadi dua sudut, atau satu bidikan dengan `kamera.jalur` ke dua sasaran. Satu sudut diam paling lama 5 dtk, berjalur paling lama 9.
 - Dalam satu video pakai minimal: satu peta atau benda close-up, satu muka penuh layar, satu adegan jauh, satu gerak besar (jatuh, tabrakan, lari).
 - Dialog dua orang: dari samping berdua, lalu dekat ke yang bicara, lalu dekat ke **yang mendengar**. Muka orang yang dimarahi lebih lucu daripada yang marah.
 - Petunjuk ditanam terlihat di latar sejak awal, tanpa ditunjuk; ditandai `lingkar` baru saat terbongkar.
 - Pencerita "gue" tampil di dalam adegannya sendiri dan bereaksi; mulutnya diam saat kalimat `batin`.
 - Jangan mengulang set, kostum, dan urutan kamera dari video sebelumnya.
+
+## Sepuluh detik pertama
+Di akun user separuh penonton pergi sebelum detik 10, jadi bagian ini dikerjakan paling lama. Pemeriksa meminta paling sedikit **6 perubahan** (potongan, kedatangan kamera, teks, kejadian), **3 ukuran bidikan**, dan **satu sudut** dari samping, atas, atau bawah. Susunan yang terbukti enak:
+1. Perbuatan anehnya, sedang terjadi (`mendarat` atau `ungkap`, 2 dtk).
+2. Akibatnya pada orang yang dirugikan, muka penuh, teriakan (`zoom`).
+3. Jawaban datar pelakunya, dari bawah.
+4. Berdua dalam satu bingkai + teks besar berisi angkanya.
+Jangan membuka dengan orang berdiri bicara: perlihatkan perbuatannya dulu.
+
+## Supaya alurnya terbaca tanpa suara
+- Tiap belokan di `"belok"` punya **satu gambar sendiri** yang belum pernah muncul: benda, tempat, atau muka.
+- Tempat baru selalu dibuka dengan bidikan yang memperlihatkan ruangnya, paling sedikit satu detik.
+- Teks layar menyebut **angka atau nama**, bukan mengulang kalimat. Pindah waktu: `pil` ("BESOKNYA", "JUMAT, 18.05").
+- Benda bukti muncul tiga kali: sekilas, dibahas, terbukti. Posisinya sama supaya dikenali.
+- Ilmunya diperagakan di tempat kejadiannya (`tembus` ke bawah lantai), lalu kembali ke muka orang yang mendengar.
+- Uji: tonton lembar gambarnya tanpa membaca takarir. Kalau belum ketahuan siapa melakukan apa kepada siapa, tambah satu bidikan.
+
+## Ukuran editannya
+Sesudah render, `qc.py` membandingkan videomu dengan 276 video acuan (`scripts/ukur_editan.py`): potongan per 10 detik (teratas 3,3), gerak gambar (4,0 sampai 5,4), dan gambar yang diam (2%). Sasarannya: **tiga potongan keras tiap 10 detik**, kamera tetap hidup di dalamnya, tidak ada gambar yang membeku. Gerak yang lebih banyak dari acuan tidak terbukti menambah penonton; kalau gambarnya sudah bergerak 7 ke atas, tenangkan bidikan tempat orang berpikir.

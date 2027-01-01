@@ -1,13 +1,59 @@
 {
- "kacaurus": {"jenis": "komedi kampung berseri, 3 bagian per malam"},
- "nirnalar_official": {"jenis": "drama sedih bersambung"},
- "sisipintar": {"jenis": "strategi dan balas dendam, episode panjang"},
- "zukoanimate": {"jenis": "absurd bagaimana kalau, ujungnya haru"},
- "ceritapantesan": {"jenis": "ilmu dibungkus drama darurat"},
- "kalbotau": {"jenis": "cara kerja benda dengan tokoh kamu dan mantan"},
- "garispustaka_": {"jenis": "salah paham, pelaku ternyata benar"},
- "vinnn.ai": {"jenis": "kisah nyata dan bagaimana kalau"},
- "arsippadam": {"jenis": "humor petugas damkar"},
- "yt:ricksclips3000": {"jenis": "fakta aneh dengan satu rahasia"},
- "yt:kacaurus": {"jenis": "pembanding YouTube"}
+ "kacaurus": {
+  "jenis": "komedi kampung berseri, 3 bagian per malam"
+ },
+ "nirnalar_official": {
+  "jenis": "drama sedih bersambung"
+ },
+ "sisipintar": {
+  "jenis": "strategi dan balas dendam, episode panjang"
+ },
+ "zukoanimate": {
+  "jenis": "absurd bagaimana kalau, ujungnya haru"
+ },
+ "ceritapantesan": {
+  "jenis": "ilmu dibungkus drama darurat"
+ },
+ "kalbotau": {
+  "jenis": "cara kerja benda dengan tokoh kamu dan mantan"
+ },
+ "garispustaka_": {
+  "jenis": "salah paham, kantor, pelaku ternyata benar"
+ },
+ "vinnn.ai": {
+  "jenis": "kisah nyata dan bagaimana kalau"
+ },
+ "arsippadam": {
+  "jenis": "humor petugas damkar"
+ },
+ "yt:ricksclips3000": {
+  "jenis": "fakta aneh dengan satu rahasia"
+ },
+ "yt:kacaurus": {
+  "jenis": "pembanding YouTube"
+ },
+ "ploxbox.id": {
+  "jenis": "\"Di kota ini…\": satu aturan aneh, kota bertokoh balok"
+ },
+ "saktibayang": {
+  "jenis": "akal-akalan kampung, kalimat pendek, saksi dicoret satu-satu"
+ },
+ "howcomeid": {
+  "jenis": "bangun dari nol dengan ruang dan uang terbatas"
+ },
+ "kapten.arsitek": {
+  "jenis": "bangun dari nol, rumah dan gedung"
+ },
+ "cheff_tiktok": {
+  "jenis": "dialog dua orang dengan syarat atau sandiwara aneh"
+ },
+ "biarngeh_": {
+  "jenis": "cara kerja benda sehari-hari"
+ },
+ "katanya.s1h.gitu": {
+  "jenis": "membongkar mitos"
+ },
+ "ruanganpsikologi": {
+  "jenis": "kalimat yang bisa dipakai saat bertengkar"
+ }
 }

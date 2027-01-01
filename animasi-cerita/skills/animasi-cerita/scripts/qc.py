@@ -28,4 +28,6 @@ while i<len(D):
     if j-i>fps*.7:beku.append((t[i],(j-i)/fps))
     i=max(j,i+1)
 cek('gambar beku',not beku,'tidak ada' if not beku else ', '.join(f'{b:.1f} dtk di {a:.1f}' for a,b in beku));cek('gerak di 1 detik pertama',D[:int(fps)].mean()>.004,f'{D[:int(fps)].mean():.4f}');cek('suara mulai cepat',W['kata'][0]['t']<.5,f"{W['kata'][0]['t']:.2f} dtk")
-print('BAIK\n- '+'\n- '.join(ok));print(('\nHARUS DIPERBAIKI\n- '+'\n- '.join(salah)) if salah else '\nLolos semua.');print('\nLihat lembar gambar satu per satu: '+', '.join('out/'+z for z in L));sys.exit(1 if salah else 0)
+import importlib.util as iu
+q=iu.spec_from_file_location('ukur_editan',os.path.join(os.path.dirname(os.path.abspath(__file__)),'ukur_editan.py'));U=iu.module_from_spec(q);q.loader.exec_module(U);E=U.ukur(f);eh,es=U.nilai(E);salah+=['editan: '+x for x in eh];ok.append(f"editan: {E['per10']:.1f} potongan per 10 dtk (acuan 3,3), gerak {E['gerak']:.1f} (acuan 5,4), 10 dtk pertama {E['gerak10']:.1f} (acuan 6,7), gambar diam {E['diam']:.0%} (acuan 2%)")
+print('BAIK\n- '+'\n- '.join(ok));print(('\nHARUS DIPERBAIKI\n- '+'\n- '.join(salah)) if salah else '\nLolos semua.');print('\nSARAN EDITAN\n- '+'\n- '.join(es) if es else '');print('\nLihat lembar gambar satu per satu: '+', '.join('out/'+z for z in L));sys.exit(1 if salah else 0)

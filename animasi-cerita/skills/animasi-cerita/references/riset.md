@@ -4,13 +4,13 @@ Dipakai **setiap kali** skill dipanggil, sebelum memilih ide, supaya video tidak
 
 | Urutan | Perintah | Hasil |
 |---|---|---|
-| 1 | `$R pantau` | Tayangan terbaru akun acuan: yang meledak, yang sedang naik, yang gagal, per tema dan cara membuka (`riset/laporan.md`) |
+| 1 | `$R pantau` | Tayangan terbaru akun acuan: yang meledak, yang sedang naik, yang gagal, per tema dan cara membuka (`riset/laporan.md`). Baca dulu tabel **"Paling kencang: tayangan per hari"**: itulah yang sedang viral sekarang, bukan yang terbesar sepanjang masa. |
 | 2 | `$R ramal` | Tema yang naik dan masih jarang, persilangan tema yang belum pernah dibuat, kalender 45 hari (`riset/ramalan.md`) |
 | 3 | `$R cari` | YouTube dan Shorts 7 hari terakhir, urut tayang per hari. Tambahkan kata kunci sesuai tema pilihan. |
-| 4 | `$R tonton --teratas 4` dan `$R tonton --shorts 3 "kata kunci"` | Gemini **menonton** video TikTok yang meledak dan Shorts yang ramai, lalu membedahnya: transkrip per tokoh, premis, rantai sebab, petunjuk, lelucon, kenapa ditonton habis (1 sampai 2 menit). **Baca .md dan lihat .jpg-nya.** |
-| 5 | `$R pola` | Tabel perbandingan semua yang sudah ditonton (`riset/pola.md`) |
+| 4 | `$R tonton --teratas 4` dan `$R tonton --shorts 3 "kata kunci"` | Gemini **menonton** video TikTok yang meledak dan Shorts yang ramai, lalu membedahnya: sepuluh detik pertama detik per detik, alur sebab-akibat, karakter, editan, suara, teks layar, lelucon, ilmu, dan kenapa ditonton habis (1 sampai 2 menit). **Baca .md dan lihat .jpg-nya.** |
+| 5 | `$R pola` dan `$R ukur` | Tabel perbandingan semua yang sudah ditonton (`riset/pola.md`), dan ukuran editannya: potongan, gerak gambar, gambar diam, dibanding acuan |
 | 6 | `$R nyata` | Berita receh 45 hari terakhir dan yang sedang dicari orang Indonesia (`riset/nyata.md`) |
-| 7 | `$R kocok --n 8` | Campuran acak kejanggalan, pelaku, rahasia, ilmu, dan akhir dari `assets/bank.json`, supaya tidak mengulang kebiasaan |
+| 7 | `$R kocok --n 8` | Bibit acak untuk enam mesin dari `assets/bank.json`, supaya tidak mengulang kebiasaan. `--mesin akal-akalan` membatasi ke satu mesin |
 | 8 | WebSearch | Reels, berita receh, dan percakapan yang tidak terjangkau alat di atas |
 | sesudah channel jalan | `$R sendiri @akunuser` | Video user yang paling jalan dan paling tidak; hasil ini mengalahkan semua teori |
 
@@ -28,7 +28,17 @@ Yang dicari mesinnya, bukan topiknya. Jawab lima ini dari berkas .md sebelum mem
 3. Petunjuk apa yang ditanam di awal dan baru berarti di akhir?
 4. Siapa pelakunya, dan kenapa alasannya membuat orang memaafkan?
 5. Apa yang diperlihatkan gambarnya selain orang berbicara?
-Bandingkan satu yang meledak dengan satu yang sepi **di akun yang sama**. Tulis bedanya dalam satu kalimat, simpan ke memori kalau baru.
+Bandingkan satu yang meledak dengan satu yang sepi **di akun dan minggu yang sama**; video lama yang sepi sering hanya karena akunnya belum besar. Tulis bedanya dalam satu kalimat, simpan ke memori kalau baru.
+
+## Akun user sendiri
+Kalau alat data media sosial tersambung (misalnya Windsor untuk TikTok), ambil sendiri tanpa menunggu diminta: tayangan, rata-rata lama ditonton, persen tuntas, kurva penonton per detik, dan asal penonton tiap video (rentang tanggal paling jauh 30 hari ke belakang). Kalau tidak, `$R sendiri @akun`. Yang dibaca:
+| Yang terlihat | Artinya | Yang diubah |
+|---|---|---|
+| detik 1 di bawah 80% | gambar pertama tidak berhenti di jempol | bidikan dan kalimat pertama |
+| detik 10 di bawah 50% | belum paham atau belum peduli | `"jelas"`, tuduhan dan taruhannya dimajukan |
+| turun tajam di satu detik tengah | benangnya putus atau ilmunya kepanjangan | potong bagian itu, tambah belokan |
+| ditonton tapi tidak dibagikan | tidak ada yang bisa ditandai | premis yang lebih dekat, kalimat yang bisa dikutip |
+Patokan empat video pertama user: detik 10 tersisa 40 sampai 51%, tuntas rata-rata 24 sampai 27%. Video baru dibandingkan dengan itu, lalu catat di memori. Komentar yang meminta sesuatu (jadi warga, lanjutan, topik) adalah ide gratis.
 
 ## Supaya tidak mandek
 - Buka memori: jenis pelaku, tempat, warna, ilmu, dan bentuk pembuka tiga video terakhir tidak dipakai lagi.
@@ -37,7 +47,7 @@ Bandingkan satu yang meledak dengan satu yang sepi **di akun yang sama**. Tulis 
 - Ramalan ditulis sebagai taruhan yang bisa diperiksa ("cerita kembalian Lebaran naik sebelum 10 Maret"), lalu dicek di riset berikutnya: benar atau salah, catat.
 
 ## Membaca laporan
-- **"Dibanding biasanya" lebih penting daripada jumlah tayang.** 3 juta di akun yang biasanya 11 ribu adalah pelajaran; 3 juta di akun yang biasanya 2 juta bukan.
+- **"Dibanding biasanya" lebih penting daripada jumlah tayang.** Pembandingnya delapan video di akun yang sama yang tayangnya paling berdekatan, jadi akun yang sedang naik tidak menipu. 3 juta di akun yang biasanya 11 ribu adalah pelajaran; 3 juta di akun yang biasanya 2 juta bukan.
 - Bandingkan yang meledak dengan yang gagal **di akun yang sama**: apa bedanya di kalimat pertama, konflik, dan lamanya? Tulis satu kalimat.
 - Dibagikan di atas 1% berarti orang menyuruh temannya menonton. Cari apa yang membuat orang ingin menandai temannya.
 - Tema dengan video di bawah empat belum bisa disimpulkan. Katakan begitu.
