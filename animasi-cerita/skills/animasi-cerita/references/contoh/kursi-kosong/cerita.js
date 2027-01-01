@@ -1,0 +1,36 @@
+// Kursi yang tidak boleh diduduki: cerita fiksi pendek di warung nasi goreng
+export const tokoh = {
+  darto: {kulit: '#b5713f', rambut: ['samping', '#8d8780'], topi: ['peci', '#1f1b22'], jenggot: ['kumis', '#8d8780'], baju: '#e8b23a', jenisBaju: 'celemek', celemek: '#8c2f2a', celana: '#3a3f52', sepatu: 'sandal', gemuk: 0.55},
+  rini: {kulit: '#c98a5b', rambut: ['kuncir', '#1e1613'], baju: '#3aa39a', jenisBaju: 'jaket', celana: '#39435c', lengan: 0.94, kacamata: 'bulat'},
+  bocah: {kulit: '#b5713f', rambut: ['jabrik', '#1e1613'], baju: '#d8563a', jenisBaju: 'kaos', motif: ['garis', '#f4ead4'], celana: '#39435c', celanaPendek: 1, sepatu: 'sandal', anak: 1},
+  tamu: {kulit: '#b5713f', rambut: ['jabrik', '#1e1613'], baju: '#31405f', jenisBaju: 'jas', dasi: '#d8563a', celana: '#232a3a', lengan: 0.94, tinggi: 1.04},
+};
+const warung = (d, hujan) => {
+  d.lantai('aspal', '#5d6070'); d.kotak([0, 0, -7.4], [60, 0.16, 3], ['batujalan', '#8d8794']); d.deret({tema: 'kampung', z: -11, nyala: 0.6}); d.kabel(-6.5, 3, 5.6, 10); d.lampuJalan([-4.6, -5.6], true); d.pohon([6.4, 0, -7], {tinggi: 5, warna: '#3f7a52'});
+  d.gerobak([-1.45, 0, -1.9], {teks: 'NASI GORENG', warna: '#c2452e'}); d.lampuGantung([-1.4, 3.0, -1.3]); d.lampuTitik([1.2, 2.5, 0.4], '#ffcf8a', 1.0, 6);
+  for (const [x, z] of [[0.2, -2.7], [3.2, -2.7], [3.2, 0.1]]) d.silinder([x, 0, z], 0.05, 2.9, ['logam', '#b8c0c8']); for (let i = 0; i < 8; i++) d.kotak([0.15 + i * 0.44, 2.9, -1.3], [0.44, 0.06, 3.1], ['kain', i % 2 ? '#f4ead4' : '#2f7fb0'], {rot: [0.1, 0, 0]});
+  d.meja([1.65, 0, -0.6], [1.5, 0.72, 0.8], ['papan', '#b07a46']); d.grup([0.95, 0, 0.05], (q) => q.kursi([0, 0, 0], {warna: '#d8433c', rot: Math.PI / 2}), {nama: 'kursi', hidup: true}); d.kursi([2.6, 0, -0.5], {warna: '#4f78a8', rot: -Math.PI / 2});
+  d.grup([1.42, 0.83, -0.35], (q) => q.kartu('piring', [0, 0, 0], {skala: 1.05, bayang: false}), {nama: 'piring', hidup: true});
+  if (hujan) { d.hujan(900); d.lantaiBasah(0.6); } else d.lantaiBasah(0.13);
+};
+export const set = {
+  warung: {suasana: 'malam', ambien: 'malam', bangun(d) { warung(d, 0); d.mobil([9, 0, -4.4], {nama: 'mobil', warna: '#2b2f3c'}); }},
+  hujan: {suasana: 'badai', ambien: 'hujan', bangun(d) { warung(d, 1); }},
+};
+export const bidikan = [
+  {set: 'warung', kamera: {ukuran: 'penuh', ke: [0.62, 1.2, -0.4], gerak: 'dorong', sudut: -4, tinggiBingkai: 4.5}, main: [{siapa: 'darto', di: [-0.1, 0.3], pose: 'sodor2', pegang: 'piring', muka: 'tertawa', akting: [['s1:untuk-0.25', {pose: 'sodor', pegang: null}]]}], bunyi: [['s1:untuk-0.2', 'klik']], gerak(u, b, d, t, lama) { b.piring.visible = u > lama - 0.25; }},
+  {di: 's1:untuk', set: 'warung', masuk: 'terbang', kamera: {ukuran: 'sedang', ke: [1.2, 0.85, -0.3], gerak: 'dorong', pandang: 10, letak: 0.5, tinggiBingkai: 2.3}, teks: [{jenis: 'besar', isi: 'KURSI KOSONG', di: 's1:kursi', y: 0.16}]},
+  {di: 's2', set: 'warung', kamera: {ukuran: 'penuh', ke: ['darto', 'rini'], gerak: 'orbit', kuat: 0.6}, main: [{siapa: 'rini', di: [1.75, 0.55], hadap: -1, muka: 'senyum', ke: [1.25, 0.55], lama: 0.7}, {siapa: 'darto', di: [0.1, 0.35], muka: 'netral', akting: [['+0.55', {pose: 'tunjukAtas', muka: 'marah'}]]}], teks: [{jenis: 'tanda', isi: '!', pada: 'darto', di: '+0.55', lama: 0.8}], bunyi: [['+0.55', 'salah', 0.7]]},
+  {di: 's3', set: 'warung', kamera: {ukuran: 'dekat', ke: 'rini', gerak: 'dorong'}, main: [{siapa: 'rini', di: [1.25, 0.55], hadap: -1, pose: 'garuk', muka: 'bingung'}, {siapa: 'darto', di: [0.1, 0.35]}]},
+  {di: 's4', set: 'warung', kamera: {ukuran: 'muka', ke: 'darto', gerak: 'dorong'}, main: [{siapa: 'darto', di: [0.1, 0.35], muka: 'sedih', tengok: 0.2, akting: [['s4:belum', {muka: 'senyum'}]]}]},
+  {di: 's5', set: 'hujan', masuk: 'putih', kilasBalik: true, kamera: {ukuran: 'penuh', ke: 'bocah', gerak: 'dorong', letak: 0.5}, main: [{siapa: 'bocah', di: [0.95, 0.3], pose: 'dudukKerja', pegang: 'piring', muka: 'tertawa'}, {siapa: 'darto', di: [0.15, -0.4], pose: 'lipat', muka: 'senyum'}], teks: [{jenis: 'pil', isi: 'SEPULUH TAHUN LALU', di: '+0.1', warna: 'putih'}], gerak(u, b) { b.piring.visible = false; }},
+  {di: 's5:lalu#2', set: 'hujan', masuk: 'sapu', kilasBalik: true, kamera: {ukuran: 'penuh', ke: 'bocah', gerak: 'ikut', letak: 0.48, tinggiBingkai: 3.9}, main: [{siapa: 'bocah', di: [-0.6, 1.3], hadap: -1, muka: 'takut', ke: [-5.6, 1.3], lama: 1.75}], petir: ['+0.5'], teks: [{jenis: 'bunyi', isi: 'WUSSS!', di: '+0.15', x: 0.66, y: 0.22, sfx: false, lama: 1.0}], bunyi: [['+0.1', 'wus']]},
+  {di: 's6', set: 'hujan', kilasBalik: true, kamera: {ukuran: 'sedang', ke: 'darto', gerak: 'dorong'}, main: [{siapa: 'darto', di: [0.4, 0.5], hadap: -1, pose: 'kaget', muka: 'kaget', akting: [['+0.9', {pose: 'pinggang', muka: 'sedih'}]]}]},
+  {di: 's6:Pak', set: 'hujan', kilasBalik: true, masuk: 'terbang', kamera: {ukuran: 'penuh', ke: 'darto', gerak: 'orbit', kuat: 0.7}, main: [{siapa: 'darto', di: [0.4, 0.5], pose: 'bawa', pegang: 'piring', muka: 'tertawa', tengok: 0.3}], gerak(u, b) { b.piring.visible = false; }},
+  {di: 's7', set: 'warung', masuk: 'putih', kamera: {ukuran: 'jauh', ke: [1.0, 1.3, -1.6], gerak: 'dorong', sudut: -6, tinggiBingkai: 5.6}, main: [{siapa: 'darto', di: [0.1, 0.3], pose: 'pinggang', muka: 'lelah', akting: [['s7:mobil', {muka: 'bingung', tengok: 0.9}]]}], gerak(u, b) { const k = Math.min(1, u / 2.1); b.mobil.position.x = 9 - (1 - (1 - k) ** 2.2) * 7.4; }, teks: [{jenis: 'pil', isi: 'MALAM INI', di: '+0.15', warna: 'kuning'}], bunyi: [['+0.1', 'mesin', 0.7], ['+2.0', 'sret', 0.6]]},
+  {di: 's7:depan', set: 'warung', kamera: {ukuran: 'dekat', ke: 'darto', gerak: 'dorong', kuat: 1.3}, main: [{siapa: 'darto', di: [0.1, 0.3], pose: 'diam', muka: 'bingung', akting: [['+0.35', {muka: 'kaget'}]]}], gerak(u, b) { b.mobil.position.x = 1.6; }, bunyi: [['+0.2', 'pintu']]},
+  {di: 's8-0.1', set: 'warung', masuk: 'sapu', kamera: {ukuran: 'sedang', ke: 'tamu', gerak: 'dorong', sudut: 6}, main: [{siapa: 'tamu', di: [1.3, 0.9], hadap: -1, pose: 'sembah', muka: 'malu', akting: [['s8:bayar', {pose: 'sodor', pegang: 'uang', muka: 'senyum'}]]}], gerak(u, b) { b.mobil.position.x = 1.6; }},
+  {di: 's8:sepuluh', set: 'warung', kamera: {ukuran: 'muka', ke: 'darto', gerak: 'dorong'}, main: [{siapa: 'darto', di: [0.1, 0.3], muka: 'kagum', tengok: 0.5, akting: [['+0.7', {muka: 'menangis'}]]}], gerak(u, b) { b.mobil.position.x = 1.6; }, bunyi: [['+0.1', 'jantung', 0.6]]},
+  {di: 's9', set: 'warung', masuk: 'terbang', kamera: {ukuran: 'penuh', ke: ['darto', 'tamu'], gerak: 'dorong', tinggiBingkai: 4.2}, main: [{siapa: 'darto', di: [0.0, 0.35], pose: 'sodor2', muka: 'tertawa'}, {siapa: 'tamu', di: [1.75, 0.6], hadap: -1, muka: 'sedih'}], gerak(u, b) { b.mobil.position.x = 1.6; b.kursi.position.x = 0.95 - Math.min(1, u / 1.4) * 0.25; }, bunyi: [['+0.2', 'sret', 0.5]]},
+  {di: 's10', set: 'warung', kamera: {ukuran: 'sedang', ke: ['darto', 'tamu'], gerak: 'mundur'}, main: [{siapa: 'darto', di: [0.0, 0.35], pose: 'sodor', muka: 'tertawa'}, {siapa: 'tamu', di: [1.35, 0.6], hadap: -1, pose: 'sembah', muka: 'menangis'}], gerak(u, b) { b.mobil.position.x = 1.6; b.kursi.position.x = 0.7; }, teks: [{jenis: 'akhir', isi: 'BERSAMBUNG…', ket: 'Kalau kamu Pak Darto, marah atau senang?', di: 's10.b+0.15'}]},
+];

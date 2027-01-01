@@ -1,0 +1,338 @@
+{
+ "judul": "Bapak Ini Nyita Kunci Motor Gue",
+ "slug": "kunci-disita",
+ "bahasa": "id",
+ "fps": 30,
+ "rumus": "drama-ilmu",
+ "pencerita": "bayu",
+ "suara": {
+  "mesin": "gemini",
+  "penutur": 5,
+  "tempo": 1.14,
+  "ekor": 1.5,
+  "tokoh": {
+   "bayu": {
+    "penutur": 5,
+    "tempo": 1.14,
+    "suara": "Puck",
+    "arahan": "24-year-old Jakarta guy at a coffee stall, telling a close friend about the rotten morning he just had. Casual Jakarta slang, fairly quick, a wry smile in his voice"
+   },
+   "salim": {
+    "penutur": 8,
+    "tempo": 1.02,
+    "suara": "Charon",
+    "arahan": "Betawi man in his late sixties, retired mechanic, sitting with his morning coffee. Low, slightly hoarse, unhurried, few words, bone-dry humour. Talks to a younger neighbour, never lectures"
+   },
+   "ratmi": {
+    "penutur": 3,
+    "tempo": 1.1,
+    "suara": "Kore",
+    "arahan": "Stern 62-year-old Javanese landlady, calm, flat and sharp"
+   },
+   "fikri": {
+    "penutur": 9,
+    "tempo": 1.14,
+    "suara": "Fenrir",
+    "arahan": "Cocky 22-year-old Jakarta neighbour who thinks he knows engines. Loud, careless, talks fast"
+   },
+   "ibu": {
+    "penutur": 2,
+    "tempo": 1.06,
+    "suara": "Aoede",
+    "arahan": "Warm, chatty Javanese mother in her fifties from a small town, loud and delighted to see her son"
+   },
+   "warga": {
+    "penutur": 7,
+    "tempo": 1.1,
+    "suara": "Orus",
+    "arahan": "Middle-aged man from the alley, self-appointed expert, calling out over other people"
+   }
+  },
+  "model": "gemini-3.8-flash-tts"
+ },
+ "taruhan": {"siapa": "bayu", "apa": "ibunya tahu motor itu bukan miliknya, dan Bu Ratmi tahu motornya mogok"},
+ "rahasia": "Pak Salim pernah kehilangan dua bulan gaji karena kesalahan yang sama",
+ "petunjuk": [{"tanam": "s6", "petik": "s30", "isi": "mengaku telat tiga hari, ternyata menunggak dua bulan"}, {"tanam": "s7", "petik": "s28", "isi": "ibunya mengira itu motor Bayu"}],
+ "benang": [
+  {
+   "buka": "s1",
+   "tanya": "kenapa kuncinya disita?",
+   "jawab": "s19"
+  },
+  {
+   "buka": "s5",
+   "tanya": "ibunya jadi dijemput?",
+   "jawab": "s26"
+  },
+  {
+   "buka": "s7",
+   "tanya": "ketahuan nggak bohongnya?",
+   "jawab": "s30"
+  },
+  {
+   "buka": "s11",
+   "tanya": "motor Fikri nyala atau rusak?",
+   "jawab": "s12"
+  }
+ ],
+ "ilmu": {
+  "isi": "Motor mati di banjir bisa kemasukan air di ruang bakar. Air tidak bisa dimampatkan seperti udara, jadi kalau distarter setang pistonnya bisa bengkok (water hammer). Dorong, jangan dinyalakan, buka busi, keluarkan air, ganti oli.",
+  "sumber": [
+   "https://oto.detik.com/tips-and-tricks-motor/d-8805311/pemotor-jangan-sok-terobos-banjir-bisa-water-hammer",
+   "https://www.gridoto.com/read/224210655/apa-sih-water-hammer-perusak-mesin-motor-setelah-terobos-banjir?page=all",
+   "https://oto.detik.com/tips-and-tricks-motor/d-8312566/jangan-sampai-turun-mesin-cek-cara-selamatkan-motor-kena-banjir",
+   "https://www.carthrottle.com/post/how-can-hydrolocking-occur-and-why-is-it-a-potential-engine-killer/"
+  ],
+  "kalimat": [
+   "s14",
+   "s15",
+   "s16",
+   "s17",
+   "s18",
+   "s19",
+   "s24"
+  ]
+ },
+ "kalimat": [
+  {
+   "id": "s1",
+   "teks": "Motor gue mogok kena banjir. Baru mau gue starter, kuncinya dicabut Pak Salim. Terus dikantongin.",
+   "tokoh": "bayu",
+   "batin": true,
+   "nada": "still in disbelief, last three words flat and deadpan",
+   "ucap": "Motor gue mogok kena banjir. Baru mau gue starter, kuncinya dicabut Pak Salim. <short pause> Terus dikantongin.",
+   "diam": 0.45
+  },
+  {
+   "id": "s2",
+   "teks": "Lah, Pak! Itu kunci saya!",
+   "tokoh": "bayu",
+   "nada": "startled and annoyed, talking straight to the old man"
+  },
+  {
+   "id": "s3",
+   "teks": "Iya, tau. Saya pegang dulu.",
+   "tokoh": "salim",
+   "nada": "completely calm, as if nothing happened"
+  },
+  {
+   "id": "s4",
+   "teks": "Ini bapak-bapak tiap pagi kerjaannya cuma ngopi, nggak pernah ngomong. Sekalinya ngomong, nyita kunci.",
+   "tokoh": "bayu",
+   "batin": true,
+   "nada": "grumbling, sarcastic on the last sentence",
+   "ucap": "Ini bapak-bapak tiap pagi kerjaannya cuma ngopi, nggak pernah ngomong. <short pause> Sekalinya ngomong, nyita kunci."
+  },
+  {
+   "id": "s5",
+   "teks": "Mana Ibu gue udah nunggu di terminal. Dan itu sebenernya bukan motor gue.",
+   "tokoh": "bayu",
+   "batin": true,
+   "nada": "worried, then lowering his voice to admit something",
+   "ucap": "Mana Ibu gue udah nunggu di terminal. <short pause> Dan itu, sebenernya, bukan motor gue."
+  },
+  {
+   "id": "s6",
+   "teks": "Itu motor Bu Ratmi, yang punya kontrakan. Gue telat bayar tiga hari aja, sandal gue ditahan.",
+   "tokoh": "bayu",
+   "batin": true,
+   "nada": "explaining, a bit resentful about the sandals"
+  },
+  {
+   "id": "s7",
+   "teks": "Tapi ke Ibu, gue bilangnya itu motor gue.",
+   "tokoh": "bayu",
+   "batin": true,
+   "nada": "guilty, almost whispering",
+   "ucap": "Tapi ke Ibu, gue bilangnya... itu motor gue."
+  },
+  {
+   "id": "s8",
+   "teks": "Terus tau sendiri, kan. Ada motor mogok dikit, semua orang langsung jadi montir.",
+   "tokoh": "bayu",
+   "batin": true,
+   "nada": "amused and tired of it"
+  },
+  {
+   "id": "s8b",
+   "teks": "Businya itu! Eh, apa akinya, ya?",
+   "tokoh": "warga",
+   "nada": "very sure of himself, then suddenly unsure",
+   "ucap": "Businya itu! <short pause> Eh, apa akinya, ya?"
+  },
+  {
+   "id": "s9",
+   "teks": "Starter aja terus, Yu! Nanti juga nyala. Motor gue juga gitu, kok.",
+   "tokoh": "fikri",
+   "nada": "bossy and overconfident"
+  },
+  {
+   "id": "s10",
+   "teks": "Jangan, Fik. Kena mesinnya nanti.",
+   "tokoh": "salim",
+   "nada": "mild warning, not raising his voice"
+  },
+  {
+   "id": "s11",
+   "teks": "Halah, Pak Salim. Liat, nih. Liat, ya.",
+   "tokoh": "fikri",
+   "jeda": 0.9,
+   "nada": "scoffing, showing off"
+  },
+  {
+   "id": "s12",
+   "teks": "Bunyinya cuma sekali. Abis itu motornya diem. Fikri juga diem.",
+   "tokoh": "bayu",
+   "batin": true,
+   "nada": "dry storytelling, deadpan on the last sentence",
+   "ucap": "Bunyinya cuma sekali. Abis itu motornya diem. <short pause> Fikri juga diem.",
+   "diam": 0.62
+  },
+  {
+   "id": "s13",
+   "teks": "Pak... ini kenapa, ya, Pak?",
+   "tokoh": "fikri",
+   "jeda": 0.35,
+   "nada": "suddenly small and nervous",
+   "ucap": "Pak... <short pause> ini kenapa, ya, Pak?",
+   "diam": 0.7
+  },
+  {
+   "id": "s14",
+   "teks": "Kemasukan air. Nih, pegang. Botol kosong, tutupnya rapet. Coba remes.",
+   "tokoh": "salim",
+   "jeda": 0.5,
+   "nada": "tired sigh, then practical, handing over a bottle",
+   "ucap": "<sigh> Kemasukan air. Nih, pegang. Botol kosong, tutupnya rapet. Coba remes."
+  },
+  {
+   "id": "s15",
+   "teks": "Penyok.",
+   "tokoh": "fikri",
+   "jeda": 0.5,
+   "nada": "puzzled, stating the obvious"
+  },
+  {
+   "id": "s16",
+   "teks": "Nah, ini yang penuh. Remes.",
+   "tokoh": "salim",
+   "jeda": 0.9,
+   "nada": "calm, handing over the second bottle"
+  },
+  {
+   "id": "s17",
+   "teks": "Nggak bisa, Pak. Keras banget!",
+   "tokoh": "fikri",
+   "nada": "straining hard, out of breath"
+  },
+  {
+   "id": "s18",
+   "teks": "Mesin juga gitu. Pistonnya naik, neken udara. Udara mah bisa dipencet. Lah, ini isinya air.",
+   "tokoh": "salim",
+   "nada": "patient, like explaining over coffee",
+   "ucap": "Mesin juga gitu. Pistonnya naik, neken udara. Udara mah bisa dipencet. <short pause> Lah, ini isinya air."
+  },
+  {
+   "id": "s19",
+   "teks": "Kamu starter, dia dipaksa naik. Ya bengkok setang pistonnya.",
+   "tokoh": "salim",
+   "nada": "matter of fact"
+  },
+  {
+   "id": "s20",
+   "teks": "Mahal nggak, Pak, itu?",
+   "tokoh": "fikri",
+   "nada": "scared of the answer"
+  },
+  {
+   "id": "s21",
+   "teks": "Motor saya dulu, habis dua bulan gaji. Istri saya nggak mau ngomong seminggu.",
+   "tokoh": "salim",
+   "jeda": 0.6,
+   "nada": "remembering, flat, no self-pity",
+   "ucap": "Motor saya dulu, habis dua bulan gaji. <short pause> Istri saya nggak mau ngomong seminggu.",
+   "diam": 0.55
+  },
+  {
+   "id": "s22",
+   "teks": "Enak sih, sepi.",
+   "tokoh": "salim",
+   "nada": "dry and satisfied, small smile",
+   "diam": 0.55
+  },
+  {
+   "id": "s23",
+   "teks": "Terus motor saya gimana, Pak?",
+   "tokoh": "bayu",
+   "nada": "polite, worried, to the old man"
+  },
+  {
+   "id": "s23b",
+   "teks": "Motor Bu Ratmi.",
+   "tokoh": "salim",
+   "nada": "flat correction"
+  },
+  {
+   "id": "s23c",
+   "teks": "Iya. Motor Bu Ratmi.",
+   "tokoh": "bayu",
+   "nada": "embarrassed, quiet"
+  },
+  {
+   "id": "s24",
+   "teks": "Kan belum kamu starter. Dorong aja ke bengkel. Businya dibuka, airnya dikeluarin, olinya diganti.",
+   "tokoh": "salim",
+   "nada": "reassuring, practical"
+  },
+  {
+   "id": "s25",
+   "teks": "Oh. Jadi dari tadi dia tuh nyelametin gue. Ya ngomong, kek!",
+   "tokoh": "bayu",
+   "batin": true,
+   "jeda": 0.5,
+   "nada": "slow realisation, then exasperated",
+   "ucap": "Oh. <short pause> Jadi dari tadi dia tuh nyelametin gue. Ya ngomong, kek!",
+   "diam": 0.5
+  },
+  {
+   "id": "s26",
+   "teks": "Bayu! Ibu nebeng tukang sayur! Ini motor kamu? Ih, bagus, ya!",
+   "tokoh": "ibu",
+   "nada": "calling from a distance, delighted, then admiring the motorbike"
+  },
+  {
+   "id": "s27",
+   "teks": "Belum sempet gue jawab, kuncinya udah dipegang Ibu. Ada gantungannya.",
+   "tokoh": "bayu",
+   "batin": true,
+   "jeda": 0.75,
+   "nada": "dread building",
+   "ucap": "Belum sempet gue jawab, kuncinya udah dipegang Ibu. <short pause> Ada gantungannya."
+  },
+  {
+   "id": "s28",
+   "teks": "Kok tulisannya Ratmi? Pacar kamu, Yu?",
+   "tokoh": "ibu",
+   "nada": "curious, then teasing",
+   "ucap": "Kok tulisannya... Ratmi? <short pause> Pacar kamu, Yu?"
+  },
+  {
+   "id": "s29",
+   "teks": "Bu Ratmi umurnya enam puluh dua. Dan dia berdiri pas di belakang Ibu.",
+   "tokoh": "bayu",
+   "batin": true,
+   "jeda": 0.35,
+   "nada": "mortified, hushed on the second sentence",
+   "ucap": "Bu Ratmi umurnya enam puluh dua. <short pause> Dan dia berdiri pas di belakang Ibu.",
+   "diam": 0.55
+  },
+  {
+   "id": "s30",
+   "teks": "Iya, Bu. Nunggak dua bulan, dia.",
+   "tokoh": "ratmi",
+   "nada": "deadpan, telling on him",
+   "ucap": "Iya, Bu. <short pause> Nunggak dua bulan, dia.",
+   "diam": 0.5
+  }
+ ]
+}

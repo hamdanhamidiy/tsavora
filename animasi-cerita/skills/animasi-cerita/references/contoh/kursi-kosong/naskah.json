@@ -1,0 +1,14 @@
+{"judul": "Kursi yang Tidak Boleh Diduduki", "slug": "kursi-kosong", "format": "cerita", "bahasa": "id", "fps": 30,
+ "suara": {"mesin": "gratis", "penutur": 9, "tempo": 1.12, "ekor": 1.5, "tokoh": {"darto": {"penutur": 6, "tempo": 1.05}, "rini": {"penutur": 1, "tempo": 1.12}, "tamu": {"penutur": 5, "tempo": 1.05}}},
+ "kalimat": [
+  {"id": "s1", "teks": "Tiap malam, Pak Darto menyajikan nasi goreng untuk kursi kosong."},
+  {"id": "s2", "teks": "Dan tidak ada yang boleh duduk di sana."},
+  {"id": "s3", "teks": "Buat siapa sih, Pak?", "tokoh": "rini", "jeda": 0.15},
+  {"id": "s4", "teks": "Buat anak yang dulu kabur, belum bayar.", "tokoh": "darto", "jeda": 0.25},
+  {"id": "s5", "teks": "Sepuluh tahun lalu, seorang anak makan dengan lahap, lalu lari menembus hujan."},
+  {"id": "s6", "teks": "Orang lain pasti marah. Pak Darto malah menyimpan piringnya."},
+  {"id": "s7", "teks": "Sampai malam ini, sebuah mobil berhenti di depan gerobaknya.", "jeda": 0.25},
+  {"id": "s8", "teks": "Pak, saya mau bayar. Nasi goreng, sepuluh tahun lalu.", "tokoh": "tamu", "jeda": 0.3},
+  {"id": "s9", "teks": "Pak Darto menarik kursi itu pelan-pelan."},
+  {"id": "s10", "teks": "Duduk dulu. Nasinya masih hangat.", "tokoh": "darto"}
+ ]}

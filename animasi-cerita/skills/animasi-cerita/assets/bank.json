@@ -1,0 +1,165 @@
+{
+ "_": "Bahan untuk `riset.py kocok`. Bukan cerita jadi: pemantik supaya tidak mengulang pola yang sama. Ilmunya wajib diperiksa lagi lewat WebSearch.",
+ "janggal": [
+  "token listrik yang tidak pernah habis",
+  "galon depan kamar yang penuh tanpa ada yang membeli",
+  "sandal di teras selalu bertukar tempat tiap Jumat subuh",
+  "jemuran yang sudah terlipat rapi waktu pemiliknya pulang",
+  "paket yang dikirim balik ke alamat sendiri",
+  "suara ketukan di tembok tiap jam yang sama",
+  "nasi di magic com yang berkurang dua sendok tiap malam",
+  "uang receh yang muncul di saku jaket tiap tanggal tua",
+  "foto lama yang dicetak dan ditempel di papan pengumuman",
+  "nomor antrean yang selalu diambil tetapi orangnya tidak datang",
+  "motor yang bensinnya bertambah padahal tidak diisi",
+  "jam dinding kontrakan yang dimajukan tujuh menit oleh seseorang",
+  "pesan suara salah kirim yang terlalu jujur",
+  "kursi plastik di ujung gang yang tidak boleh diduduki",
+  "bon warung atas nama orang yang sudah pindah",
+  "kucing satu gang yang punya lima nama berbeda",
+  "lampu kamar sembilan yang menyala tiap Jumat",
+  "hadiah ulang tahun yang datang sehari lebih awal tiap tahun",
+  "tukang sayur yang selalu lewat dua kali di depan satu rumah",
+  "grup WA warga yang tiba-tiba kedatangan anggota tanpa nama",
+  "catatan kecil di bawah wiper motor tiap pagi",
+  "payung yang dipinjam satu dan kembali dua",
+  "radio yang menyala sendiri tiap subuh",
+  "setoran arisan yang lebih dua puluh ribu",
+  "keran depan yang dibuka orang tiap jam dua malam",
+  "es batu yang hilang dari kulkas bersama",
+  "kunci cadangan yang ada di tangan tujuh orang",
+  "undangan nikah untuk orang yang tidak dikenal siapa pun"
+ ],
+ "taruhan": [
+  "kamar dikosongkan hari Jumat",
+  "bersih-bersih got satu RT sebulan",
+  "ganti uang iuran satu gang",
+  "ketahuan ibu di kampung",
+  "motor ditahan sampai ada yang mengaku",
+  "ronda malam Jumat sebulan penuh",
+  "dicoret dari daftar takjil dan kupon daging",
+  "malu di depan satu grup WA",
+  "harus mengembalikan uang yang sudah terpakai",
+  "kehilangan pekerjaan tepat sebelum gajian",
+  "satu-satunya foto orang tua ikut terbuang",
+  "janji ke anak kecil yang tidak bisa dibatalkan"
+ ],
+ "rahasia": [
+  "dia melakukannya supaya ada yang mencarinya",
+  "dia malu mengaku tidak bisa membaca",
+  "dia menutupi orang lain yang sebenarnya salah",
+  "dia membayar utang lama yang penerimanya sudah lupa",
+  "dia kangen anaknya dan gengsi mengatakannya",
+  "pelakunya si pencerita sendiri, tanpa sadar",
+  "ternyata semua orang ikut, masing-masing sedikit",
+  "dia sedang menyiapkan kejutan dan kejutannya gagal",
+  "dia takut kalau jujur, orangnya akan pindah",
+  "dia dulu pernah ditolong dengan cara yang sama",
+  "dia kehilangan pekerjaan dan pura-pura masih berangkat",
+  "dia sedang belajar sesuatu yang baginya memalukan",
+  "dia menjaga janji pada orang yang sudah tidak ada",
+  "anak kecil yang melakukannya karena salah paham ucapan orang dewasa",
+  "hewan, dan manusianya sibuk saling menuduh"
+ ],
+ "ilmu": [
+  [
+   "token listrik 20 angka dikunci untuk satu meteran",
+   "membuktikan yang mengisi melakukannya dengan sengaja"
+  ],
+  [
+   "kertas struk menghitam kena panas dan memudar kena cahaya",
+   "struk kosong ternyata bisa memberi tahu pernah disimpan di mana"
+  ],
+  [
+   "suara merambat lebih jelas lewat tembok dan pipa daripada lewat udara",
+   "menjelaskan kenapa orang itu tahu percakapan kamar sebelah"
+  ],
+  [
+   "minyak jelantah membeku dan mengikat sampah di pipa",
+   "menunjukkan asal sumbatan"
+  ],
+  [
+   "es batu dari air matang dan air keran berbeda beningnya",
+   "membuktikan siapa yang membuat esnya"
+  ],
+  [
+   "jamur roti dan nasi tumbuh menurut suhu dan waktu",
+   "menunjukkan kapan makanannya ditinggal"
+  ],
+  [
+   "laron mendatangi cahaya sesudah hujan pertama",
+   "menjelaskan kenapa satu orang mematikan lampu segang"
+  ],
+  [
+   "jarak petir dihitung dari selisih kilat dan guntur",
+   "menjelaskan orang tua yang dikira pikun karena menghitung"
+  ],
+  [
+   "karat butuh air dan udara",
+   "membuktikan kapan gemboknya terakhir dibuka"
+  ],
+  [
+   "pantulan suara masuk lagi ke mikrofon lalu melengking",
+   "menjelaskan toa yang dikira kesurupan"
+  ],
+  [
+   "baterai dan elpiji berperilaku lain waktu dingin",
+   "menjelaskan kenapa mati hanya subuh"
+  ],
+  [
+   "bau gas sengaja ditambahkan karena elpiji aslinya nyaris tidak berbau",
+   "membuat orang yang hidungnya peka dipercaya"
+  ],
+  [
+   "air sabun memutus tegangan permukaan",
+   "menjelaskan nyamuk dan gelembung yang dikira kebocoran"
+  ],
+  [
+   "tinta bolpoin bisa hilang karena panas pada jenis tertentu",
+   "membuka tulisan yang dikira dihapus orang"
+  ],
+  [
+   "garam tidak berpengaruh pada ular",
+   "menggagalkan jagoan kampung dengan sopan"
+  ],
+  [
+   "uang salah transfer bisa jadi modus pinjaman",
+   "membenarkan orang yang menolak mengembalikan langsung"
+  ],
+  [
+   "kucing mengenali suara pemiliknya",
+   "menunjukkan pemilik kucing yang sebenarnya"
+  ],
+  [
+   "cat tembok basah menahan debu dan jejak",
+   "memperlihatkan jam berapa orang lewat"
+  ],
+  [
+   "bawang membuat mata berair karena gas dari sel yang terpotong",
+   "mengungkap siapa yang menangis betulan"
+  ],
+  [
+   "daya listrik dijumlah, bukan dirata-rata",
+   "menjelaskan jeglek tiap jam yang sama"
+  ]
+ ],
+ "jebakan": [
+  "menitipkan pengawasan ke anak kecil yang gampang disogok permen",
+  "menabur tepung di lantai, yang terjebak malah yang memasang",
+  "pura-pura tidur lalu ketiduran betulan",
+  "mengumpulkan semua tersangka, dan semuanya mengaku",
+  "menukar barangnya dengan yang palsu, dan yang palsu lebih disukai",
+  "menulis surat tanpa nama, dibalas dengan koreksi ejaan",
+  "ronda berdua, yang satu takut hantu",
+  "membuat daftar tersangka, namanya sendiri ditulis orang lain"
+ ],
+ "akhir": [
+  "lelucon lama kembali dengan arti hangat",
+  "pelaku tetap tidak mengaku dan semua pura-pura percaya",
+  "yang marah diam-diam membayar",
+  "pertanyaan baru yang lebih besar di kalimat terakhir",
+  "hukuman dijalankan bersama-sama",
+  "benda kecil dipindahkan tempatnya, tanpa penjelasan",
+  "satu kalimat datar dari orang yang paling jarang bicara"
+ ]
+}

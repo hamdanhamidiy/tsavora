@@ -1,0 +1,6 @@
+# Sumber: Satu pohon yang tidak ditemukan Belanda
+- Perjanjian VOC dan Sultan Ternate 1652, penebangan cengkeh, penanaman dipusatkan di Ambon: https://scholarlypublications.universiteitleiden.nl/access/item%3A3589606/view dan https://en.wikipedia.org/wiki/Mandar_Syah
+- Pohon Afo di lereng Gamalama luput, arti nama "tua", keturunannya masih hidup: https://www.cnnindonesia.com/gaya-hidup/20210826222328-262-686040/menanti-tunas-muda-si-afo-tua , https://mongabay.co.id/2021/06/06/mengunjungi-tongole-kampung-bambu-dengan-situs-cengkih-tertua/ , https://en.antaranews.com/news/174214/trail-hongitochten-in-north-maluku
+- Pierre Poivre dan penyelundupan bibit sekitar 1770 ke Mauritius: https://brewminate.com/pierre-poivre-the-french-spice-quest-and-the-role-of-mediators-in-southeast-asia-1740s-to-1770s/
+- Zanzibar penghasil cengkeh terbesar sejak 1850-an: https://aramcoworld.com/articles/2021/spice-migrations-cloves
+Sengaja tidak dipakai: umur pasti pohon (sumber berbeda 300 sampai 500 tahun); cerita bahwa bibit Poivre berasal dari pohon Afo (tidak terbukti kuat); cerita lengan Poivre (hanya satu blog). Perkebunan Zanzibar memakai tenaga budak, jadi tidak digambar sebagai pekerja yang bersorak.

@@ -1,0 +1,93 @@
+{
+ "judul": "Satu Pohon yang Tidak Ditemukan Belanda",
+ "slug": "pohon-afo",
+ "format": "fakta",
+ "bahasa": "id",
+ "fps": 30,
+ "suara": {
+  "mesin": "gratis",
+  "penutur": 5,
+  "tempo": 1.14,
+  "tokoh": {
+   "kapten": {
+    "penutur": 8,
+    "tempo": 1.08
+   }
+  },
+  "ekor": 0.1
+ },
+ "kalimat": [
+  {
+   "id": "s1",
+   "teks": "Belanda menebang habis pohon cengkeh di pulau ini."
+  },
+  {
+   "id": "s2",
+   "teks": "Kecuali satu.",
+   "jeda": 0.3
+  },
+  {
+   "id": "s3",
+   "teks": "Ini Ternate. Dulu, cengkeh hanya tumbuh di segelintir pulau kecil di Maluku."
+  },
+  {
+   "id": "s4",
+   "teks": "Seluruh dunia mau. Dan kongsi dagang Belanda, {VOC|ve o ce}, mau semuanya."
+  },
+  {
+   "id": "s5",
+   "teks": "Tahun {1652|seribu enam ratus lima puluh dua}, Sultan Ternate meneken perjanjian. Isinya, pohon cengkeh di sini harus musnah."
+  },
+  {
+   "id": "s6",
+   "teks": "Cengkeh hanya boleh tumbuh di Ambon, di bawah pengawasan mereka."
+  },
+  {
+   "id": "s7",
+   "teks": "Tebang semuanya!",
+   "tokoh": "kapten",
+   "jeda": 0.1
+  },
+  {
+   "id": "s8",
+   "teks": "Ribuan pohon tumbang."
+  },
+  {
+   "id": "s9",
+   "teks": "Tapi di lereng Gunung Gamalama, satu pohon luput dari mata mereka."
+  },
+  {
+   "id": "s10",
+   "teks": "Warga menyebutnya Afo. Artinya, tua."
+  },
+  {
+   "id": "s11",
+   "teks": "Belanda merasa sudah menang."
+  },
+  {
+   "id": "s12",
+   "teks": "Sampai muncul orang Prancis bernama {Pierre Poivre|Pier Puavr}. Nama belakangnya berarti lada."
+  },
+  {
+   "id": "s13",
+   "teks": "Sekitar tahun {1770|seribu tujuh ratus tujuh puluh}, orang-orangnya menyelundupkan bibit cengkeh keluar dari Maluku."
+  },
+  {
+   "id": "s14",
+   "teks": "Bibit itu tumbuh di Mauritius, lalu menyebar sampai ke Afrika."
+  },
+  {
+   "id": "s15",
+   "teks": "Belum seratus tahun, penghasil cengkeh terbesar di dunia bukan lagi Maluku, tapi Zanzibar."
+  },
+  {
+   "id": "s16",
+   "teks": "Monopoli yang dijaga dengan kapak, kalah oleh segenggam bibit.",
+   "jeda": 0.28
+  },
+  {
+   "id": "s17",
+   "teks": "Dan keturunan Afo masih tumbuh di lereng itu sampai sekarang. Padahal dulu,"
+  }
+ ]
+}
