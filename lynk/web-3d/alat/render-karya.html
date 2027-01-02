@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><title>Render benda karya</title>
+<!-- Membuat gambar aset/karya-*.webp (kapal, emas, lahan, layar). Dijalankan lewat: node alat/render.cjs kapal emas lahan layar -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,300..900&display=swap">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<style>body{margin:0;background:transparent;font-family:"Mona Sans"}canvas{width:1600px;height:1200px;display:block}</style><canvas></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { cahayaStudio } from '../mesin3d.js';
+import { buatKapal, buatEmas, buatLahan, buatLayar } from '../karya3d.js';
+await document.fonts.load('800 60px "Mona Sans"').catch(() => {});
+const renderer = new THREE.WebGLRenderer({ canvas: document.querySelector('canvas'), alpha: true, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(1600, 1200, false); renderer.setClearColor(0, 0); renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = .96; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(28, 4 / 3, .1, 60); scene.environment = cahayaStudio(renderer, { hangat: '#ffe4c4', dingin: '#dcebff' }); camera.position.z = 9;
+const m = new THREE.DirectionalLight('#fff1dc', 2.2); m.position.set(-3.5, 5, 5); m.castShadow = true; m.shadow.mapSize.set(2048, 2048); Object.assign(m.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 18 }); m.shadow.bias = -.0005; m.shadow.normalBias = .025; scene.add(m);
+// [pembuat, putar x y z, bingkai]
+const POSE = { kapal: [() => buatKapal('../aset/kapal.glb'), .2, -.62, 0, 1.12], emas: [buatEmas, .1, -.42, .2, 1], lahan: [() => buatLahan({ data: '../aset/lahan.json', tanah: '../aset/lahan.webp', cahaya: '../aset/lahan-cahaya.webp' }), .6, -.42, 0, .86], layar: [buatLayar, .08, -.46, 0, .86] };
+const nama = new URLSearchParams(location.search).get('benda'), [buat, rx, ry, rz, isi] = POSE[nama], b = await buat(), induk = new THREE.Group(); induk.add(b.grup); scene.add(induk); induk.scale.setScalar(isi);
+b.grup.traverse(o => { if (o.isMesh && o.material.type !== 'MeshBasicMaterial' && !o.userData.tanpaBayangan) o.castShadow = o.receiveShadow = true; });
+b.grup.rotation.set(rx, ry, rz); for (let i = 0; i < 90; i++) b.tiap?.(1 / 30, 1.2 + i / 30, 1); renderer.render(scene, camera);
+await new Promise(r => setTimeout(r, 1500)); b.tiap?.(0, 1.2, nama === 'kapal' ? .4 : 1); // .4 menyembunyikan laut
+renderer.render(scene, camera); document.title = 'siap';
+</script>
