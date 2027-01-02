@@ -38,7 +38,7 @@ TOLAK="""
 MESIN INI TIDAK SANGGUP MERENDER. Yang kurang:
 {}
 
-BERHENTI DI SINI. Jangan menggantinya dengan ffmpeg drawtext, moviepy, PIL, atau alat lain: hasilnya tidak akan pernah menyamai skill ini dan user sudah kecewa karena itu.
+BERHENTI DI SINI. Jangan menggantinya dengan ffmpeg drawtext, moviepy, PIL, atau alat lain: hasilnya tidak akan pernah menyamai skill ini.
 Yang dilakukan sekarang:
 1. Kalau bisa dipasang atau diizinkan dari sini (misal apt-get install ffmpeg, atau izin jaringan), lakukan lalu ulangi perintahnya.
 2. Kalau tidak, katakan jujur ke user: "Aplikasi ini tidak bisa menjalankan mesin rendernya." Sarankan membukanya di Claude Code, Codex, atau Gemini CLI di komputer sendiri (references/mesin.md).

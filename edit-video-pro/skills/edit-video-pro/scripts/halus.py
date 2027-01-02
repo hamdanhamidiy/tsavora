@@ -17,6 +17,13 @@ def rentang(x,sela):
         if R and i-R[-1][1]<=sela:R[-1][1]=int(i)
         else:R.append([int(i),int(i)])
     return R
+def tergeser(g,g0,maks=34):
+    """perubahan antara dua frame ini cuma layar yang bergeser lurus (mendatar atau tegak)?"""
+    g,g0=g[::2,::2].astype('i2'),g0[::2,::2].astype('i2');r0=np.abs(g-g0).mean();h,w=g.shape
+    for d in range(1,maks//2+1):
+        for a,b in((g[:,:w-d],g0[:,d:]),(g[:,d:],g0[:,:w-d]),(g[:h-d],g0[d:]),(g[d:],g0[:h-d])):
+            if np.abs(a-b).mean()<.55*r0:return True
+    return False
 def ukur(f):
     x,fps=baca(f);n,h,w=x.shape;rapi=np.zeros(n);P=np.zeros((n,h//K,w//K),'f4');D=np.zeros_like(P)
     petak=lambda a:a.reshape(h//K,K,w//K,K).mean((1,3))
@@ -31,7 +38,8 @@ def ukur(f):
         if b-a+1>=s(.1):H.append((a,b,'layar kosong',f'isi hanya {rapi[a:b+1].mean()/nanti[a]:.0%} dari isi adegannya'))
     # kedip: arah terang berbalik berulang DAN kembali ke gambar yang sama: A B A B. Benda yang sekadar lewat atau adegan yang berganti tidak kembali ke gambar yang sama.
     # Saat kamera atau adegan bergeser, petak naik dan turun ke arah berlainan di seluruh layar: frame itu dilewati. Kilat satu layar searah, jadi tetap dihitung.
-    dP=np.diff(P,axis=0,prepend=P[:1]);ad=np.abs(dP);geser=((ad>4).mean((1,2))>.3)&(np.abs(dP.sum((1,2)))<.75*ad.sum((1,2)));geser=np.convolve(geser,np.ones(3),'same')>0
+    dP=np.diff(P,axis=0,prepend=P[:1]);ad=np.abs(dP);geser=((ad>4).mean((1,2))>.3)&(np.abs(dP.sum((1,2)))<.75*ad.sum((1,2)))
+    geser|=np.array([i>0 and beda[i]>.8 and not geser[i] and tergeser(x[i],x[i-1]) for i in range(n)]);geser=np.convolve(geser,np.ones(3),'same')>0
     L=s(.5);hit=np.zeros(n)
     for a in range(0,n-L,max(1,L//4)):
         q=P[a:a+L];balik=np.zeros(q.shape[1:],int);arah=np.zeros(q.shape[1:],int);puncak=q[0].copy();lembah=q[0].copy()

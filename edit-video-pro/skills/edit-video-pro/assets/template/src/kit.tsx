@@ -109,7 +109,7 @@ export const Stage: React.FC<{cam: Cam; clip?: string; t0?: number; t?: number; 
           <div style={{position: 'absolute', left: -40, top: FH - 95, width: FW + 80, height: 1250, background: `linear-gradient(180deg, ${hex(INK, 0)} 0px, ${hex(INK, 0.62)} 60px, ${hex(INK, 0.66)} 120px, ${hex(INK, 0.95)} 360px, ${INK} 560px)`}} />
         </> : null}
       </div> : null}
-      {muka ? <div style={{...world, visibility: 'hidden'}}><div data-wajah="1" style={{position: 'absolute', left: muka[0] + muka[2] * 0.1, top: muka[1] + muka[3] * 0.34, width: muka[2] * 0.8, height: muka[3] * 0.58}} /></div> : null}
+      {muka && blur < 0.6 ? <div style={{...world, visibility: 'hidden'}}><div data-wajah="1" style={{position: 'absolute', left: muka[0] + muka[2] * 0.1, top: muka[1] + muka[3] * 0.34, width: muka[2] * 0.8, height: muka[3] * 0.58}} /></div> : null}
       {behind ? <div data-belakang="1" style={{position: 'absolute', inset: 0}}>{behind}</div> : null}
       {behind || cut ? <div style={world}>
         {shadow ? <Img src={sh} style={{...box, opacity: shadow}} /> : null}
