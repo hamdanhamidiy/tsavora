@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pranata Hukum, kantor advokat di Surabaya</title>
+<meta name="description" content="Kantor advokat di Surabaya untuk sengketa tanah, perjanjian usaha, dan waris. Satu advokat memegang perkara dari awal sampai putusan.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&display=swap">
+<link rel="stylesheet" href="../studio.css">
+<script src="../studio.js" defer></script>
+<!-- KERANGKA JASA: hukum, klinik, konsultan, sekolah, pabrik, kontraktor.
+     Momen khas: objek potongan (patung) berdiri melewati batas bagian terang dan gelap.
+     Ganti: semua kalimat, foto, nomor WA, token di :root. Pertahankan: susunan kolom dan jarak. -->
+<style>
+:root{
+ --bg:#e4e8e5;--ink:#15211c;--redup:#4a5851;--garis:rgb(21 33 28/.22);--muka:#f6f8f6;--aksen:#a8341f;--aksen-teks:#fff;
+ --gelap:#15211c;--gelap-teks:#e9eee9;--gelap-redup:#9fb0a6;
+ --huruf-judul:"Host Grotesk",sans-serif;--huruf-teks:"Host Grotesk",sans-serif;--tebal-judul:380;--rapat:-.045em;--r:8px}
+/* Dua dunia: pembuka terang dan pernyataan gelap berbagi satu objek */
+.dunia{position:relative;overflow:clip}
+.awal{min-height:min(82svh,780px);display:grid;align-content:end;padding-top:120px;padding-bottom:clamp(36px,5vh,64px)}
+.awal h1{max-width:8.8em;position:relative;z-index:2;font-size:clamp(2.7rem,1.3rem + 5.1vw,5.9rem);line-height:1}
+.awal .aksi{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:34px}
+.awal .aksi p{max-width:min(34ch,20vw);color:var(--redup)}
+.nyata{--ink:var(--gelap-teks);--redup:var(--gelap-redup);--garis:rgb(233 238 233/.2);background:var(--gelap);color:var(--ink);padding-block:clamp(60px,6.2vw,120px)}
+.nyata>*{max-width:min(36vw,600px)}
+.nyata h2{font-size:clamp(1.6rem,1rem + 1.45vw,2.7rem);line-height:1.16}
+.nyata dl{display:flex;flex-wrap:wrap;gap:20px 48px;margin-top:clamp(36px,5vw,72px)}.nyata dt{color:var(--redup);font-size:var(--kecil)}.nyata dd{font-size:1.15rem;margin-top:2px}
+.objek{position:absolute;right:max(-9vw,calc((100vw - 2100px)/2));bottom:0;width:min(66vw,1180px);z-index:1;pointer-events:none;filter:saturate(.75) drop-shadow(-24px 10px 40px rgb(0 0 0/.22))}
+/* Layanan: kartu mengapit satu foto tinggi */
+.layanan .bento{--baris:clamp(168px,15.5vw,250px)}.layanan .ubin{text-decoration:none;transition:background .4s,color .4s}.layanan .ubin p{font-size:1rem;color:var(--redup)}.layanan .atas{display:flex;justify-content:space-between;align-items:start;gap:16px}.layanan .atas .bulat{width:44px;height:44px;background:var(--bg);flex:none}.layanan .pekat{--pekat:var(--gelap);--pekat-teks:var(--gelap-teks)}.layanan .pekat .bulat{color:var(--gelap)}
+@media(hover:hover){.layanan a.ubin:hover{background:var(--gelap);color:var(--gelap-teks);--redup:var(--gelap-redup)}.layanan a.ubin:hover .bulat{background:var(--aksen);color:#fff}}
+.layanan .tengah-foto .data{align-self:stretch}
+/* Tahap */
+.tahap .langkah>.isi article>b{font-weight:500;color:var(--aksen);font-size:1.1rem}.tahap .isi h3{font-size:clamp(2rem,1.2rem + 2.6vw,3.8rem);letter-spacing:-.045em;line-height:1}.tahap .isi p{max-width:36ch;font-size:1.15rem;color:var(--redup)}
+.tahap .layar>figure::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgb(8 14 11/.72))}.tahap .layar img{width:100%;height:100%;object-fit:cover}.tahap .layar figcaption{position:absolute;z-index:1;left:clamp(14px,1.6vw,24px);right:clamp(14px,1.6vw,24px);bottom:clamp(14px,1.6vw,24px)}
+/* Biaya: lembar gelap */
+.biaya{--bg:var(--gelap);--ink:var(--gelap-teks);--redup:var(--gelap-redup);--garis:rgb(233 238 233/.2);--muka:#22322b}.biaya .isi{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(28px,6vw,110px);align-items:end}.biaya .foto{aspect-ratio:4/5;max-height:720px;width:100%}.biaya .baris-data>*{grid-template-columns:minmax(0,1fr) auto;align-items:center}.biaya .baris-data h3{margin-bottom:4px}.biaya .baris-data p{color:var(--redup);font-size:1rem;max-width:34ch}.biaya .baris-data b{font-size:clamp(1.25rem,1rem + 1vw,2rem);font-weight:420;letter-spacing:-.035em;white-space:nowrap}
+/* Orang: potret beda tinggi */
+.orang{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--celah);align-items:end}.orang figure:nth-child(1){grid-column:span 5}.orang figure:nth-child(2){grid-column:span 4}.orang .pesan{grid-column:span 3;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:30px;background:var(--aksen);color:#fff;border-radius:var(--r);padding:clamp(18px,1.7vw,28px)}.orang .foto{aspect-ratio:4/4.7}.orang figcaption{display:flex;justify-content:space-between;gap:14px;margin-top:12px;flex-wrap:wrap}.orang figcaption span{color:var(--redup)}.orang .pesan p{font-size:1.2rem;line-height:1.35}
+.tanya{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.35fr);gap:30px clamp(30px,6vw,110px)}.tanya .foto{aspect-ratio:16/11;margin-top:clamp(26px,3vw,48px);max-width:440px}
+/* Penutup */
+.akhir{--bg:#0c1511;--ink:#e9eee9;--redup:#a9b9af;--garis:rgb(233 238 233/.2);padding-bottom:0;overflow:clip}.akhir .latar{bottom:auto;height:min(112svh,1100px)}.akhir .latar img{opacity:.72}.akhir .latar::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(12 21 17/.34),rgb(12 21 17/.3) 42%,#0c1511)}
+.akhir .ajak{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(320px,.8fr);gap:40px 80px;align-items:end;min-height:min(74svh,760px);margin-bottom:clamp(60px,8vw,130px)}.akhir h2{font-size:clamp(2.7rem,1.3rem + 5.1vw,6.4rem);max-width:8.6em;line-height:1}.akhir .kaca{--kaca:#0c1511;padding:clamp(22px,2.4vw,36px)}.akhir .wordmark{color:#2c3d35;margin-top:clamp(46px,6vw,90px)}
+.nav .btn{min-height:44px}
+@media(max-width:900px){
+ .awal{min-height:0;padding-top:104px;padding-bottom:calc(84vw + 24px)}.awal h1{max-width:none}.awal .aksi p{max-width:34ch}.objek{width:104vw;right:-22vw;bottom:auto;top:calc(var(--y-objek,520px))}
+ .nyata>*{max-width:none}.nyata{position:relative;z-index:2}
+ .layanan .tengah-foto{order:-1;min-height:118vw}.layanan .separuh{min-height:46vw;padding:16px}.layanan .separuh .bulat{display:none}.layanan .separuh p{font-size:.95rem;line-height:1.4}.layanan .separuh h3{font-size:1.2rem}.biaya .isi,.tanya,.akhir .ajak{grid-template-columns:minmax(0,1fr)}.biaya .foto{aspect-ratio:1}.biaya .baris-data>*{gap:14px}
+ .orang figure:nth-child(1){grid-column:span 7}.orang figure:nth-child(2){grid-column:span 5}.orang .pesan{grid-column:1/-1}.orang figcaption{display:block;font-size:.95rem}.orang figcaption span{display:block}.akhir .ajak{padding-top:34vw}
+}
+</style>
+</head>
+<body>
+<a class="lompati" href="#isi">Langsung ke isi</a>
+<header class="nav pusat" style="--nav-bg:#e4e8e5">
+  <a class="merek" href="#awal">Pranata</a>
+  <nav class="menu" aria-label="Utama"><a href="#bidang">Bidang</a><a href="#tahap">Tahapan</a><a href="#biaya">Biaya</a><a href="#advokat">Advokat</a></nav>
+  <a class="btn gulung" href="#konsultasi"><span>Atur konsultasi</span></a>
+  <button class="burger" aria-label="Buka menu"></button>
+</header>
+<main id="isi">
+  <div class="dunia" id="awal">
+    <section class="bagian awal">
+      <h1 data-a="baris">Satu advokat memegang perkara Anda <span class="redup">sampai putusan.</span></h1>
+      <div class="aksi" data-a="kabur" data-d=".55">
+        <a class="btn panah" href="#konsultasi">Ceritakan masalahnya<i></i></a>
+        <p>Konsultasi pertama 45 menit, Rp250.000, di kantor Darmo atau lewat video.</p>
+      </div>
+    </section>
+    <section class="bagian nyata">
+      <h2 data-gulir="terang">Sengketa tanah, perjanjian usaha, dan waris jarang selesai dalam sebulan. Karena itu berkas Anda tidak berpindah tangan: orang yang mendengar cerita pertama kali adalah orang yang berdiri di ruang sidang.</h2>
+      <dl><div><dt>Kantor</dt><dd>Jl. Raya Darmo, Surabaya</dd></div><div><dt>Buka</dt><dd>Senin sampai Jumat</dd></div></dl>
+    </section>
+    <img class="objek" src="foto/patung.webp" alt="Patung Dewi Keadilan memegang timbangan" width="1315" height="1250" fetchpriority="high">
+  </div>
+
+  <section class="bagian layanan" id="bidang">
+    <div class="kepala"><h2>Enam urusan, <span class="redup">dikerjakan tiap hari</span></h2><p class="redup">Di luar ini, kami sebutkan nama kantor lain yang lebih cocok.</p></div>
+    <div class="bento">
+      <a class="ubin k4 separuh" href="#konsultasi"><div class="atas"><h3>Sengketa tanah</h3><span class="bulat" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></div><p>Sertifikat ganda, batas kaveling, pembebasan lahan.</p></a>
+      <article class="ubin k4 berfoto tengah-foto" style="grid-row:span 3;--atas:.2"><div class="latar"><img src="foto/perpustakaan.webp" alt="Lorong perpustakaan hukum dengan rak buku tinggi" loading="lazy"></div><h3 class="besar">Berkas lama disimpan sepuluh tahun</h3><dl class="kaca data"><div><dt>Perkara berjalan</dt><dd>maks. 20</dd></div><div><dt>Kabar sidang</dt><dd>hari yang sama</dd></div><div><dt>Wilayah</dt><dd>Jawa Timur</dd></div></dl></article>
+      <a class="ubin k4 separuh pekat" href="#konsultasi"><div class="atas"><h3>Waris</h3><span class="bulat" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></div><p>Pembagian harta dan penetapan ahli waris.</p></a>
+      <a class="ubin k4 separuh" href="#konsultasi"><div class="atas"><h3>Perjanjian usaha</h3><span class="bulat" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></div><p>Sewa ruko, kerja sama modal, waralaba.</p></a>
+      <a class="ubin k4 separuh" href="#konsultasi"><div class="atas"><h3>Keluarga</h3><span class="bulat" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></div><p>Perceraian, hak asuh, harta bersama.</p></a>
+      <a class="ubin k4 separuh pekat" href="#konsultasi"><div class="atas"><h3>Tagihan macet</h3><span class="bulat" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></div><p>Somasi, lalu gugatan sederhana.</p></a>
+      <a class="ubin k4 separuh" href="#konsultasi"><div class="atas"><h3>Ketenagakerjaan</h3><span class="bulat" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></div><p>Pesangon dan pemutusan kerja.</p></a>
+    </div>
+  </section>
+
+  <section class="selayar"><div class="latar" data-gulir="besar"><img src="foto/gedung-dua.webp" alt="Gedung kantor dilihat dari bawah" loading="lazy"></div><h2>Yang mendengar cerita Anda ikut masuk ruang sidang</h2></section>
+
+  <section class="bagian tahap" id="tahap">
+    <div class="kepala"><h2>Yang terjadi <span class="redup">setelah Anda datang</span></h2></div>
+    <div class="langkah" data-langkah>
+      <div class="layar">
+        <figure><img src="foto/rapat.webp" alt="Percakapan pertama di meja rapat"><figcaption><dl class="kaca data"><div><dt>Lama</dt><dd>45 menit</dd></div><div><dt>Bawa</dt><dd>semua berkas yang ada</dd></div></dl></figcaption></figure>
+        <figure><img src="foto/berkas.webp" alt="Berkas dan surat di atas meja" loading="lazy"><figcaption><dl class="kaca data"><div><dt>Isi</dt><dd>1 halaman</dd></div><div><dt>Ditandatangani</dt><dd>kedua pihak</dd></div></dl></figcaption></figure>
+        <figure><img src="foto/gedung.webp" alt="Gedung kantor dilihat dari bawah" loading="lazy"><figcaption><dl class="kaca data"><div><dt>Surat somasi</dt><dd>2 kali</dd></div><div><dt>Jarak</dt><dd>14 hari</dd></div></dl></figcaption></figure>
+        <figure><img src="foto/keadilan.webp" alt="Patung Dewi Keadilan di atas meja" loading="lazy"><figcaption><dl class="kaca data"><div><dt>Kabar sidang</dt><dd>lewat WhatsApp</dd></div><div><dt>Hadir</dt><dd>boleh diwakilkan</dd></div></dl></figcaption></figure>
+      </div>
+      <div class="isi">
+        <article><b>Hari pertama</b><h3>Bercerita</h3><p>Anda pulang dengan jawaban jelas: layak diperkarakan atau tidak.</p></article>
+        <article><b>Minggu pertama</b><h3>Surat kuasa</h3><p>Biaya seluruh tahap ditulis di satu halaman sebelum pekerjaan dimulai.</p></article>
+        <article><b>Minggu kedua sampai keenam</b><h3>Somasi dan runding</h3><p>Sebagian sengketa selesai di meja runding. Anda yang memutuskan kapan berhenti.</p></article>
+        <article><b>Bulan ketiga</b><h3>Sidang</h3><p>Ringkasan satu halaman dikirim setiap selesai sidang.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bagian biaya lembar" id="biaya">
+    <div class="kepala"><h2>Angkanya disebut <span class="redup">sebelum mulai</span></h2><a class="btn panah" href="#konsultasi">Minta rincian<i></i></a></div>
+    <div class="isi">
+      <figure class="foto"><img src="foto/menulis.webp" alt="Menulis rincian biaya di buku catatan" loading="lazy"></figure>
+      <div class="baris-data" data-susun>
+        <div><div><h3>Konsultasi</h3><p>45 menit, tatap muka atau video.</p></div><b>Rp250.000</b></div>
+        <div><div><h3>Periksa perjanjian</h3><p>Sampai 20 halaman, dua hari kerja.</p></div><b>Rp1,5 juta</b></div>
+        <div><div><h3>Somasi</h3><p>Dua surat dan satu pertemuan.</p></div><b>Rp3 juta</b></div>
+        <div><div><h3>Pendampingan sidang</h3><p>Dibayar per tahap, bukan di muka.</p></div><b>per tahap</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bagian" id="advokat">
+    <div class="kepala"><h2>Nomor mereka <span class="redup">langsung Anda simpan</span></h2><p class="redup">Pesan dibalas advokatnya sendiri, pada hari kerja yang sama.</p></div>
+    <div class="orang" data-susun>
+      <figure><div class="foto zoom"><img src="foto/rekan-1.webp" alt="Advokat Nadia Prameswari di kantor" width="760" height="950" loading="lazy"></div><figcaption>Nadia Prameswari<span>Perjanjian dan keluarga</span></figcaption></figure>
+      <figure><div class="foto zoom"><img src="foto/rekan-2.webp" alt="Advokat Bram Pranata mengenakan jas gelap" width="760" height="950" loading="lazy"></div><figcaption>Bram Pranata<span>Sengketa tanah</span></figcaption></figure>
+      <div class="pesan"><p>Belum yakin butuh advokat? Kirim satu pertanyaan, gratis.</p><a class="btn panah" style="--isi:#fff;--teks-btn:#15211c;--bulat:#15211c;--teks-bulat:#fff" href="https://wa.me/6281200000000?text=Halo%20Pranata%2C%20saya%20mau%20bertanya%20dulu.">Tanya dulu<i></i></a></div>
+    </div>
+  </section>
+
+  <section class="bagian" style="padding-top:0">
+    <div class="tanya">
+      <div><h2>Sebelum Anda <span class="redup">menelepon</span></h2><figure class="foto"><img src="foto/kantor.webp" alt="Lorong kantor dengan dinding kaca" loading="lazy"></figure></div>
+      <div class="faq">
+        <details name="tanya" open><summary>Sertifikat saya hilang, masih bisa diurus?</summary><p>Bisa. Bawa fotokopi atau nomor sertifikatnya kalau ada, KTP, dan bukti bayar PBB terakhir. Urutannya laporan kehilangan, pengumuman, lalu penerbitan pengganti di kantor pertanahan.</p></details>
+        <details name="tanya"><summary>Apakah harus sampai ke pengadilan?</summary><p>Tidak selalu. Kami mencoba somasi dan perundingan lebih dulu, dan Anda yang memutuskan kapan berhenti berunding.</p></details>
+        <details name="tanya"><summary>Saya tinggal di luar Surabaya</summary><p>Konsultasi bisa lewat video. Untuk sidang, kami hadir mewakili Anda selama wilayahnya Jawa Timur.</p></details>
+        <details name="tanya"><summary>Apakah cerita saya aman?</summary><p>Ya. Kerahasiaan berlaku sejak percakapan pertama, termasuk kalau akhirnya Anda tidak jadi memakai jasa kami.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="bagian akhir lembar" id="konsultasi">
+    <div class="latar"><img src="foto/ruang-rapat.webp" alt="" loading="lazy"></div>
+    <div class="ajak"><h2>Ceritakan dulu, putuskan nanti</h2>
+    <form class="kaca isian" data-wa="6281200000000" data-pembuka="Halo Pranata, saya mau konsultasi.">
+      <div><label for="nama">Nama</label><input id="nama" name="nama" autocomplete="name" required></div>
+      <div><label for="soal">Soal</label><select id="soal" name="soal"><option>Sengketa tanah</option><option>Perjanjian usaha</option><option>Waris dan keluarga</option><option>Belum tahu</option></select></div>
+      <div><label for="cerita">Cerita singkat</label><textarea id="cerita" name="cerita" rows="3"></textarea></div>
+      <button class="btn panah">Kirim lewat WhatsApp<i></i></button>
+    </form>
+    </div>
+    <div class="kolom-kaki"><div><address style="font-style:normal">Jl. Raya Darmo 00, Surabaya<br>Senin sampai Jumat, 08.00 sampai 16.00</address></div><div><h3>Bidang</h3><a href="#bidang">Sengketa tanah</a><a href="#bidang">Perjanjian usaha</a><a href="#bidang">Waris</a></div><div><h3>Kantor</h3><a href="#tahap">Tahapan</a><a href="#biaya">Biaya</a><a href="#advokat">Advokat</a></div><div><h3>Hubungi</h3><a href="tel:+6231000000">(031) 000 000</a><a href="mailto:halo@contoh.id">halo@contoh.id</a></div></div>
+    <div class="wordmark terpotong" aria-hidden="true"><span>Pranata</span></div>
+  </section>
+</main>
+<script>/* HP: letakkan objek tepat di bawah teks pembuka */
+(()=>{const a=document.querySelector('.awal'),o=document.querySelector('.dunia'),f=()=>o.style.setProperty('--y-objek',a.lastElementChild.getBoundingClientRect().bottom-o.getBoundingClientRect().top+14+'px');f();addEventListener('resize',f);document.fonts?.ready.then(f)})()</script>
+</body>
+</html>

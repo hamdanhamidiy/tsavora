@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gudang Besi, tempat latihan beban di Malang</title>
+<meta name="description" content="Tempat latihan beban di Malang dengan pelatih di setiap jam. Program 12 minggu, maksimal 8 orang per sesi, mulai Rp275.000 sebulan.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:ital,wght@0,400..900;1,400..900&family=Sofia+Sans:wght@300..800&display=swap">
+<link rel="stylesheet" href="../studio.css">
+<script src="../studio.js" defer></script>
+<script src="../cahaya.js" defer></script>
+<!-- KERANGKA ENERGI: gym, olahraga, otomotif, konser, minuman energi, komunitas lari.
+     Momen khas: satu kata raksasa di belakang badan, batang besi membentang dari tepi ke tepi layar.
+     Ganti: foto potongan orang atau barang, kata kerja pendek 5 sampai 7 huruf, jadwal, harga, nomor WA. -->
+<style>
+:root{
+ --bg:#1b0f1f;--ink:#fdeee6;--redup:#c4a9b6;--garis:rgb(253 238 230/.2);--muka:#2b1a31;--aksen:#ff5b22;--aksen-teks:#1b0f1f;
+ --huruf-judul:"Sofia Sans Extra Condensed",sans-serif;--huruf-teks:"Sofia Sans",sans-serif;--tebal-judul:850;--rapat:-.015em;--tinggi-judul:.86;--r:16px;--nav-pil:#fdeee6;--pekat:#0f0712;--pekat-teks:#fdeee6;
+ --h1:clamp(4.4rem,2rem + 10vw,11rem);--h2:clamp(3.4rem,2rem + 5.4vw,7rem);--h3:clamp(1.7rem,1.4rem + 1.1vw,2.5rem);--nav-bg:#1b0f1f}
+h1,h2,h3,.besar{text-transform:uppercase;font-style:italic}
+.nav{color:#1b0f1f}.nav.isi{color:var(--ink)}.nav .merek{font:italic 850 1.9rem/1 var(--huruf-judul);text-transform:uppercase;letter-spacing:0}
+.nav .btn{--isi:#1b0f1f;--teks-btn:#fdeee6}.nav.isi .btn{--isi:var(--aksen);--teks-btn:#1b0f1f}.btn{font-weight:700}.nav.pusat.isi{--nav-pil:#3a2340}
+/* Pembuka */
+.awal{--ink:#1b0f1f;--tinggi:min(84svh,78vw);background:var(--aksen);color:#1b0f1f;height:100svh;min-height:600px;padding-block:0;overflow:clip;isolation:isolate}
+.awal h1{position:absolute;left:0;right:0;top:calc(100svh - var(--tinggi)*1.0);text-align:center;font-size:min(34.5vw,92svh);line-height:.74;font-weight:900;letter-spacing:-.03em;z-index:-2;white-space:nowrap}
+.awal .badan{position:absolute;left:50%;bottom:0;height:var(--tinggi);translate:-50% 0;width:auto;max-width:none;aspect-ratio:947/1100;z-index:1}
+.awal .batang{position:absolute;left:-5%;right:-5%;bottom:calc(var(--tinggi)*.869);height:calc(var(--tinggi)*.0235);z-index:0;background:linear-gradient(#111 0,#8b8d92 28%,#35363b 46%,#0c0c0f)}
+.awal .sisi{position:absolute;bottom:clamp(20px,4vh,40px);z-index:3;max-width:23ch;font-size:1.2rem;line-height:1.3;font-weight:500}.awal .kiri{left:var(--gut)}.awal .kanan{right:var(--gut);text-align:right;display:grid;justify-items:end;gap:14px}.awal .btn{--isi:#1b0f1f;--teks-btn:#fdeee6;--tumpah:#fdeee6;--tumpah-teks:#1b0f1f}
+.awal .pelat{position:relative;z-index:3}
+.awal .kartu{position:absolute;z-index:2;width:clamp(190px,17vw,264px);padding:16px 18px;--kaca:#1b0f1f}.awal .kartu .nilai{font:italic 900 clamp(3.2rem,5vw,5.4rem)/.8 var(--huruf-judul);letter-spacing:-.01em}.awal .kartu p{font-size:1rem}.awal .k-kiri{left:var(--gut);bottom:17svh}.awal .k-kanan{right:var(--gut);bottom:17svh}.awal .kartu svg{width:100%;height:44px;margin-top:12px;overflow:visible}
+/* Program: panel melebar saat ditunjuk */
+.melebar{height:clamp(480px,78svh,780px);gap:var(--celah)}.melebar a{position:relative;overflow:clip;border-radius:var(--r);color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(18px,1.7vw,28px);isolation:isolate}.melebar img{transition:scale 1.2s var(--out)}
+.melebar a::after{content:"";position:absolute;inset:24% 0 0;background:linear-gradient(transparent,rgb(20 9 22/.95) 76%);z-index:-1}.melebar h3{font-size:clamp(2.6rem,1.8rem + 2.4vw,4.8rem)}.melebar p{width:26ch;margin-top:8px}.melebar .chips{position:absolute;left:clamp(14px,1.4vw,22px);top:clamp(14px,1.4vw,22px)}@media(hover:hover){.melebar a:hover img{scale:1.06}}
+/* Kotak angka: cahaya naik dari bawah */
+.nyala{background:linear-gradient(0deg,#ff8a55,var(--aksen) 20%,#8c2420 50%,#2b1a31 82%);color:#fff;--redup:#fff}.ubin.k3.nyala{background:linear-gradient(0deg,#a32f22,#6e2029 45%,#2b1a31)}.angka .ubin h3{max-width:9em}.angka .nilai{font:italic 900 clamp(4.6rem,8vw,8.6rem)/.76 var(--huruf-judul);letter-spacing:-.02em}.angka .nilai small{font-size:.3em;text-transform:none}
+.garis-naik{position:absolute;z-index:-1;inset:26% 0 auto;width:100%;height:50%}.garis-naik path{fill:none;stroke:#fff;stroke-width:3;vector-effect:non-scaling-stroke}.gerak .garis-naik{clip-path:inset(0 calc(100% - var(--p,1)*230%) 0 0)}
+.titik-minggu{display:flex;justify-content:space-between;align-items:end;gap:14px;position:relative}.titik-minggu:last-child{color:#1b0f1f;font-weight:600}.titik-minggu b{font:italic 850 2.1rem/1 var(--huruf-judul);display:block}
+/* Jadwal */
+.tab{--tab:#2b1a31}.tab button{font-weight:600}.jadwal li{display:grid;grid-template-columns:8rem minmax(0,1.4fr) minmax(0,1fr) auto;gap:6px 30px;align-items:center;padding:clamp(16px,1.6vw,24px) 0;border-top:1px solid var(--garis);transition:padding .5s var(--out)}.jadwal ol{border-bottom:1px solid var(--garis)}.jadwal li b{font:italic 850 clamp(2.2rem,1.6rem + 1.8vw,3.6rem)/1 var(--huruf-judul);color:var(--aksen)}.jadwal li h3{font-size:clamp(1.9rem,1.4rem + 1.6vw,3.2rem)}.jadwal li span{color:var(--redup)}.jadwal li .chip{color:var(--ink)}.jadwal li .sisa{background:var(--aksen);color:#1b0f1f}@media(hover:hover){.jadwal li:hover{padding-inline:18px}}
+/* Harga */
+.harga{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--celah)}.harga article{border-radius:var(--r);padding:clamp(22px,2.8vw,46px);display:grid;gap:clamp(24px,3vw,52px);align-content:space-between;background:var(--muka)}.harga .utama{background:var(--aksen);color:#1b0f1f;position:relative;isolation:isolate;overflow:clip;min-height:clamp(440px,40vw,620px)}.harga .utama>img{position:absolute;z-index:-1;right:-6%;bottom:0;height:96%;width:auto;max-width:none}.harga .utama>:not(img){max-width:min(100%,330px)}.harga .besar{font:italic 900 clamp(5rem,10vw,10.5rem)/.76 var(--huruf-judul);letter-spacing:-.03em}.harga .besar small{display:block;font:500 1.15rem/1.3 var(--huruf-teks);letter-spacing:0;text-transform:none;margin-top:.7em}.harga ul{display:grid;gap:9px}.harga li{padding-left:22px;position:relative}.harga li::before{content:"";position:absolute;left:0;top:.6em;width:11px;height:3px;background:currentColor}.harga .utama .btn{--isi:#1b0f1f;--teks-btn:#fdeee6;--tumpah:#fdeee6;--tumpah-teks:#1b0f1f}.harga .btn{justify-self:start;--tumpah:#fdeee6;--tumpah-teks:#1b0f1f}
+.akhir{min-height:100svh;display:grid;align-content:space-between;gap:60px;isolation:isolate;padding-bottom:0;overflow:clip}.akhir::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(27 15 31/.86),rgb(27 15 31/.5) 60%,transparent)}.akhir h2{font-size:var(--h1);max-width:7em}.akhir .kolom-kaki h3{text-transform:none;font:400 1rem/1.3 var(--huruf-teks)}.akhir .wordmark{--tebal-wordmark:900;font-style:italic;text-transform:uppercase;color:var(--aksen);letter-spacing:-.02em}
+@media(max-width:820px){
+ .awal{--tinggi:min(66svh,118vw)}.awal h1{font-size:38vw;top:calc(100svh - 84px - var(--tinggi) - 15vw)}.awal .badan{bottom:84px}.awal .batang{bottom:calc(var(--tinggi)*.869 + 84px)}.awal::after{content:"";position:absolute;inset:auto 0 0;height:190px;background:linear-gradient(transparent,var(--aksen) 52%);z-index:2}.awal .sisi{font-size:1.05rem}.awal .kiri{max-width:17ch;bottom:22px}.awal .kanan p{display:none}
+ .awal .kartu{width:auto;padding:12px 14px}.awal .k-kiri,.awal .k-kanan{top:92px;bottom:auto}.awal .kartu svg,.awal .kartu .lebih{display:none}.awal .kartu .nilai{font-size:3.1rem}
+ .melebar{height:auto}.melebar a{min-height:64vw}.jadwal li{grid-template-columns:5.6rem minmax(0,1fr) auto}.jadwal li>span:not(.chip){grid-column:2/-1;grid-row:2}.harga{grid-template-columns:minmax(0,1fr)}.harga .utama{padding-bottom:88vw}.harga .utama>img{height:84vw;right:50%;translate:50% 0}
+}
+</style>
+</head>
+<body>
+<a class="lompati" href="#isi">Langsung ke isi</a>
+<header class="nav pusat">
+  <a class="merek" href="#awal">Gudang Besi</a>
+  <nav class="menu" aria-label="Utama"><a href="#program">Program</a><a href="#hasil">12 minggu</a><a href="#jadwal">Jadwal</a><a href="#harga">Harga</a></nav>
+  <a class="btn gulung" href="#harga"><span>Coba sekali, gratis</span></a>
+  <button class="burger" aria-label="Buka menu"></button>
+</header>
+<main id="isi">
+  <section class="bagian awal" id="awal">
+    <h1 data-a="huruf">Angkat</h1>
+    <div class="batang" aria-hidden="true"></div>
+    <img class="badan" src="foto/angkat.webp" alt="Atlet dari belakang, menahan batang besi di atas bahu" width="947" height="1100" fetchpriority="high">
+    <div class="kaca kartu k-kiri" data-a="naik" data-d=".7"><p>Batang dan piringan</p><p class="nilai">75<small> kg</small></p><svg class="lebih" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C30 38 40 34 60 33s34-10 54-9 30 8 46-6 26-12 40-16" fill="none" stroke="#ff8a5b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></div>
+    <div class="kaca kartu k-kanan" data-a="naik" data-d=".85"><p>Satu sesi</p><p class="nilai">8<small> orang</small></p><p class="lebih" style="margin-top:12px">Pelatih menghitung tiap ulangan.</p></div>
+    <p class="sisi kiri">Latihan beban di Jalan Ijen, Malang.</p>
+    <div class="sisi kanan"><a class="btn tumpah" href="#harga">Coba sekali, gratis</a></div>
+  </section>
+
+  <section class="bagian" id="program">
+    <div class="kepala"><h2>Pilih beban pertamamu</h2><p class="redup">Dimulai dengan tes gerak 20 menit, supaya angkanya pas dengan badanmu.</p></div>
+    <div class="melebar" data-susun>
+      <a href="#jadwal"><img class="latar" src="foto/barbel.webp" alt="Barbel dengan piringan berat di lantai" loading="lazy"><div class="chips"><span class="chip kaca">3x seminggu</span><span class="chip kaca">Pemula</span></div><h3>Dasar</h3><p>Jongkok, dorong, tarik. Tiga gerakan saja.</p></a>
+      <a href="#jadwal"><img class="latar" src="foto/dumbel.webp" alt="Atlet latihan dengan dumbel" loading="lazy"><div class="chips"><span class="chip kaca">4x seminggu</span><span class="chip kaca">Lanjutan</span></div><h3>Bentuk</h3><p>Volume naik tiap minggu, badan berubah pelan.</p></a>
+      <a href="#jadwal"><img class="latar" src="foto/tangan-dumbel.webp" alt="Tangan menggenggam dumbel" loading="lazy"><div class="chips"><span class="chip kaca">3x seminggu</span><span class="chip kaca">Lanjutan</span></div><h3>Kuat</h3><p>Beban besar, ulangan sedikit, istirahat panjang.</p></a>
+      <a href="#jadwal"><img class="latar" src="foto/lantai.webp" alt="Latihan inti di lantai" loading="lazy"><div class="chips"><span class="chip kaca">2x seminggu</span><span class="chip kaca">Satu lawan satu</span></div><h3>Pulih</h3><p>Setelah cedera atau melahirkan.</p></a>
+    </div>
+  </section>
+
+  <section class="bagian angka" id="hasil" style="padding-top:0">
+    <div class="kepala"><h2>Dua belas minggu Rani</h2><p class="redup">Catatan latihan satu anggota, 29 tahun, baru pertama kali angkat beban.</p></div>
+    <div class="bento">
+      <article class="ubin k8 t2 nyala"><div class="titik-minggu"><h3 class="besar">Jongkok, dari batang kosong</h3><span class="nilai"><span data-hitung>75</span><small>kg</small></span></div>
+        <svg class="garis-naik" viewBox="0 0 1200 420" preserveAspectRatio="none" data-gulir="terikat" aria-hidden="true"><path d="M0 372 100 360 200 338 300 312 400 300 500 268 600 282 700 226 800 184 900 158 1000 116 1200 62"/></svg>
+        <div class="titik-minggu"><span><b>20 kg</b>Minggu 1</span><span><b>37,5 kg</b>Minggu 7, habis flu</span><span><b>75 kg</b>Minggu 12</span></div></article>
+      <article class="ubin k4 berfoto"><div class="latar"><img src="foto/lari-tangga.webp" alt="Perempuan berlari naik tangga" loading="lazy"></div><span></span><h3>Naik tangga tanpa berhenti</h3></article>
+      <article class="ubin k4 separuh"><h3>Tidur</h3><span class="nilai"><span data-hitung>7</span><small>jam</small></span></article>
+      <article class="ubin k3 nyala"><h3>Datang</h3><span class="nilai"><span data-hitung>34</span><small>kali</small></span></article>
+      <article class="ubin k5 berfoto"><div class="latar"><img src="foto/rak-dumbel.webp" alt="Deretan dumbel di rak" loading="lazy"></div><span></span><h3>Dumbel 2 sampai 40 kg, dua pasang tiap ukuran</h3></article>
+      <article class="ubin k4"><h3>Ditimbang tiap Senin, ditulis pelatih</h3><div class="chips" style="--muka:rgb(253 238 230/.13)"><span class="chip">Lingkar perut</span><span class="chip">Beban</span><span class="chip">Tidur</span></div></article>
+    </div>
+  </section>
+
+  <section class="selayar"><div class="latar" data-gulir="besar"><img src="foto/pelari.webp" alt="Siluet pelari di jalan saat matahari terbit" loading="lazy"></div><h2 style="font-size:var(--h1);line-height:.84;max-width:7em">Minggu pagi, lari bareng</h2><p style="margin-top:18px;font-size:1.2rem">Lima kilometer dari gerbang Ijen, pukul 05.45, gratis untuk siapa saja.</p></section>
+
+  <section class="bagian" id="jadwal">
+    <div class="kepala"><h2>Datang jam berapa?</h2><div class="tab" role="tablist" aria-label="Hari" data-pilih="#kelas"><button aria-selected="true" data-nilai="a">Senin, Rabu</button><button data-nilai="b">Selasa, Kamis</button><button data-nilai="c">Jumat, Sabtu</button></div></div>
+    <div class="jadwal" id="kelas">
+      <ol data-nilai="a"><li><b>05.30</b><h3>Dasar</h3><span>Pelatih Yoga</span><span class="chip">3 tempat lagi</span></li><li><b>07.00</b><h3>Pulih</h3><span>Pelatih Dita</span><span class="chip sisa">1 tempat lagi</span></li><li><b>17.00</b><h3>Bentuk</h3><span>Pelatih Dita</span><span class="chip">penuh</span></li><li><b>19.00</b><h3>Kuat</h3><span>Pelatih Yoga</span><span class="chip">4 tempat lagi</span></li></ol>
+      <ol data-nilai="b" hidden><li><b>06.00</b><h3>Kuat</h3><span>Pelatih Yoga</span><span class="chip">5 tempat lagi</span></li><li><b>16.30</b><h3>Dasar</h3><span>Pelatih Sam</span><span class="chip">2 tempat lagi</span></li><li><b>18.30</b><h3>Bentuk</h3><span>Pelatih Dita</span><span class="chip">3 tempat lagi</span></li></ol>
+      <ol data-nilai="c" hidden><li><b>06.00</b><h3>Dasar</h3><span>Pelatih Sam</span><span class="chip">6 tempat lagi</span></li><li><b>08.00</b><h3>Terbuka</h3><span>Latihan bebas, pelatih berjaga</span><span class="chip">tanpa pesan</span></li></ol>
+    </div>
+  </section>
+
+  <section class="bagian" id="harga" style="padding-top:0">
+    <div class="harga" data-susun>
+      <article class="utama"><img src="foto/angkat.webp" alt="" loading="lazy"><h3>Bulanan, semua kelas</h3><p class="besar">275<small>ribu rupiah sebulan</small></p><ul><li>Masuk tiap hari, 05.30 sampai 21.00</li><li>Catatan beban diisi pelatih</li><li>Berhenti kapan saja, tanpa denda</li></ul><a class="btn tumpah" href="https://wa.me/6281200000000?text=Halo%2C%20saya%20mau%20coba%20gratis">Mulai dari coba gratis</a></article>
+      <article><h3>Sekali datang</h3><p class="besar">40<small>ribu rupiah</small></p><ul><li>Satu kelas, termasuk handuk</li><li>Dipotong dari biaya bulanan kalau lanjut</li></ul><a class="btn tumpah" href="https://wa.me/6281200000000?text=Halo%2C%20saya%20mau%20datang%20sekali">Pesan satu kelas</a></article>
+    </div>
+  </section>
+
+  <section class="bagian akhir lembar">
+    <canvas class="latar" data-cahaya="berkas" data-warna="#1b0f1f,#d9481a,#ffc19f" style="background:#1b0f1f"></canvas>
+    <div style="display:grid;gap:34px;justify-items:start"><h2>Besok pagi, setengah enam</h2><a class="btn tumpah" style="--tumpah:#fdeee6;--tumpah-teks:#1b0f1f" href="https://wa.me/6281200000000">Kabari kami di WhatsApp</a></div>
+    <div><div class="kolom-kaki" style="--redup:#eadfe6;margin-bottom:clamp(40px,6vw,90px)"><div><p>Jalan Ijen 00, Malang.<br>Buka 05.30 sampai 21.00.</p></div><div><h3>Latihan</h3><a href="#program">Program</a><a href="#jadwal">Jadwal</a></div><div><h3>Anggota</h3><a href="#harga">Harga</a><a href="#hasil">Hasil</a></div><div><h3>Ikuti</h3><a href="https://instagram.com/contoh">Instagram</a><a href="tel:+6281200000000">0812 0000 0000</a></div></div>
+    <div class="wordmark terpotong" aria-hidden="true"><span>Gudang Besi</span></div></div>
+  </section>
+</main>
+</body>
+</html>
