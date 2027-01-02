@@ -28,7 +28,7 @@
     if (jenis === 'baris' || jenis === 'huruf') {
       const kata = pecah(el, bungkus); let baris = -1, atas = null;
       const urut = kata.map(k => { const y = k.offsetTop; if (atas === null || Math.abs(y - atas) > k.offsetHeight * .5) { baris++; atas = y; } return baris; });
-      lepas(); return kata.forEach((k, i) => k.firstChild.animate([{ transform: 'translateY(112%)' }, { transform: 'none' }], { duration: 1200, delay: tunda + (jenis === 'baris' ? urut[i] * 95 : i * 48), easing: OUT, fill: 'backwards' }));
+      lepas(); return kata.forEach((k, i) => k.firstChild.animate([{ transform: 'translateY(calc(112% + var(--lega, 0em)))' }, { transform: 'none' }], { duration: 1200, delay: tunda + (jenis === 'baris' ? urut[i] * 95 : i * 48), easing: OUT, fill: 'backwards' }).onfinish = () => k.classList.add('usai'));
     }
     const j = JURUS[jenis] || JURUS.naik, benda = 'grup' in el.dataset ? [...el.children] : [el]; lepas();
     benda.forEach((b, i) => { b.animate([j[0], j[1]], { duration: j[2], delay: tunda + i * (+el.dataset.jeda || 90), easing: j[3], fill: 'backwards' });

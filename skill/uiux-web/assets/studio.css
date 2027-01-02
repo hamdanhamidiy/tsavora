@@ -80,7 +80,7 @@ p{text-wrap:pretty;max-width:62ch}small,.kecil{font-size:var(--kecil);line-heigh
 /* ---------- GERAK SAAT MUNCUL: data-a="baris|huruf|kata|naik|kabur|tirai|skala" ----------
    Isi di bawah layar baru disembunyikan setelah pengunjung mulai menggulir, jadi foto layar sehalaman penuh tidak kosong. */
 .tunggu[data-a]:not([data-grup]),.tunggu[data-grup]>*{opacity:0}
-.g-k{display:inline-block;vertical-align:top;clip-path:inset(-.12em -.12em -.16em)}.g-k>span{display:inline-block;will-change:transform}
+.g-k{display:inline-block;vertical-align:top;clip-path:inset(calc(-.12em - var(--lega,0em)) calc(-.12em - var(--lega,0em)) calc(-.16em - var(--lega,0em)))}.g-k.usai{clip-path:none}.g-k>span{display:inline-block;will-change:transform}
 
 /* ---------- GERAK TERIKAT GULIR: studio.js mengisi --p (0 sampai 1), CSS yang menentukan bentuknya ---------- */
 .gerak [data-gulir=paralaks]{overflow:clip}.gerak [data-gulir=paralaks]>:is(img,video){scale:calc(1 + var(--kuat,.16));translate:0 calc((.5 - var(--p,.5))*var(--kuat,.16)*-100%)}
