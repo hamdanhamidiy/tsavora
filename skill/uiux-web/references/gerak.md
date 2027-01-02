@@ -2,16 +2,24 @@
 
 Semua gerak dipasang lewat atribut HTML dan dijalankan `studio.js`. Tidak perlu GSAP, Lenis, atau pustaka lain. Halaman dengan gerak dikurangi, tanpa JavaScript, atau dibuka dengan `?foto` tetap menampilkan semua isi.
 
-## Anggaran satu halaman
+## Yang sudah berjalan sendiri
+
+Begitu `studio.js` terpasang, setiap halaman mendapat ini tanpa atribut apa pun:
+
+- **Gulir halus** untuk roda tetikus dan trackpad; tautan `#bagian` meluncur dengan lengkung yang sama. Mematikannya: `<html data-halus="tidak">`.
+- **Koreografi tiap `.bagian`**: `h2` naik baris demi baris, kotak di `.bento`, `.kisi`, dan `[data-susun]` menyusul satu per satu, `.foto` tersingkap sambil mengecil. Mengecualikan satu bagian: `data-diam`.
+- **Gerak mengejar**: nilai gulir `--p` dihaluskan, jadi adegan tetap mulus walau roda tetikus bergerak patah.
+
+## Yang kamu pilih untuk satu halaman
 
 | Jatah | Isi |
 |---|---|
-| 1 momen khas | `adegan`, `tempel`, `samping`, `cincin`, `lensa.js`, atau panggung 3D |
-| 2 gerak pendamping | misalnya judul `baris` dan foto `tirai` |
+| 1 momen khas | `adegan`, `tempel`, `samping`, `cincin`, `langkah`, `data-ganti="lewat"`, `lensa.js`, atau panggung 3D |
+| 3 sambungan antarbagian | `.lembar`, `.selayar`, `.tembus` |
 | 1 keluarga tombol | `panah`, `gulung`, `tumpah`, `menyala`, atau polos |
 | 1 perilaku kursor | `cincin`, `titik`, `data-label`, `data-intip`, `data-jejak`, atau tanpa |
 
-Bagian selain itu diam. Kontras antara bagian diam dan satu momen khas itulah yang membuat halaman terasa mahal.
+Momen khasnya satu supaya diingat. Sambungannya tiga supaya halaman terasa mengalir, bukan deretan blok.
 
 ## 1. Muncul sekali: `data-a`
 
@@ -22,7 +30,9 @@ Bagian selain itu diam. Kontras antara bagian diam dan satu momen khas itulah ya
 | `kata` | kata mengabur lalu tajam bergantian | kalimat pengantar di samping benda |
 | `tirai` | foto tersingkap dari bawah sambil mengecil | foto besar |
 | `kabur` | kabur ke tajam | panel, kartu aplikasi |
-| `naik`, `skala` | geser naik, membesar | dipakai hemat |
+| `susun` | naik sambil membesar sedikit, berurutan bila dipasang dengan `data-grup` | kotak bento, kartu, baris daftar; otomatis di `.bento` dan `[data-susun]` |
+| `tenang` | membesar lalu mengendap perlahan | foto pembuka yang sudah terlihat sejak awal |
+| `naik`, `skala` | geser naik, membesar | kartu kaca di pembuka |
 
 `data-d=".2"` menunda dalam detik. `data-grup data-jeda="90"` menjalankan anak-anaknya bergantian. `data-hitung` membuat angka berhitung naik sekali.
 
@@ -67,6 +77,28 @@ Ini pola yang paling sering muncul di situs pemenang penghargaan. Benda ditaruh 
   <div data-tetap><img class="benda rekam" src="foto/headphone.webp" alt="Headphone"></div>
 </div></section>
 ```
+
+### Sambungan antarbagian
+
+| Kelas | Hasil |
+|---|---|
+| `.bagian.lembar` | naik menutup bagian sebelumnya, yang tertahan dan menggelap. Warnanya harus berbeda dari bagian sebelumnya |
+| `.selayar` + `.latar[data-gulir=besar]` | foto melebar dari bingkai menjadi selayar, judul di atasnya |
+| `.tembus` | bagian ini boleh menumpahkan objek ke bagian berikutnya; objeknya `position:absolute` dengan `bottom` negatif |
+
+### Isi berganti tanpa digulir
+
+`data-ganti="lewat"` pada pembungkus: isi lama keluar ke satu sisi, isi baru masuk dari sisi lain, dan warna dunianya ikut berganti. Jarak dan putaran diatur per elemen dengan `data-jauh="50vw"`, `data-putar="18"`, `data-sumbu="y"`. Contoh jadi: `kerangka/rasa.html`.
+
+`.tab` berisi tombol `data-nilai`; penanda pilnya meluncur ke tombol yang dipilih. Contoh jadi: jadwal di `kerangka/energi.html`.
+
+`data-langkah` memasangkan gambar yang menempel dengan kalimat yang bergulir. Contoh jadi: tahap kerja di `kerangka/jasa.html`.
+
+`.rel.tengah` membesarkan kartu di tengah dan memotong tetangganya di tepi layar. `--w` lebar kartu, `--samar` seberapa pudar tetangganya, `data-mulai="1"` kartu awal. Tombolnya `data-mundur="#id"` dan `data-maju="#id"`.
+
+### Keranjang WhatsApp
+
+Tombol `<button class="tambah" data-item="Es kopi susu" data-harga="22000">` mengisi `<div class="keranjang" data-keranjang="6281234567890"></div>`, lalu seluruh pesanan terkirim sebagai satu pesan. Contoh jadi: `kerangka/rasa.html`.
 
 ### Foto melingkar 3D
 

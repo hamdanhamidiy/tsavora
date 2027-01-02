@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" data-kursor="titik">
+<html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -14,51 +14,51 @@
      Ganti: foto potongan berlatar transparan (foto/headphone.webp, juga di --barang), warna --d1/--d2/--d3, kalimat, harga, nomor WA. -->
 <style>
 :root{
- --bg:#fff;--ink:#17163b;--redup:#55547a;--garis:rgb(23 22 59/.18);--muka:#eceefb;--aksen:#17163b;--aksen-teks:#fff;
+ --bg:#fff;--ink:#17163b;--redup:#55547a;--garis:rgb(23 22 59/.18);--muka:#eceefb;--aksen:#17163b;--aksen-teks:#fff;--pekat:#17163b;--pekat-teks:#fff;
  --d1:#b7c1f6;--d2:#f4703a;--d3:#17163b;--cat:#000;--barang:url(foto/headphone.webp);
- --huruf-judul:"Familjen Grotesk",sans-serif;--huruf-teks:"Familjen Grotesk",sans-serif;--tebal-judul:560;--rapat:-.05em;--r:20px;--nav-bg:#fff}
+ --huruf-judul:"Familjen Grotesk",sans-serif;--huruf-teks:"Familjen Grotesk",sans-serif;--tebal-judul:560;--rapat:-.05em;--r:22px;--nav-bg:#fff;--nav-pil:#fff}
 /* Barang: foto potongan, diwarnai ulang lewat --cat tanpa foto baru */
 .barang{position:relative;isolation:isolate;filter:drop-shadow(0 40px 38px rgb(10 8 40/.34))}.barang img{width:100%}
 .barang::after{content:"";position:absolute;inset:0;background:var(--cat);mask:var(--barang) center/100% 100%;mix-blend-mode:screen;transition:background .5s}
 /* Tiga dunia */
-.dunia .tempel>article{display:grid;padding:96px max(var(--gut),calc((100vw - var(--lebar))/2)) clamp(24px,4vh,44px);overflow:clip}
-.satu{background:var(--d1);transition:background .5s}.dua{background:var(--d2)}.tiga{background:var(--d3);color:#fff}
+.dunia .tempel>article{display:grid;padding:96px max(var(--gut),calc((100vw - var(--lebar))/2)) clamp(20px,3.4vh,40px);overflow:clip}
+.satu{background:var(--d1);transition:background .7s}.dua{background:var(--d2)}.tiga{background:var(--d3);color:#fff}
 .dunia .benda{width:min(36vw,62svh,640px);transform:rotate(-10deg)}
 .rekam{animation-name:jalur}
 @keyframes jalur{0%,8%{transform:translate(0,2svh) rotate(-10deg)}40%,58%{transform:translate(24vw,0) rotate(16deg) scale(1.2)}88%,100%{transform:translate(-23vw,2svh) rotate(-38deg) scale(1.28)}}
-.satu h1{position:absolute;inset:0;display:grid;place-items:center;font-size:min(39vw,82svh);line-height:.7;letter-spacing:-.075em;font-weight:700;padding-right:.07em;padding-bottom:.08em}
-.satu .bawah{align-self:end;position:relative;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;gap:20px 40px;align-items:end}.satu .bawah p{max-width:27ch;font-size:1.2rem;line-height:1.35}.satu .bawah .btn{justify-self:end}
+.satu .kata{position:absolute;inset:0;display:grid;place-items:center;font:700 min(39vw,82svh)/.7 var(--huruf-judul);letter-spacing:-.075em;padding-right:.07em;padding-bottom:.08em;color:#fff}
+.satu .bawah{align-self:end;position:relative;z-index:3;display:grid;grid-template-columns:1.15fr auto 1fr;gap:20px 40px;align-items:end}.satu h1{max-width:12em;font-size:clamp(1.7rem,1rem + 2.1vw,3.2rem);letter-spacing:-.04em;line-height:1.02}
+.beli{justify-self:end;width:min(100%,330px);background:#fff;border-radius:var(--r);padding:18px;display:grid;gap:14px}.beli div{display:flex;justify-content:space-between;align-items:baseline;gap:14px}.beli b{font-size:1.5rem;letter-spacing:-.04em}.beli span{color:var(--redup)}
 .dua .teks{align-self:center;max-width:min(46vw,720px)}.tiga .teks{align-self:center;justify-self:end;max-width:min(42vw,640px)}
-.dua h2,.tiga h2{font-size:clamp(2.5rem,1.2rem + 5vw,5.8rem);line-height:.96}.dunia .teks p{margin-top:24px;font-size:1.15rem;max-width:36ch}
-/* Bento tidak seragam */
-.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(190px,18vw,290px);gap:var(--celah)}
-.bento>*{position:relative;isolation:isolate;overflow:clip;border-radius:var(--r);padding:clamp(20px,2vw,32px);display:flex;flex-direction:column;justify-content:space-between}
-.b1{grid-column:span 7;grid-row:span 2;color:#fff;background:#05060a}.b1 h3{font-size:clamp(1.7rem,1.2rem + 1.5vw,2.8rem);max-width:12em;margin-top:auto;position:relative}
-.b2{grid-column:span 5;background:var(--d2)}.b2 b{font-size:clamp(4.4rem,9vw,9rem);line-height:.78;letter-spacing:-.07em;font-weight:600}.b2 b small{font-size:.28em;letter-spacing:-.03em;margin-left:.2em}
-.b3{grid-column:span 5;background:var(--d1)}.b3 .barang{position:absolute;width:84%;right:-30%;bottom:-84%;rotate:30deg}.b3 h3,.b3 p{max-width:13em;position:relative;z-index:1}
-.b4{grid-column:span 4;background:var(--d3);color:#fff}.b5{grid-column:span 8;background:var(--muka)}.b5 dl{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:16px 24px}.b5 dt{color:var(--redup);font-size:var(--kecil)}.b5 dd{font-size:1.35rem;letter-spacing:-.03em}
+.dua h2,.tiga h2{font-size:clamp(2.5rem,1.2rem + 5vw,5.8rem);line-height:.96}.dunia .teks p{margin-top:24px;font-size:1.15rem;max-width:36ch}.dunia .chips{margin-top:28px}.dunia .chip{min-height:44px;padding:0 1.2em;font-size:1rem;background:rgb(255 255 255/.24)}.tiga .chip{background:rgb(255 255 255/.13)}
+/* Bento */
+.rinci .b2{background:var(--d2)}.rinci .b2 .nilai{font-size:clamp(5rem,10vw,10.5rem)}.rinci .b3{background:var(--d1);transition:background .7s}.rinci .b3 .barang{position:absolute;z-index:-1;width:78%;right:-20%;bottom:-62%;rotate:30deg;transition:rotate 1s var(--out),translate 1s var(--out)}@media(hover:hover){.rinci .b3:hover .barang{rotate:14deg;translate:-6% -8%}}.rinci .b3 h3{max-width:7em;font-size:clamp(1.4rem,1.1rem + 1vw,2.1rem)}
+/* Suku cadang: rel kartu, kartu tengah paling besar */
+.suku{--bg:var(--d3);--ink:#fff;--redup:#b9b8dc;--garis:rgb(255 255 255/.2);--muka:#26254f;overflow:clip}.suku .rel{--w:min(74vw,520px);--samar:.35}.suku .rel article{border-radius:var(--r);overflow:clip;background:var(--w1);color:#17163b;aspect-ratio:4/4.7;padding:clamp(18px,1.7vw,28px);display:flex;flex-direction:column;justify-content:space-between;position:relative;isolation:isolate}.suku .rel .atas{display:flex;justify-content:space-between;gap:14px;font-size:1.05rem}.suku .rel .barang{position:absolute;z-index:-1;inset:0;margin:auto;height:fit-content;width:70%;rotate:var(--ptr,0deg)}.suku .rel h3{font-size:clamp(1.7rem,1.3rem + 1.2vw,2.5rem);letter-spacing:-.045em}.suku .rel .rinci-suku{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 14px}.suku .rel b{font-size:1.25rem;letter-spacing:-.03em;white-space:nowrap}
+.suku .kendali{display:flex;gap:8px}.suku .bulat{--muka:rgb(255 255 255/.14);color:#fff}
+/* Angka dan penjelasan */
+.ukuran .isi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,110px);align-items:stretch}.ukuran .foto{min-height:clamp(380px,44vw,680px)}.ukuran .foto img{position:absolute;inset:0}.ukuran .baris-data{align-content:space-between}.ukuran .baris-data p{align-self:center;color:var(--redup);font-size:1.1rem;max-width:30ch}.ukuran .baris-data>*{grid-template-columns:minmax(0,.9fr) minmax(0,1fr)}
 /* Pembuat pesanan */
-.pesan{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(340px,.8fr);gap:var(--celah);align-items:stretch}
-.panggung{background:var(--d1);border-radius:var(--r);display:grid;place-items:center;min-height:clamp(380px,46vw,720px);overflow:clip;transition:background .5s}.panggung .barang{width:min(62%,540px);rotate:-10deg}
-.panel{padding:clamp(8px,1.5vw,24px) 0 0 clamp(0px,3vw,56px);display:flex;flex-direction:column;gap:28px}.panel fieldset{border:0;padding:0}.panel legend{margin-bottom:10px;color:var(--redup)}
-.total{margin-top:auto;border-top:1px solid var(--garis);padding-top:20px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.total output{font-size:clamp(2rem,1.4rem + 1.6vw,3rem);letter-spacing:-.05em;line-height:1}
-.tanya{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:30px 80px}
-.kaki{background:var(--d2);color:var(--ink);padding-block:clamp(40px,5vw,70px) 0;overflow:clip}.kaki .baris{display:flex;flex-wrap:wrap;gap:10px 46px;margin-bottom:clamp(40px,7vw,110px)}.kaki a{display:inline-flex;align-items:center;min-height:44px}.kaki p{margin-right:auto;max-width:34ch;font-size:1.15rem}
+.rakit .pesan{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(340px,.8fr);gap:var(--celah);align-items:stretch}
+.panggung{position:relative;isolation:isolate;background:var(--d1);border-radius:var(--r);display:grid;place-items:center;min-height:clamp(380px,46vw,720px);overflow:clip;transition:background .7s}.panggung::before{content:"Gema";position:absolute;z-index:-1;font:700 min(24vw,370px)/.7 var(--huruf-judul);letter-spacing:-.07em;color:#fff;opacity:.55}.panggung .barang{width:min(58%,500px);rotate:-10deg}
+.panel{background:var(--muka);border-radius:var(--r);padding:clamp(20px,2.3vw,36px);display:flex;flex-direction:column;gap:26px}.panel .pil button{background:#fff}.panel fieldset{border:0;padding:0}.panel legend{margin-bottom:10px;color:var(--redup)}
+.panel .pil [aria-pressed=true]{background:var(--aksen)}.total{margin-top:auto;border-top:1px solid var(--garis);padding-top:20px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.total output{font-size:clamp(2rem,1.4rem + 1.6vw,3rem);letter-spacing:-.05em;line-height:1}
+.tanya{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:30px clamp(30px,6vw,100px);align-items:center}.tanya h2{margin-bottom:clamp(24px,3vw,48px)}.coba{aspect-ratio:4/4.6}.coba figcaption{position:absolute;left:14px;right:14px;bottom:14px;padding:16px 18px;display:grid;gap:2px}.coba b{font-size:1.2rem;letter-spacing:-.03em;font-weight:600}
+.akhir{--bg:var(--d2);--garis:rgb(23 22 59/.3);--redup:#17163b;padding-bottom:0;overflow:clip}.akhir .wordmark{margin-top:clamp(50px,7vw,110px)}.akhir .kolom-kaki p{font-size:1.25rem;max-width:24ch;line-height:1.35}
 @media(max-width:820px){
- .dunia .benda{width:min(84vw,46svh)}@keyframes jalur{0%,8%{transform:translate(0,-3svh) rotate(-10deg)}40%,58%{transform:translate(8vw,17svh) rotate(16deg) scale(1.1)}88%,100%{transform:translate(-8vw,-17svh) rotate(-38deg) scale(1.1)}}
- .satu h1{font-size:39vw;padding-bottom:42svh;place-items:center}.satu .bawah{grid-template-columns:1fr auto}.satu .bawah p{grid-column:1/-1;font-size:1.05rem;max-width:34ch}
- .dua .teks{align-self:start;max-width:none}.tiga .teks{align-self:end;justify-self:start;max-width:none}.dunia .teks p{margin-top:14px;font-size:1.05rem}
- .bento{grid-auto-rows:auto}.bento>*{grid-column:1/-1;min-height:210px}.b1{min-height:118vw}.b3{min-height:300px}.b5 dl{grid-template-columns:1fr 1fr}.b2 b{font-size:7.5rem}
- .pesan,.tanya{grid-template-columns:minmax(0,1fr)}.panel{padding:16px 0 0}.total .btn{width:100%}
+ .dunia .benda{width:min(80vw,42svh)}@keyframes jalur{0%,8%{transform:translate(0,-10svh) rotate(-10deg)}40%,58%{transform:translate(8vw,17svh) rotate(16deg) scale(1.15)}88%,100%{transform:translate(-8vw,-17svh) rotate(-38deg) scale(1.15)}}
+ .satu .kata{font-size:41vw;padding-bottom:50svh}.satu .bawah{grid-template-columns:minmax(0,1fr);gap:14px}.satu h1{font-size:2.15rem;max-width:9.5em}.satu .bawah>:nth-child(2){justify-self:start;order:-1}.suku .rel .barang{inset:0 0 16%;width:64%}.beli{grid-column:1/-1;width:100%;padding:14px;gap:10px}
+ .dua .teks{align-self:start;max-width:none}.tiga .teks{align-self:end;justify-self:start;max-width:none}.dunia .teks p{margin-top:14px;font-size:1.05rem}.dunia .chips{margin-top:16px}
+ .rinci .b2{min-height:60vw}.rinci .b2 .nilai{font-size:8.5rem}.rinci .b3{min-height:84vw}.ukuran .isi,.rakit .pesan,.tanya{grid-template-columns:minmax(0,1fr)}.ukuran .foto{min-height:96vw}.total .btn{width:100%}
 }
 </style>
 </head>
 <body>
 <a class="lompati" href="#isi">Langsung ke isi</a>
-<header class="nav">
+<header class="nav pusat">
   <a class="merek" href="#awal">Gema</a>
-  <nav class="menu" aria-label="Utama"><a href="#rinci">Rincian</a><a href="#pesan">Rakit pesanan</a><a href="#tanya">Garansi</a></nav>
-  <a class="btn tumpah" style="--tumpah:#f4703a;--tumpah-teks:#17163b" href="#pesan">Beli, Rp1.390.000</a>
+  <nav class="menu" aria-label="Utama"><a href="#rinci">Rincian</a><a href="#suku">Suku cadang</a><a href="#tanya">Garansi</a></nav>
+  <a class="btn tumpah" style="--tumpah:#f4703a;--tumpah-teks:#17163b" href="#pesan">Rakit punyamu</a>
   <button class="burger" aria-label="Buka menu"></button>
 </header>
 <main id="isi">
@@ -66,33 +66,56 @@
     <div class="tempel">
       <div data-tetap><div class="benda rekam"><div class="barang"><img src="foto/headphone.webp" alt="Headphone Gema, lipatan logam dan bantalan kulit" width="1100" height="1162" fetchpriority="high"></div></div></div>
       <article class="satu">
-        <h1>Gema</h1>
-        <div class="bawah"><p>Headphone tertutup, dirakit berdua belas orang di Cibaduyut.</p>
+        <div class="kata" aria-hidden="true">Gema</div>
+        <div class="bawah"><h1>Headphone tertutup, dirakit tangan di Cibaduyut</h1>
           <div class="warna" data-pilih role="group" aria-label="Warna" style="background:rgb(255 255 255/.55)">
             <button aria-pressed="true" aria-label="Hitam" style="--w:#17171c" data-nilai="hitam" data-var="--cat:#000;--d1:#b7c1f6"></button>
             <button aria-label="Bata" style="--w:#a92d17" data-nilai="bata" data-var="--cat:#8e1f0c;--d1:#f6c3b1"></button>
             <button aria-label="Pandan" style="--w:#14684a" data-nilai="pandan" data-var="--cat:#0a5238;--d1:#bfe0cf"></button>
           </div>
-          <a class="btn tumpah" style="--tumpah:#f4703a;--tumpah-teks:#17163b" href="#pesan">Rakit punyamu</a></div>
+          <div class="beli"><div><b>Rp1.390.000</b><span>garansi 2 tahun</span></div><a class="btn tumpah" style="--tumpah:#f4703a;--tumpah-teks:#17163b" href="#pesan">Rakit punyamu</a></div></div>
       </article>
-      <article class="dua"><div class="teks"><h2>Jalanan tetap di luar</h2><p>Bantalan 24 mm menutup seluruh telinga. Knalpot dan klakson turun 31 dB tanpa menyalakan peredam elektronik.</p></div></article>
-      <article class="tiga"><div class="teks"><h2>Dilipat, masuk saku jaket</h2><p>Engselnya baja, diuji 20.000 kali lipat. Kalau longgar, kencangkan sendiri dengan obeng kacamata.</p></div></article>
+      <article class="dua"><div class="teks"><h2>Jalanan tetap di luar</h2><p>Bantalan 24 mm menutup seluruh telinga. Knalpot dan klakson turun tanpa peredam elektronik.</p><div class="chips"><span class="chip">Turun 31 dB</span><span class="chip">Tanpa aplikasi</span></div></div></article>
+      <article class="tiga"><div class="teks"><h2>Dilipat, masuk saku jaket</h2><p>Engselnya baja. Kalau longgar, kencangkan sendiri dengan obeng kacamata.</p><div class="chips"><span class="chip">238 gram</span><span class="chip">Diuji 20.000 lipatan</span></div></div></article>
     </div>
   </section>
 
-  <section class="bagian" id="rinci">
-    <div class="kepala"><h2 data-a="baris">Yang biasanya rusak duluan, <span class="redup">kami buat bisa diganti.</span></h2></div>
+  <section class="bagian rinci" id="rinci">
+    <div class="kepala"><h2>Yang biasanya rusak duluan, <span class="redup">bisa kamu ganti</span></h2><a class="btn tumpah" style="--tumpah:#f4703a;--tumpah-teks:#17163b" href="#suku">Lihat suku cadang</a></div>
     <div class="bento">
-      <article class="b1"><img class="latar" src="foto/headphone-gelap.webp" alt="Headphone di ruang gelap, tersorot dari samping" width="1400" height="934" loading="lazy" data-gulir="melayang" style="--jauh:40px;scale:1.1"><h3>Driver 40 mm, disetel ulang untuk dangdut, jazz, dan podcast</h3></article>
-      <article class="b2"><p>Sekali isi, pakai dua jam sehari</p><b><span data-hitung>19</span><small>hari</small></b></article>
-      <article class="b3"><h3>Bantalan lepas tanpa obeng</h3><div class="barang"><img src="foto/headphone.webp" alt="" loading="lazy"></div></article>
-      <article class="b4"><h3>Servis di Bandung selesai 3 hari kerja</h3><p>Ongkir pulang kami yang bayar selama masa garansi.</p></article>
-      <article class="b5"><h3>Angka di dalam kotak</h3><dl><div><dt>Berat</dt><dd>238 gram</dd></div><div><dt>Isi ulang</dt><dd>USB-C, 90 menit</dd></div><div><dt>Kabel</dt><dd>3,5 mm, 1,2 m</dd></div><div><dt>Garansi</dt><dd>2 tahun</dd></div></dl></article>
+      <article class="ubin k7 t2 berfoto"><div class="latar"><img src="foto/headphone-gelap.webp" alt="Headphone di ruang gelap, tersorot dari samping" width="1400" height="934" loading="lazy"></div><span></span><h3 class="besar">Driver 40 mm, disetel untuk dangdut, jazz, dan podcast</h3></article>
+      <article class="ubin k5 b2"><p>Dua jam sehari, sekali isi</p><span class="nilai"><span data-hitung>19</span><small>hari</small></span></article>
+      <article class="ubin k5 b3"><h3>Bantalan lepas tanpa obeng</h3><div class="barang"><img src="foto/headphone.webp" alt="" loading="lazy"></div></article>
+      <article class="ubin k4 berfoto"><div class="latar"><img src="foto/bengkel-rakit.webp" alt="Teknisi bekerja di antara alat uji" loading="lazy"></div><span></span><div><h3>Servis selesai tiga hari kerja</h3><p>Ongkir pulang kami yang bayar.</p></div></article>
+      <article class="ubin k4 berfoto"><div class="latar"><img src="foto/headphone-dekat.webp" alt="Bantalan telinga dilihat dari dekat" loading="lazy"></div><span></span><h3>Kulit sintetis, tahan keringat</h3></article>
+      <article class="ubin k4"><h3>Di dalam kotak</h3><div class="chips"><span class="chip" style="background:#fff">Kabel USB-C</span><span class="chip" style="background:#fff">Kabel 3,5 mm</span><span class="chip" style="background:#fff">Kantong kain</span><span class="chip" style="background:#fff">Obeng kecil</span></div></article>
     </div>
   </section>
 
-  <section class="bagian" id="pesan" style="padding-top:0">
-    <div class="kepala"><h2 data-a="baris">Rakit pesananmu</h2><p class="redup">Dirakit setelah dipesan, dikirim dua hari kemudian.</p></div>
+  <section class="bagian suku" id="suku">
+    <div class="kepala"><h2>Satu rusak, <span class="redup">beli satu itu saja</span></h2><div class="kendali"><button class="bulat" data-mundur data-untuk="#rel-suku" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m14 6-6 6 6 6"/></svg></button><button class="bulat" data-maju data-untuk="#rel-suku" aria-label="Berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m10 6 6 6-6 6"/></svg></button></div></div>
+    <div class="rel tengah penuh" id="rel-suku" data-mulai="1">
+      <article style="--w1:#bfe0cf;--ptr:-64deg;--cat:#0a5238"><div class="atas"><span>Baterai</span><span>5 menit</span></div><div class="barang"><img src="foto/headphone.webp" alt="" loading="lazy"></div><div class="rinci-suku"><h3>Tahan dua tahun lagi</h3><b>Rp140.000</b></div></article>
+      <article style="--w1:#f4703a;--ptr:-10deg;--cat:#000"><div class="atas"><span>Bantalan</span><span>1 menit</span></div><div class="barang"><img src="foto/headphone.webp" alt="" loading="lazy"></div><div class="rinci-suku"><h3>Kulit atau kain, sepasang</h3><b>Rp95.000</b></div></article>
+      <article style="--w1:#b7c1f6;--ptr:38deg;--cat:#8e1f0c"><div class="atas"><span>Kabel</span><span>langsung</span></div><div class="barang"><img src="foto/headphone.webp" alt="" loading="lazy"></div><div class="rinci-suku"><h3>Jaring anyam 1,2 meter</h3><b>Rp45.000</b></div></article>
+      <article style="--w1:#f6d8a8;--ptr:120deg;--cat:#000"><div class="atas"><span>Engsel</span><span>10 menit</span></div><div class="barang"><img src="foto/headphone.webp" alt="" loading="lazy"></div><div class="rinci-suku"><h3>Baja, sudah dengan baut</h3><b>Rp60.000</b></div></article>
+    </div>
+  </section>
+
+  <section class="bagian ukuran">
+    <div class="isi">
+      <figure class="foto"><img src="foto/headphone-meja.webp" alt="Headphone di meja kerja putih" loading="lazy"></figure>
+      <div class="baris-data" data-susun>
+        <div><span class="nilai"><span data-hitung>38</span><small>jam</small></span><p>Putar musik terus, volume setengah.</p></div>
+        <div><span class="nilai"><span data-hitung>90</span><small>menit</small></span><p>Dari kosong sampai penuh lewat USB-C.</p></div>
+        <div><span class="nilai"><span data-hitung>238</span><small>gram</small></span><p>Lebih ringan dari sebotol air kecil.</p></div>
+        <div><span class="nilai"><span data-hitung>12</span><small>orang</small></span><p>Namanya ditulis di kartu dalam kotak.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bagian rakit" id="pesan" style="padding-top:0">
+    <div class="kepala"><h2>Rakit pesananmu</h2><p class="redup">Dirakit setelah dipesan, dikirim dua hari kemudian.</p></div>
     <form class="pesan" data-wa="6281200000000" data-pembuka="Halo, saya mau pesan Gema.">
       <div class="panggung"><div class="barang" data-miring="9"><img src="foto/headphone.webp" alt="Pratinjau pesanan" loading="lazy"></div></div>
       <div class="panel">
@@ -106,15 +129,19 @@
   </section>
 
   <section class="bagian" id="tanya" style="padding-top:0">
-    <div class="tanya"><h2 data-a="baris">Setelah <span class="redup">barang sampai</span></h2>
+    <div class="tanya"><figure class="foto coba"><img src="foto/potret-ungu.webp" alt="Perempuan menatap kamera di bawah cahaya ungu" loading="lazy"><figcaption class="kaca"><b>Coba dulu di telinga sendiri</b><span>Bengkel Cibaduyut, Selasa sampai Sabtu</span></figcaption></figure><div><h2>Setelah <span class="redup">barang sampai</span></h2>
       <div class="faq">
         <details name="t" open><summary>Apa yang ditanggung garansi?</summary><p>Suara mati sebelah, baterai yang tinggal separuh, dan engsel patah. Dua tahun sejak tanggal terima, cukup tunjukkan nomor seri di sisi dalam.</p></details>
         <details name="t"><summary>Kalau ternyata tidak cocok di telinga?</summary><p>Kembalikan dalam 14 hari. Uang kembali penuh, ongkir kirim balik ditanggung pembeli.</p></details>
-        <details name="t"><summary>Suku cadang beli di mana?</summary><p>Di halaman ini atau lewat WhatsApp. Bantalan Rp95.000 sepasang, baterai Rp140.000, kabel Rp45.000.</p></details>
-      </div></div>
+        <details name="t"><summary>Bisa coba dulu sebelum beli?</summary><p>Bisa, di bengkel rakit Cibaduyut, Selasa sampai Sabtu pukul 10.00 sampai 16.00.</p></details>
+      </div></div></div>
+  </section>
+
+  <section class="bagian akhir lembar">
+    <div class="kolom-kaki"><div><p>Bengkel rakit Gema, Cibaduyut. Boleh datang dan mencoba.</p></div><div><h3>Gema</h3><a href="#rinci">Rincian</a><a href="#suku">Suku cadang</a></div><div><h3>Bantuan</h3><a href="#tanya">Garansi</a><a href="#pesan">Pesan</a></div><div><h3>Hubungi</h3><a href="mailto:halo@contoh.id">halo@contoh.id</a><a href="https://instagram.com/contoh">Instagram</a></div></div>
+    <div class="wordmark terpotong" aria-hidden="true"><span>Gema</span></div>
   </section>
 </main>
-<footer class="bagian kaki"><div class="baris"><p>Bengkel rakit Gema, Cibaduyut, Bandung. Boleh datang dan mencoba, Selasa sampai Sabtu.</p><a href="mailto:halo@contoh.id">halo@contoh.id</a><a href="https://instagram.com/contoh">Instagram</a></div><div class="wordmark terpotong" aria-hidden="true"><span>Gema</span></div></footer>
 <script>/* Harga berubah mengikuti pilihan */
 addEventListener('pilih',()=>{const f=document.querySelector('form.pesan'),p=[...f.querySelectorAll('[aria-pressed=true]')];total.textContent='Rp'+p.reduce((j,b)=>j+(+b.dataset.tambah||0),1390000).toLocaleString('id-ID');ringkas.value=p.map(b=>b.dataset.nilai).join(', ')+', '+total.textContent})</script>
 </body>

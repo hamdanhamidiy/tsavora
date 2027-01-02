@@ -15,36 +15,37 @@
 <style>
 :root{
  --bg:#fff;--ink:#0c2a33;--redup:#4b666e;--garis:rgb(12 42 51/.2);--muka:#e3eef0;--aksen:#0a5a66;--aksen-teks:#fff;--mentari:#f4b04a;
- --huruf-judul:Belleza,serif;--huruf-teks:"Albert Sans",sans-serif;--tebal-judul:400;--rapat:-.025em;--r:4px;--kaca:#06252d}
-.nav{color:#fff}.nav.isi{color:var(--ink);--nav-bg:#fff}.nav .merek{font-weight:400;font-size:1.5rem}
+ --huruf-judul:Belleza,serif;--huruf-teks:"Albert Sans",sans-serif;--tebal-judul:400;--rapat:-.025em;--r:10px;--nav-pil:#06252d;--pekat:#06252d;--pekat-teks:#fff;--kaca:#06252d}
+.nav{color:#fff}.nav.isi{color:var(--ink);--nav-bg:#fff}.nav.pusat .menu{color:#fff}@media(max-width:900px){.js .nav.pusat.buka .menu{color:var(--ink)}.nav.buka{color:var(--ink)}}.nav .merek{font-weight:400;font-size:1.5rem}
 .awal{min-height:100svh;padding-top:clamp(110px,17vh,190px);padding-bottom:clamp(20px,3.4vh,40px);display:flex;flex-direction:column;justify-content:space-between;gap:40px;color:#fff;isolation:isolate}
 .awal .latar::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(3 26 33/.72),rgb(3 26 33/.12) 48%,rgb(3 26 33/.5))}
 .awal h1{font-size:clamp(3.1rem,1.3rem + 7.4vw,8.4rem);line-height:.94;max-width:8.4em}
 .cari{display:grid;grid-template-columns:1fr 1fr 1fr auto;align-items:end;gap:0;padding:14px 14px 14px 0}.cari>div{padding:4px 24px;border-right:1px solid rgb(255 255 255/.25)}.cari>div:nth-of-type(3){border:0}.cari label{display:block;font-size:var(--kecil)}.cari :is(input,select){width:100%;min-height:44px;background:transparent;border:0;font-size:1.12rem;color-scheme:dark}.cari option{color:#111}
-.kata{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:30px 60px}.kata>p:last-child{font:400 clamp(1.7rem,1.1rem + 2.2vw,3.2rem)/1.2 var(--huruf-judul);letter-spacing:-.015em;max-width:26em;text-wrap:balance}
+.kata{text-align:center;display:grid;justify-items:center;gap:30px}.kata h2{font-size:clamp(2.1rem,1rem + 3.7vw,4.9rem);line-height:1.1;max-width:16em}
 /* Kamar: adegan lingkaran */
 .kamar article{color:#fff;display:grid;align-items:end;padding:100px max(var(--gut),calc((100vw - var(--lebar))/2)) clamp(28px,5vh,56px);background:#06252d;overflow:clip}
 .kamar .latar::after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,rgb(3 22 28/.86))}
-.kamar .teks{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:16px 50px;align-items:end}.kamar h3{font-size:clamp(3rem,1.4rem + 6.2vw,7.2rem);line-height:.9}.kamar p{max-width:34ch}.kamar .tarif{white-space:nowrap;font-size:1.3rem}.kamar .tarif small{display:block;opacity:.85}
-/* Tiga foto, yang tengah lebih tinggi */
-.dekat{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:var(--celah);align-items:center}.dekat .foto{aspect-ratio:4/5}.dekat li:nth-child(2) .foto{aspect-ratio:3/4.35}.dekat figcaption,.dekat .ket{display:flex;justify-content:space-between;gap:16px;padding-top:14px}.dekat .ket span{color:var(--redup)}.dekat h3{font-size:1.5rem}
+.kamar .teks{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,370px);gap:16px 50px;align-items:end}.kamar h3{font-size:clamp(3.4rem,1.4rem + 7vw,8.4rem);line-height:.9}.kamar .teks p{max-width:36ch;margin-top:16px;font-size:1.15rem}.kamar .harga{padding:20px;display:grid;gap:6px}.kamar .harga b{font:400 2rem/1 var(--huruf-judul)}.kamar .harga .data{padding:0}.kamar .harga .btn{margin-top:10px}
+/* Fasilitas */
+.isi-vila .ubin h3{font-size:clamp(1.5rem,1.2rem + .9vw,2.2rem)}.isi-vila .cerah{background:var(--mentari)}
+/* Sekitar: rel, foto tengah paling besar */
+.dekat{overflow:clip;padding-top:0}.dekat .rel{--w:min(76vw,720px)}.dekat .rel article{position:relative;isolation:isolate;border-radius:var(--r);overflow:clip;aspect-ratio:4/3;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(16px,1.7vw,28px)}.dekat .rel h3{font-size:clamp(1.9rem,1.2rem + 2vw,3.4rem)}.kendali{display:flex;gap:8px}
 /* Sehari: pita waktu digeser oleh gulir */
 .sehari{background:var(--aksen);color:#fff}.sehari .tempel{padding-block:clamp(70px,9vw,120px)}.sehari .kepala{padding-inline:max(var(--gut),calc((100vw - var(--lebar))/2));margin-bottom:clamp(24px,4vh,48px)}.sehari .rel{padding-inline:max(var(--gut),calc((100vw - var(--lebar))/2));align-items:flex-end;gap:clamp(16px,2vw,32px)}
 .sehari li{width:clamp(230px,25vw,400px)}.sehari li:nth-child(even){width:clamp(200px,19vw,300px)}.sehari .foto{height:clamp(240px,42svh,460px)}.sehari li:nth-child(even) .foto{height:clamp(190px,30svh,330px)}.sehari b{display:block;font:400 2rem/1 var(--huruf-judul);color:var(--mentari);margin:16px 0 6px}.sehari p{max-width:26ch}.sehari li.kosong .foto{display:none}.sehari li.kosong{align-self:center;width:clamp(200px,20vw,300px)}
 /* Jalan ke sini */
-.jalan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 90px}.jalan ol{counter-reset:j}.jalan li{display:grid;grid-template-columns:2.2em 1fr auto;gap:4px 18px;padding:24px 0;border-top:1px solid var(--garis);counter-increment:j}.jalan li::before{content:counter(j);font:400 1.5rem/1.2 var(--huruf-judul);color:var(--aksen)}.jalan li:last-child{border-bottom:1px solid var(--garis)}.jalan li span{color:var(--redup);white-space:nowrap}.jalan li p{grid-column:2/-1;color:var(--redup)}
-.akhir{color:#fff;isolation:isolate;min-height:110svh;display:flex;flex-direction:column;justify-content:space-between;gap:60px;background:#06252d;padding-bottom:32px}.akhir .latar{inset:0}.akhir .latar img{opacity:.78}.akhir .latar::after{content:"";position:absolute;inset:0;background:linear-gradient(#fff 0,rgb(255 255 255/0) 24%,rgb(6 37 45/0) 40%,rgb(6 37 45/.92)),linear-gradient(90deg,rgb(6 37 45/.62),rgb(6 37 45/0) 75%);mask-image:linear-gradient(#000,#000)}
-.akhir h2{font-size:clamp(3rem,1.4rem + 6.6vw,7.8rem);line-height:.94;max-width:8em;margin-top:34svh}.akhir .baris{display:flex;flex-wrap:wrap;align-items:center;gap:14px 40px}.akhir .baris a:not(.btn){display:inline-flex;align-items:center;min-height:44px}.akhir address{font-style:normal;margin-left:auto}
+.jalan{--bg:#06252d;--ink:#fff;--redup:#a9c6cc;--garis:rgb(255 255 255/.22)}.jalan .dua{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(30px,6vw,110px)}.jalan .foto{min-height:clamp(360px,42vw,640px)}.jalan .foto img{position:absolute;inset:0}.jalan .baris-data{align-content:end}.jalan .baris-data>*{grid-template-columns:minmax(0,.72fr) minmax(0,1fr);align-items:end}.jalan .nilai{color:var(--mentari)}.jalan .baris-data p{color:var(--redup)}.jalan .baris-data h3{margin-bottom:5px}
+.akhir{--ink:#fff;--bg:#06252d;--redup:#c4d9dd;--garis:rgb(255 255 255/.24);color:#fff;padding-bottom:0;overflow:clip}.akhir .latar img{opacity:.92}.akhir .latar::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(6 37 45/.72),rgb(6 37 45/.5) 30%,rgb(6 37 45/.14) 44%,rgb(6 37 45/.8) 66%,#06252d)}
+.akhir .ajak{min-height:min(84svh,860px);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:30px;margin-bottom:clamp(50px,6vw,90px)}.akhir h2{font-size:clamp(3rem,1.4rem + 6.6vw,7.8rem);line-height:.94;max-width:8em}.akhir .wordmark{--tebal-wordmark:400;margin-top:clamp(44px,5vw,80px);letter-spacing:-.03em}
 .btn.tumpah{--tumpah:#f4b04a;--tumpah-teks:#0c2a33}
 @media(max-width:820px){
- .cari{grid-template-columns:1fr 1fr;padding:12px}.cari>div{padding:6px 10px;border:0}.cari>div:nth-of-type(3),.cari .btn{grid-column:1/-1}.cari .btn{margin-top:8px}.kata,.jalan{grid-template-columns:minmax(0,1fr)}
- .kamar .teks{grid-template-columns:minmax(0,1fr)}.kamar .latar::after{inset:20% 0 0}.dekat{grid-template-columns:1fr 1fr}.dekat li:nth-child(2){grid-column:1/-1;grid-row:1}.dekat .ket{flex-direction:column;gap:0}.akhir address{margin-left:0;width:100%}.akhir .latar img{opacity:.55}
+ .cari{grid-template-columns:1fr 1fr;padding:12px}.cari>div{padding:6px 10px;border:0}.cari>div:nth-of-type(3),.cari .btn{grid-column:1/-1}.cari .btn{margin-top:8px}.kamar .teks,.jalan .dua{grid-template-columns:minmax(0,1fr)}.kamar .latar::after{inset:10% 0 0}.kamar .teks p{margin-top:10px;font-size:1.05rem}.kamar .harga{padding:16px}.kamar .harga .btn{min-height:46px}.dekat .rel article{aspect-ratio:4/5}.jalan .foto{min-height:84vw}.jalan .baris-data>*{grid-template-columns:6.4em minmax(0,1fr)}.akhir .ajak{min-height:72svh}
 }
 </style>
 </head>
 <body>
 <a class="lompati" href="#isi">Langsung ke isi</a>
-<header class="nav">
+<header class="nav pusat">
   <a class="merek" href="#awal">Teluk Penida</a>
   <nav class="menu" aria-label="Utama"><a href="#kamar">Kamar</a><a href="#dekat">Sekitar</a><a href="#sehari">Sehari di sini</a><a href="#jalan">Cara ke sini</a></nav>
   <a class="btn tumpah" href="#awal">Cek tanggal</a>
@@ -62,24 +63,27 @@
     </form>
   </section>
 
-  <section class="bagian kata"><p class="redup">Dikelola keluarga Wayan sejak 2016, tanpa televisi di kamar.</p>
-    <p data-a="kata">Kami berhenti membangun di kamar ketujuh. Sisa lahannya jadi kebun, dan kebun itu yang mengisi piring sarapan Anda setiap pagi.</p></section>
+  <section class="bagian kata"><p class="redup">Dikelola keluarga Wayan sejak 2016.</p>
+    <h2 data-gulir="terang">Kami berhenti membangun <span class="kapsul"><img src="foto/kamar-kayu.webp" alt=""></span> di kamar ketujuh. Sisa lahannya jadi kebun <span class="kapsul"><img src="foto/sawah.webp" alt=""></span> yang mengisi piring sarapan Anda.</h2></section>
 
   <section class="kamar" id="kamar" data-gulir="adegan" data-transisi="lingkaran" aria-label="Kamar">
     <div class="tempel">
-      <article><div class="latar"><img src="foto/kamar-pagi.webp" alt="Kamar dengan cahaya pagi masuk dari pintu kayu" loading="lazy"></div><div class="teks"><h3>Kamar Timur</h3><p>Matahari masuk pukul enam lewat sepuluh. Empat kamar, lantai kayu ulin, pintu ke teras sendiri.</p><p class="tarif">Rp1.450.000<small>per malam, sarapan berdua</small></p></div></article>
-      <article style="--tx:78%;--ty:42%"><div class="latar"><img src="foto/kamar-atas.webp" alt="Kamar luas dengan dinding kaca menghadap kebun" loading="lazy"></div><div class="teks"><h3>Kamar Atas</h3><p>Dinding kaca di dua sisi, sofa panjang, kamar mandi terbuka. Dua kamar di lantai paling tinggi.</p><p class="tarif">Rp2.300.000<small>per malam, sarapan berdua</small></p></div></article>
-      <article style="--tx:22%;--ty:60%"><div class="latar"><img src="foto/kamar-kayu.webp" alt="Kamar kayu dengan lampu hangat dan ukiran Bali" loading="lazy"></div><div class="teks"><h3>Kamar Ukir</h3><p>Dinding ukir buatan Pak Ketut, dikerjakan delapan bulan. Satu kamar, paling jauh dari dapur dan paling sepi.</p><p class="tarif">Rp2.900.000<small>per malam, sarapan dan makan malam</small></p></div></article>
+      <article><div class="latar"><img src="foto/kamar-pagi.webp" alt="Kamar dengan cahaya pagi masuk dari pintu kayu" loading="lazy"></div><div class="teks"><div><h3>Kamar Timur</h3><p>Matahari masuk pukul enam lewat sepuluh, lewat pintu ke teras sendiri.</p></div><div class="kaca harga"><b>Rp1.450.000</b><small>per malam, sarapan berdua</small><dl class="data"><div><dt>Tersedia</dt><dd>4 kamar</dd></div><div><dt>Lantai</dt><dd>kayu ulin</dd></div></dl><a class="btn tumpah" href="#awal">Cek tanggal</a></div></div></article>
+      <article style="--tx:78%;--ty:42%"><div class="latar"><img src="foto/kamar-atas.webp" alt="Kamar luas dengan dinding kaca menghadap kebun" loading="lazy"></div><div class="teks"><div><h3>Kamar Atas</h3><p>Dinding kaca di dua sisi dan kamar mandi terbuka.</p></div><div class="kaca harga"><b>Rp2.300.000</b><small>per malam, sarapan berdua</small><dl class="data"><div><dt>Tersedia</dt><dd>2 kamar</dd></div><div><dt>Lantai</dt><dd>paling tinggi</dd></div></dl><a class="btn tumpah" href="#awal">Cek tanggal</a></div></div></article>
+      <article style="--tx:22%;--ty:60%"><div class="latar"><img src="foto/kamar-kayu.webp" alt="Kamar kayu dengan lampu hangat dan ukiran Bali" loading="lazy"></div><div class="teks"><div><h3>Kamar Ukir</h3><p>Dinding ukir buatan Pak Ketut, dikerjakan delapan bulan.</p></div><div class="kaca harga"><b>Rp2.900.000</b><small>per malam, sarapan berdua</small><dl class="data"><div><dt>Tersedia</dt><dd>1 kamar</dd></div><div><dt>Lantai</dt><dd>paling sepi</dd></div></dl><a class="btn tumpah" href="#awal">Cek tanggal</a></div></div></article>
     </div>
   </section>
 
-  <section class="bagian" id="dekat">
-    <div class="kepala"><h2 data-a="baris">Naik motor sebentar</h2><p class="redup">Skuter Rp90.000 sehari, kuncinya ada di meja depan.</p></div>
-    <ul class="dekat">
-      <li><figure><div class="foto zoom" data-a="tirai"><img src="foto/terasering.webp" alt="Sawah terasering hijau di lereng" loading="lazy"></div><figcaption><h3>Sawah Tegalalang</h3></figcaption><div class="ket" style="padding-top:2px"><span>sehari penuh, lewat kapal</span></div></figure></li>
-      <li><figure><div class="foto zoom" data-a="tirai" data-d=".1"><img src="foto/pantai.webp" alt="Pantai Atuh dengan tebing dan air toska" loading="lazy"></div><figcaption><h3>Pantai Atuh</h3></figcaption><div class="ket" style="padding-top:2px"><span>12 menit, turun 180 anak tangga</span></div></figure></li>
-      <li><figure><div class="foto zoom" data-a="tirai" data-d=".2"><img src="foto/pura-danau.webp" alt="Pura di tepi danau berkabut" loading="lazy"></div><figcaption><h3>Pura Ulun Danu</h3></figcaption><div class="ket" style="padding-top:2px"><span>sehari penuh, lewat kapal</span></div></figure></li>
-    </ul>
+  <section class="bagian isi-vila">
+    <div class="kepala"><h2>Semua dalam jarak <span class="redup">kaki telanjang</span></h2><a class="btn tumpah" href="#awal">Cek tanggal</a></div>
+    <div class="bento">
+      <article class="ubin k7 t2 berfoto"><div class="latar"><img src="foto/kolam-tepi.webp" alt="Kolam renang di tepi laut" loading="lazy"></div><div class="chips"><span class="chip kaca">25 meter</span><span class="chip kaca">Buka 24 jam</span></div><h3 class="besar">Kolam air laut, ganti air tiap pagi</h3></article>
+      <article class="ubin k5 berfoto"><div class="latar"><img src="foto/hidangan.webp" alt="Hidangan sarapan di piring putih" loading="lazy"></div><span></span><h3>Sarapan dari kebun sendiri</h3></article>
+      <article class="ubin k3 cerah"><span class="nilai">31<small>anak tangga</small></span><p>Dari teras sampai pasir.</p></article>
+      <article class="ubin k2 berfoto"><div class="latar"><img src="foto/spa.webp" alt="Handuk dan minyak pijat" loading="lazy"></div><span></span><h3>Pijat di teras</h3></article>
+      <article class="ubin k4 pekat"><h3>Ada di tiap kamar</h3><div class="chips" style="--muka:rgb(255 255 255/.14)"><span class="chip">Air panas</span><span class="chip">Kelambu</span><span class="chip">Kipas kayu</span><span class="chip">Wi-Fi 40 Mbps</span></div></article>
+      <article class="ubin k8 berfoto"><div class="latar"><img src="foto/teras-laut.webp" alt="Teras makan menghadap laut" loading="lazy"></div><span></span><h3>Makan malam di tebing, ikan hari itu saja</h3></article>
+    </div>
   </section>
 
   <section class="sehari" id="sehari" data-gulir="samping">
@@ -96,12 +100,28 @@
     </div>
   </section>
 
-  <section class="bagian" id="jalan"><div class="jalan"><div><h2 data-a="baris">Dari bandara <span class="redup">ke teras kamar</span></h2><p class="redup" style="margin-top:22px;max-width:36ch">Kirim jam mendarat, kami susun semuanya. Total sekitar tiga jam.</p></div>
-    <ol><li><h3>Bandara ke Sanur</h3><span>40 menit</span><p>Mobil kami menunggu di pintu kedatangan, Rp200.000.</p></li><li><h3>Sanur ke Banjar Nyuh</h3><span>45 menit</span><p>Kapal cepat pukul 08.00, 11.00, 14.30, dan 17.00.</p></li><li><h3>Pelabuhan ke Teluk</h3><span>25 menit</span><p>Dijemput Wayan, sudah termasuk harga kamar.</p></li></ol></div></section>
+  <section class="bagian dekat" id="dekat" style="padding-top:var(--sec)">
+    <div class="kepala"><h2>Naik motor sebentar</h2><div class="kendali"><button class="bulat" data-mundur data-untuk="#rel-dekat" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m14 6-6 6 6 6"/></svg></button><button class="bulat" data-maju data-untuk="#rel-dekat" aria-label="Berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m10 6 6 6-6 6"/></svg></button></div></div>
+    <div class="rel tengah penuh" id="rel-dekat" data-mulai="1">
+      <article><div class="latar berselubung"><img src="foto/terasering.webp" alt="Sawah terasering hijau di lereng" loading="lazy"></div><div class="chips"><span class="chip kaca">Sehari penuh</span><span class="chip kaca">Lewat kapal</span></div><h3>Sawah Tegalalang</h3></article>
+      <article><div class="latar berselubung"><img src="foto/pantai.webp" alt="Pantai Atuh dengan tebing dan air toska" loading="lazy"></div><div class="chips"><span class="chip kaca">12 menit</span><span class="chip kaca">180 anak tangga</span></div><h3>Pantai Atuh</h3></article>
+      <article><div class="latar berselubung"><img src="foto/pura-danau.webp" alt="Pura di tepi danau berkabut" loading="lazy"></div><div class="chips"><span class="chip kaca">Sehari penuh</span><span class="chip kaca">Lewat kapal</span></div><h3>Pura Ulun Danu</h3></article>
+      <article><div class="latar berselubung"><img src="foto/senja.webp" alt="Laut saat matahari terbenam" loading="lazy"></div><div class="chips"><span class="chip kaca">5 menit</span><span class="chip kaca">Jalan kaki</span></div><h3>Tebing barat</h3></article>
+    </div>
+  </section>
 
-  <section class="bagian akhir"><div class="latar" data-gulir="paralaks"><img src="foto/dek-laut.webp" alt="" loading="lazy"></div>
-    <h2 data-a="baris">Kabari tanggalnya, kami siapkan perahunya</h2>
-    <footer class="baris"><a class="btn tumpah" href="https://wa.me/6281200000000">Tanya lewat WhatsApp</a><a href="tel:+6281200000000">0812 0000 0000</a><a href="https://instagram.com/contoh">Instagram</a><address>Banjar Pendem, Nusa Penida, Bali</address></footer></section>
+  <section class="bagian jalan lembar" id="jalan">
+    <div class="kepala"><h2>Dari bandara <span class="redup">ke teras kamar</span></h2><p class="redup">Kirim jam mendarat, kami susun semuanya.</p></div>
+    <div class="dua"><figure class="foto"><img src="foto/raja-ampat.webp" alt="Perahu di perairan hijau di antara pulau" loading="lazy"></figure>
+    <div class="baris-data" data-susun><div><span class="nilai">40<small>menit</small></span><div><h3>Bandara ke Sanur</h3><p>Mobil kami menunggu di pintu kedatangan, Rp200.000.</p></div></div><div><span class="nilai">45<small>menit</small></span><div><h3>Sanur ke Banjar Nyuh</h3><p>Kapal cepat pukul 08.00, 11.00, 14.30, dan 17.00.</p></div></div><div><span class="nilai">25<small>menit</small></span><div><h3>Pelabuhan ke Teluk</h3><p>Dijemput Wayan, sudah termasuk harga kamar.</p></div></div></div></div>
+  </section>
+
+  <section class="bagian akhir">
+    <div class="latar" data-gulir="paralaks"><img src="foto/dek-laut.webp" alt="" loading="lazy"></div>
+    <div class="ajak"><h2>Kabari tanggalnya, kami siapkan perahunya</h2><a class="btn tumpah" href="https://wa.me/6281200000000">Tanya lewat WhatsApp</a></div>
+    <div class="kolom-kaki"><div><address style="font-style:normal">Banjar Pendem, Nusa Penida, Bali</address></div><div><h3>Menginap</h3><a href="#kamar">Kamar</a><a href="#sehari">Sehari di sini</a></div><div><h3>Perjalanan</h3><a href="#jalan">Cara ke sini</a><a href="#dekat">Sekitar</a></div><div><h3>Hubungi</h3><a href="tel:+6281200000000">0812 0000 0000</a><a href="https://instagram.com/contoh">Instagram</a></div></div>
+    <div class="wordmark terpotong" aria-hidden="true"><span>Teluk Penida</span></div>
+  </section>
 </main>
 </body>
 </html>
