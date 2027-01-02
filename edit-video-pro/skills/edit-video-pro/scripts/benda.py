@@ -4,12 +4,13 @@ Cadangan kalau foto asli belum ada; foto asli dari Pexels atau user tetap lebih 
   python3 benda.py --cari "kata kata"  benda yang cocok dengan kata itu
   python3 benda.py hp otak --warna "#E8357F"   -> media/gambar/benda-hp.webp ...
 Di rencana.json cukup tulis "foto": ["benda:hp"]; dibuat otomatis."""
-import sys,os,re,zipfile
-ZIP=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets','benda.zip')
+import sys,os,re,json
+# satu berkas gabungan, bukan zip: unggahan plugin Claude menolak zip di dalam zip. Baris pertama: {nama: [letak, panjang]}
+BIN=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets','benda.bin')
 _K=None
 def tabel():
     global _K
-    if _K is None:_K=[(l.split('|')[0],l.strip().split('|')[1].split()) for l in open(ZIP[:-3]+'txt') if '|' in l]
+    if _K is None:_K=[(l.split('|')[0],l.strip().split('|')[1].split()) for l in open(BIN[:-3]+'txt') if '|' in l]
     return _K
 bersih=lambda s:re.sub(r'[^\w]','',s.lower())
 def dasar(w):
@@ -34,12 +35,15 @@ def cocok(w):
     for n,k in tabel():
         if any(len(x)>=4 and bersih(x) in D for x in k):return n
 def ada(n):return any(n==x for x,_ in tabel())
+def ambil(f):
+    with open(BIN,'rb') as b:
+        D=json.loads(b.readline());l,p=D[f];b.seek(l,1);return b.read(p)
 def buat(n,warna=None,tujuan='media/gambar',paksa=False):
     import cv2,numpy as np
     o=f'{tujuan}/benda-{n}.webp'
     if os.path.exists(o) and not paksa:return o
     if not ada(n):raise SystemExit(f'Benda "{n}" tidak ada. Cari: python3 benda.py --cari "{n}"')
-    im=cv2.imdecode(np.frombuffer(zipfile.ZipFile(ZIP).read(n+'.webp'),'u1'),-1);Z=900;T=46
+    im=cv2.imdecode(np.frombuffer(ambil(n+'.webp'),'u1'),-1);Z=900;T=46
     im=cv2.resize(im,(Z,Z),interpolation=cv2.INTER_CUBIC);a=cv2.GaussianBlur(im[...,3],(0,0),2.2).astype('f4')/255;a=np.clip((a-.5)*7+.5,0,1)
     g=cv2.cvtColor(im[...,:3],cv2.COLOR_BGR2GRAY);p=g[a>.5];lo,hi=np.percentile(p,[2,98]);g=np.clip((g.astype('f4')-lo)/max(30,hi-lo),0,1)*.84+.08
     g=cv2.createCLAHE(1.6,(4,4)).apply((g*255).astype('u1')).astype('f4')/255;g=np.clip(g+(g-cv2.GaussianBlur(g,(0,0),9))*.7,0,1)
