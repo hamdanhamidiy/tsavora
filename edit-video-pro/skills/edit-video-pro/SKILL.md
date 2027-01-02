@@ -46,7 +46,7 @@ Langkah 2-3 dan 5 dilewati kalau tidak ada footage. Langkah 8 paling menghemat w
 | Suara | Suara orang dibersihkan dan diratakan, ditambah efek suara. **Tanpa backsound**: jangan mencari, menyarankan, atau memasang lagu kecuali user memintanya |
 | Akhir video | Kartu penutup sesuai isi. Jangan menempelkan animasi logo user kecuali ia memintanya |
 
-Lama kerja terukur di mesin 2 inti tanpa GPU: footage 0,7 dtk per frame 1080p, render 4K 0,5-1,2 dtk per frame, render 1080p 0,15-0,25 dtk per frame. Video 60 detik 60 fps: 4K sekitar 1 jam, 1080p sekitar 10-15 menit. Sebutkan ini ke user kalau videonya panjang.
+Lama kerja terukur di mesin 2 inti tanpa GPU: footage 0,7 dtk per frame 1080p, render 4K 0,5-1,2 dtk per frame, render 1080p 0,15-0,25 dtk per frame. Video 60 detik 60 fps: 4K sekitar 1 jam, 1080p sekitar 10-15 menit. Adegan `Peta` sekitar 1,3 kali lebih lama daripada adegan lain. Sebutkan ini ke user kalau videonya panjang.
 
 ## 3. `project.json`: satu sumber kebenaran
 

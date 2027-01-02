@@ -1,7 +1,7 @@
 /** Jam dinding dan perjalanan sehari: jarum terus berputar, warna langit mengikuti pukulnya, foto bergeser seperti album. Semua digambar dari kode. */
 import React from 'react';
 import {AbsoluteFill, Img} from 'remotion';
-import {campur, cepat, hex, HOST, INK, Laju, LIN, LUNCUR, masuk, mix, p, RED, SAMBUNG, useT, VH, VW, WHITE, YEL} from './kit';
+import {campur, cepat, FPS, hex, HOST, INK, Laju, LIN, LUNCUR, masuk, mix, p, RED, SAMBUNG, useT, VH, VW, WHITE, YEL} from './kit';
 import {Selotip} from './modern';
 
 /** '17.30' atau '17:30' atau 17.5 -> 17.5 */
@@ -16,15 +16,15 @@ export const jalanJam = (t: number, isi: [number, string | number][]) => {
 export const Jam: React.FC<{jam: number; x?: number; y?: number; w?: number; warna?: string; r?: number; rana?: number}> = ({jam, x = VW / 2, y = VH * 0.45, w = Math.min(VW, VH) * 0.8, warna = RED, r = 0, rana = 0}) => {
   const t = useT(), j = ((jam % 12) / 12) * 360, m = (jam % 1) * 360, d = (t * 6) % 360;
   const jarum = (sudut: number, p0: number, p1: number, tebal: number, col: string, naik: number) => <><rect x={-tebal / 2 + naik} y={-p1 + naik * 1.6} width={tebal} height={p1 + p0} rx={tebal / 2} fill="rgba(40,30,15,.24)" transform={`rotate(${sudut})`} style={{filter: `blur(${naik * 0.35}px)`}} /><rect x={-tebal / 2} y={-p1} width={tebal} height={p1 + p0} rx={tebal / 2} fill={col} transform={`rotate(${sudut})`} /></>;
-  // jarum menit yang melesat meninggalkan sapuan kabur, bukan kedipan
-  const sapu = Math.min(150, rana * 360 * 0.018);
+  // jarum menit yang melesat lebih dari 8 derajat per frame melebur jadi sapuan rata. Jarum tegas yang melompat-lompat terlihat sebagai kedipan.
+  const maju = (rana * 360) / FPS, lebur = p(maju, 8, 34, LIN), sapu = Math.min(360, mix(maju * 1.6, 360, lebur));
   return <div style={{position: 'absolute', left: x - w / 2, top: y - w / 2, width: w, height: w, transform: `rotate(${r}deg)`, borderRadius: '50%', background: 'linear-gradient(150deg,#FFFEFA,#DAD3C3 78%,#C4BBA6)', boxShadow: '0 54px 80px rgba(0,0,0,.34), 0 10px 20px rgba(0,0,0,.22)'}}>
     <div style={{position: 'absolute', inset: w * 0.035, borderRadius: '50%', background: 'radial-gradient(circle at 36% 26%, #FFFDF7, #F3EDDF 58%, #E5DDCB)', boxShadow: 'inset 0 14px 30px rgba(60,45,20,.28), inset 0 -6px 14px rgba(255,255,255,.9)'}} />
     <svg viewBox="-500 -500 1000 1000" style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
       {Array.from({length: 60}).map((_, i) => <rect key={i} x={i % 5 ? -2.5 : -6} y={-438} width={i % 5 ? 5 : 12} height={i % 5 ? 18 : 34} rx={2.5} fill={i % 5 ? 'rgba(60,48,28,.4)' : INK} transform={`rotate(${i * 6})`} />)}
       {Array.from({length: 12}).map((_, i) => { const a = ((i + 1) * Math.PI) / 6, X = Math.sin(a) * 338, Y = -Math.cos(a) * 338; return <text key={i} x={X} y={Y + 31} textAnchor="middle" fontFamily="IT" fontWeight={640} fontSize={88} letterSpacing={-3} fill={INK}>{i + 1}</text>; })}
-      {sapu > 4 ? <g transform={`rotate(${m - sapu})`}>{Array.from({length: 14}).map((_, i) => <path key={i} d={`M0 0L${(Math.sin(((i / 14) * sapu * Math.PI) / 180) * 400).toFixed(1)} ${(-Math.cos(((i / 14) * sapu * Math.PI) / 180) * 400).toFixed(1)}A400 400 0 0 1 ${(Math.sin((((i + 1) / 14) * sapu * Math.PI) / 180) * 400).toFixed(1)} ${(-Math.cos((((i + 1) / 14) * sapu * Math.PI) / 180) * 400).toFixed(1)}Z`} fill={warna} opacity={0.02 + (i / 14) * 0.2} />)}</g> : null}
-      {jarum(j, 54, 236, 32, INK, 8)}{jarum(m, 70, 372, 20, warna, 12)}{jarum(d, 96, 396, 6, YEL, 14)}<circle r={27} fill={INK} /><circle r={10} fill={YEL} /></svg></div>;
+      {sapu > 4 ? <g transform={`rotate(${m - sapu})`}>{Array.from({length: 14}).map((_, i) => <path key={i} d={`M0 0L${(Math.sin(((i / 14) * sapu * Math.PI) / 180) * 400).toFixed(1)} ${(-Math.cos(((i / 14) * sapu * Math.PI) / 180) * 400).toFixed(1)}A400 400 0 0 1 ${(Math.sin((((i + 1) / 14) * sapu * Math.PI) / 180) * 400).toFixed(1)} ${(-Math.cos((((i + 1) / 14) * sapu * Math.PI) / 180) * 400).toFixed(1)}Z`} fill={warna} opacity={mix(0.02 + (i / 14) * 0.2, 0.13, lebur)} />)}</g> : null}
+      {jarum(j, 54, 236, 32, INK, 8)}<g opacity={1 - 0.94 * lebur}>{jarum(m, 70, 372, 20, warna, 12)}</g>{jarum(d, 96, 396, 6, YEL, 14)}<circle r={27} fill={INK} /><circle r={10} fill={YEL} /></svg></div>;
 };
 const LANGIT: [number, string, string][] = [[0, '#14183A', '#2A2D5E'], [4.3, '#1F2450', '#4A4378'], [5.6, '#5E5C97', '#F0A98A'], [6.8, '#8CBFE6', '#FBD9B4'], [9, '#7DBBEA', '#CDE7F6'], [14.5, '#86C0EA', '#D9ECF5'], [16.8, '#F0B27C', '#FBDDB0'], [18, '#D9745A', '#F4B070'], [19.2, '#3A3670', '#8A5A86'], [21, '#1A1E48', '#33356B'], [24, '#14183A', '#2A2D5E']];
 /** dua warna langit (atas, bawah) untuk sebuah pukul */

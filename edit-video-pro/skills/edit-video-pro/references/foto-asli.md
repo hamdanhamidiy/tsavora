@@ -27,6 +27,7 @@ Pexels gratis untuk video, termasuk komersial. Jangan menampilkan orang di foto 
 
 | Hasil di `out/foto.jpg` | Obat |
 |---|---|
+| Fotonya ramai: beberapa benda ikut terpotong, atau benda berangka (tiang, pagar, jari-jari) pecah | `"kotak"`: ambil hanya daerah bendanya. Kalau tetap pecah, ganti foto; pemotong ini lemah untuk benda berangka |
 | Ada sisa benda lain yang menempel | `"buang": [[x0, y0, x1, y1], ...]` kotak yang dihapus (0..1 dari foto yang dipakai) |
 | Bagian benda ikut hilang, atau bendanya memang beberapa | `"banyak": true` |
 | Tali, kabel, atau tangkai tipis ikut hilang | `"tipis": true` |

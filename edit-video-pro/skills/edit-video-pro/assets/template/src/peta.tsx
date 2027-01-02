@@ -14,18 +14,18 @@ const merc = (lon: number, lat: number): XY => [(lon * Math.PI) / 180, -Math.log
 const T0 = DUNIA as any, [KX, KY] = T0.transform.scale, [GX, GY] = T0.transform.translate;
 const GARIS = new Map<number, XY[]>();
 const garis = (i: number): XY[] => { const n = i < 0 ? ~i : i; let g = GARIS.get(n); if (!g) { let x = 0, y = 0; g = (T0.arcs[n] as number[][]).map(([a, b]) => { x += a; y += b; return merc(x * KX + GX, Math.max(-84, Math.min(84, y * KY + GY))); }); GARIS.set(n, g); } return i < 0 ? [...g].reverse() : g; };
-/** jalur SVG tiap negara yang menyentuh kotak [x0,y0,x1,y1]; titik yang lebih rapat dari 1/skala piksel dilewati */
+/** jalur SVG tiap negara yang menyentuh kotak [x0,y0,x1,y1]; titik yang lebih rapat dari 1/skala piksel dilewati. d = pantai rinci, h = pantai kasar untuk bayangan laut yang tebal (jauh lebih ringan digambar) */
 const daratan = (k: number[], o: XY, skala: number) => (T0.objects.countries.geometries as any[]).flatMap((g) => {
-  const P: number[][][] = g.type === 'Polygon' ? [g.arcs] : g.type === 'MultiPolygon' ? g.arcs : []; let d = '';
+  const P: number[][][] = g.type === 'Polygon' ? [g.arcs] : g.type === 'MultiPolygon' ? g.arcs : []; let d = '', h = '';
   for (const q of P) for (const ring of q) {
     let w = 0, l0: number | null = null; const t = (ring as any as number[]).flatMap((i) => garis(i)).map(([x, y]): XY => { if (l0 !== null && Math.abs(x - l0) > Math.PI) w += x > l0 ? -2 * Math.PI : 2 * Math.PI; l0 = x; return [x + w, y]; }); // pulau yang melintasi garis 180 derajat tetap utuh
     let a = 1e9, b = 1e9, c = -1e9, e = -1e9; for (const [x, y] of t) { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); e = Math.max(e, y); }
     if (c < k[0] || a > k[2] || e < k[1] || b > k[3] || (c - a + e - b) * skala < 3) continue;
-    let u: XY | null = null; const s: string[] = [];
-    for (const m of t) { const luar = m[0] < k[0] || m[0] > k[2] || m[1] < k[1] || m[1] > k[3]; if (u && Math.hypot(m[0] - u[0], m[1] - u[1]) * skala < (luar ? 60 : 0.9)) continue; u = m; s.push(`${((m[0] - o[0]) * skala).toFixed(1)} ${((m[1] - o[1]) * skala).toFixed(1)}`); }
-    if (s.length > 2) d += `M${s.join('L')}Z`;
+    let u: XY | null = null, v: XY | null = null; const s: string[] = [], r: string[] = [];
+    for (const m of t) { const luar = m[0] < k[0] || m[0] > k[2] || m[1] < k[1] || m[1] > k[3]; if (u && Math.hypot(m[0] - u[0], m[1] - u[1]) * skala < (luar ? 60 : 0.9)) continue; u = m; const e = `${((m[0] - o[0]) * skala).toFixed(1)} ${((m[1] - o[1]) * skala).toFixed(1)}`; s.push(e); if (!v || Math.hypot(m[0] - v[0], m[1] - v[1]) * skala >= 9) { v = m; r.push(e); } }
+    if (s.length > 2) d += `M${s.join('L')}Z`; if (r.length) h += `M${r.join('L')}Z`;
   }
-  return d ? [{n: g.properties.name as string, d}] : [];
+  return d ? [{n: g.properties.name as string, d, h}] : [];
 });
 /** Kamera terbang dari tempat ke tempat; garis putus-putus memanjang di bawahnya. Satu tempat saja juga boleh (kamera turun mendekat).
  *  sorot = nama negara (bahasa Inggris, contoh 'Indonesia') yang diberi warna label. warna = warna laut dan garis, bawaannya warna utama. */
@@ -42,11 +42,11 @@ export const Peta: React.FC<{a: number; b: number; rute: Singgah[]; sorot?: stri
   const kamera = (s: number) => {
     let x = M.T[0][0], y = M.T[0][1], z = 1 / M.S[0], j = pusat(0);
     for (let i = 1; i < rute.length; i++) { const k = kaki(s, i); if (k <= 0) break; const d = Math.hypot(M.T[i][0] - M.T[i - 1][0], M.T[i][1] - M.T[i - 1][1]); x = mix(M.T[i - 1][0], M.T[i][0], k); y = mix(M.T[i - 1][1], M.T[i][1], k); j = mix(pusat(i - 1), pusat(i), k); z = mix(1 / M.S[i - 1], 1 / M.S[i], k) + (Math.sin(k * Math.PI) * d * 0.32) / VW; }
-    return {x, y, j, z: (1 / z) * mix(0.72, 1, p(s, a - 0.3, a + 0.9, LUNCUR)) * (1 + 0.05 * p(s, a, b, LIN))};
+    return {x, y, j, z: (1 / z) * mix(0.72, 1, p(s, a - 0.3, a + 0.9, LUNCUR)) * mix(0.9, 1.1, p(s, a, b, LIN))}; // kamera terus merayap maju, juga sesudah tiba
   };
   const c = kamera(t), layar = (q: XY): XY => [JX + (q[0] - c.x) * c.z, c.j + (q[1] - c.y) * c.z], f = (s: number) => { const k = kamera(s); return {x: -k.x * c.z, y: k.j - k.y * c.z}; };
   const jalur = (i: number, k: number) => { const A = M.T[i - 1], B = M.T[i], n = 48, l: string[] = [], bx = (B[1] - A[1]) * 0.14, by = (A[0] - B[0]) * 0.14, m = Math.round(n * k); for (let j = 0; j <= m; j++) { const u = Math.min(k, j / n), q = layar([mix(A[0], B[0], u) + bx * 4 * u * (1 - u), mix(A[1], B[1], u) + by * 4 * u * (1 - u)]); l.push(`${q[0].toFixed(1)} ${q[1].toFixed(1)}`); } return l; };
-  const tf = `translate(${JX} ${c.j.toFixed(2)}) scale(${c.z / M.s0}) translate(${((M.o[0] - c.x) * M.s0).toFixed(2)} ${((M.o[1] - c.y) * M.s0).toFixed(2)})`, D = M.negara.map((q) => q.d).join('');
+  const tf = `translate(${JX} ${c.j.toFixed(2)}) scale(${c.z / M.s0}) translate(${((M.o[0] - c.x) * M.s0).toFixed(2)} ${((M.o[1] - c.y) * M.s0).toFixed(2)})`, D = M.negara.map((q) => q.h).join('');
   return <AbsoluteFill style={{overflow: 'hidden', background: LAUT}}><Laju {...cepat(f, t)} rana={0.01} maks={16}>
     <svg width={VW} height={VH} style={{position: 'absolute', inset: 0}}><g transform={tf} strokeLinejoin="round">
       <path d={D} fill="none" stroke={hex(TEPI, 0.13)} strokeWidth={64} vectorEffect="non-scaling-stroke" /><path d={D} fill="none" stroke={hex(TEPI, 0.16)} strokeWidth={26} vectorEffect="non-scaling-stroke" />
