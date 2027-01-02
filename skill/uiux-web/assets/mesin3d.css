@@ -1,0 +1,15 @@
+/* pasangan mesin3d.js */
+.panggung{position:fixed;inset:0;width:100%;height:100lvh;z-index:-1;pointer-events:none;opacity:0;transition:opacity .6s}
+[data-tiga=siap] .panggung{opacity:1}
+[data-tiga=siap] [data-adegan]{background:none!important}
+/* isi bagian lama memudar saat bagian berikutnya masuk, jadi tidak lewat di atas benda atau nav */
+[data-tiga=siap] [data-adegan]>*{opacity:calc(1 - var(--keluar,0)*2.4)}
+.poster3d{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
+[data-tiga=siap] .poster3d{visibility:hidden}
+.kursor{position:fixed;inset:0;z-index:95;pointer-events:none;opacity:0;transition:opacity .25s;color:var(--kursor,currentColor)}
+.kursor[data-on="1"]{opacity:1}
+.kursor i{position:absolute;left:0;top:0;border:1.5px solid;will-change:transform;transition:background .25s}
+.kursor b{position:absolute;left:0;top:0;font:600 14px/1 inherit;font-family:inherit;opacity:0;transition:opacity .2s;color:var(--kursor-teks,#fff);white-space:nowrap}
+.kursor[data-mode=label] i{background:currentColor}.kursor[data-mode=label] b{opacity:1}
+[data-magnet]{transition:translate .35s cubic-bezier(.16,1,.3,1)}
+@media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.kursor{display:none}}

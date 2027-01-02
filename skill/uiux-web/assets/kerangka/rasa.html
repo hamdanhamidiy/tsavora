@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sela, kopi dan roti di Semarang</title>
+<meta name="description" content="Sela, kedai kopi dan roti di Jalan Singosari, Semarang. Roti keluar dari oven pukul 07.00, kopi disangrai tiap Rabu. Pesan lewat WhatsApp.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..800&display=swap">
+<link rel="stylesheet" href="../studio.css">
+<script src="../studio.js" defer></script>
+<!-- KERANGKA RASA: kopi, roti, restoran, katering, kue, minuman. Yang dijual bisa dimakan.
+     Momen khas: panggung berganti warna dan kata raksasa tiap menu lewat, menunya menembus batas ke bagian berikutnya.
+     Ganti: tiga menu andalan di panggung (foto potongan berlatar transparan), kartu menu, jam, alamat, nomor WA di data-keranjang. -->
+<style>
+:root{
+ --bg:#fff;--ink:#22130b;--redup:#6a5548;--garis:rgb(34 19 11/.16);--muka:#f1f2ee;--aksen:#22130b;--aksen-teks:#fff;--pekat:#22130b;--pekat-teks:#fff;
+ --panggung:#f4b43c;--huruf-judul:Gabarito,sans-serif;--huruf-teks:Gabarito,sans-serif;--tebal-judul:620;--tebal-nilai:680;--rapat:-.04em;--r:24px;--nav-pil:#fff}
+/* Panggung */
+.awal{--bg:var(--panggung);min-height:min(100svh,980px);padding-top:104px;padding-bottom:clamp(20px,3.4vh,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:30px;transition:background .9s var(--out)}
+.awal h1{grid-column:1/3;max-width:8.2em;font-size:clamp(2.7rem,1.2rem + 4vw,5.2rem);line-height:.98;position:relative;z-index:3}
+.raksasa{position:absolute;left:0;right:0;top:30%;z-index:0;text-align:center;font:800 min(30vw,62svh)/.8 var(--huruf-judul);letter-spacing:-.07em;color:#fff;opacity:.5;white-space:nowrap;pointer-events:none}.raksasa span{grid-area:1/1}
+.saji{position:absolute;z-index:2;left:50%;bottom:-12svh;width:min(54vw,780px);height:min(86svh,820px);translate:-50% 0;pointer-events:none;grid-template-rows:100%;align-items:end;justify-items:center}.saji img{max-height:100%;width:auto;max-width:100%;filter:drop-shadow(0 34px 30px rgb(40 16 0/.32))}
+.kartu-saji{grid-column:3;grid-row:3;justify-self:end;width:min(100%,350px);background:#fff;border-radius:var(--r);padding:18px;position:relative;z-index:3;display:grid;gap:14px}.kartu-saji .isi{align-items:end}.kartu-saji .isi>*{display:flex;justify-content:space-between;align-items:end;gap:16px}.kartu-saji b{font-size:1.45rem;line-height:1.1;letter-spacing:-.02em}.kartu-saji p{font-size:1.05rem;color:var(--redup)}
+.pilih-saji{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pilih-saji button{height:78px;border-radius:16px;background:var(--w);display:grid;place-items:center;outline:2px solid transparent;outline-offset:2px;transition:outline-color .3s}.pilih-saji img{max-height:58px;max-width:78%;width:auto;transition:scale .5s var(--out)}.pilih-saji [aria-pressed=true]{outline-color:var(--ink)}@media(hover:hover){.pilih-saji button:hover img{scale:1.14}}
+.jam-buka{grid-column:1;grid-row:3;align-self:end;position:relative;z-index:3;display:grid;gap:14px;justify-items:start;max-width:24ch;font-size:1.1rem;line-height:1.4}
+/* Cerita */
+.cerita{padding-top:calc(var(--sec) + 9svh);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:30px}.cerita h2{font-size:clamp(1.9rem,1rem + 3.1vw,4rem);line-height:1.1;max-width:17em}
+/* Menu */
+.menu-kisi .ubin{--muka:var(--w,#f1f2ee);padding:20px;min-height:0}.menu-kisi .ubin>.bawah{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-top:auto;position:relative}.menu-kisi .ubin h3{line-height:1.08}.menu-kisi .harga{font-size:1.05rem;margin-top:5px}
+.menu-kisi .pot{position:absolute;z-index:-1;inset:8% 6% 26%;width:88%;height:66%;object-fit:contain;transition:scale .9s var(--out),rotate .9s var(--out);filter:drop-shadow(0 20px 18px rgb(40 16 0/.24))}.menu-kisi .k3 .pot{inset:6% 8% auto;width:84%;height:54%}.menu-kisi .t2 .pot{inset:6% 8% 20%;width:84%;height:74%}@media(hover:hover){.menu-kisi .ubin:hover .pot{scale:1.07;rotate:-4deg}.menu-kisi .ubin:hover>.latar>img{scale:1.06}}.menu-kisi .latar>img{transition:scale 1.1s var(--out)}
+.menu-kisi .berfoto .tambah{--tambah:#fff;--tambah-teks:#22130b}
+/* Sehari */
+.sehari article{color:#fff;display:grid;align-content:end;grid-template-columns:minmax(0,1fr) 340px;gap:30px;align-items:end;padding:110px max(var(--gut),calc((100vw - var(--lebar))/2)) clamp(28px,5vh,60px);overflow:clip}.sehari h2{font-size:clamp(3.4rem,1rem + 9vw,10rem);line-height:.84;letter-spacing:-.06em}.sehari .teks>p{font-size:1.2rem;max-width:30ch;margin-top:20px}
+/* Tempat */
+.tempat .denah{position:absolute;inset:0;z-index:-1}
+/* Penutup */
+.akhir{--bg:#22130b;--ink:#fff;--redup:#d3c2b6;--garis:rgb(255 255 255/.2);padding-bottom:0;overflow:clip}.akhir .ajak{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:30px 60px;align-items:end;margin-bottom:clamp(60px,8vw,120px)}.akhir h2{font-size:clamp(2.7rem,1rem + 6vw,7rem);line-height:.94}.akhir .wordmark{color:var(--panggung);margin-top:clamp(50px,6vw,90px)}.akhir .btn{--isi:var(--panggung);--teks-btn:#22130b}
+@media(max-width:820px){
+ .awal{min-height:100svh;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto;padding-top:92px;padding-bottom:16px}.awal h1{grid-column:1;font-size:12.4vw}.raksasa{top:29svh;font-size:37vw}.saji{width:88vw;height:40svh;bottom:auto;top:30svh}.jam-buka{display:none}.kartu-saji{grid-column:1;grid-row:4;width:100%;padding:14px}.pilih-saji button{height:64px}.pilih-saji img{max-height:46px}
+ .cerita{grid-template-columns:minmax(0,1fr);padding-top:var(--sec)}.menu-kisi .ubin{padding:14px}.menu-kisi .ubin:not(.t2){min-height:58vw}.menu-kisi .ubin.t2{min-height:104vw}.menu-kisi .k3 h3{font-size:1.15rem}
+ .sehari article{grid-template-columns:minmax(0,1fr);gap:22px;padding-bottom:22px}.sehari h2{font-size:25vw}.sehari .teks>p{font-size:1.05rem;margin-top:12px}
+ .akhir .ajak{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<a class="lompati" href="#isi">Langsung ke isi</a>
+<header class="nav pusat">
+  <a class="merek" href="#awal">Sela</a>
+  <nav class="menu" aria-label="Utama"><a href="#menu">Menu</a><a href="#sehari">Sehari di Sela</a><a href="#tempat">Tempat</a></nav>
+  <a class="btn gulung" href="#menu"><span>Pilih menu</span></a>
+  <button class="burger" aria-label="Buka menu"></button>
+</header>
+<main id="isi">
+  <section class="bagian awal tembus" id="awal" data-diam data-ganti="lewat">
+    <h1 data-a="baris">Kopi dingin, roti masih panas</h1>
+    <div class="raksasa setumpuk" id="kata" aria-hidden="true"><span data-nilai="es" data-jauh="40vw">dingin</span><span data-nilai="croissant" data-jauh="40vw">renyah</span><span data-nilai="donat" data-jauh="40vw">manis</span></div>
+    <div class="saji setumpuk" id="saji"><img data-nilai="es" data-jauh="46vw" data-putar="24" src="foto/gelas.webp" alt="Segelas es kopi susu dengan lapisan susu yang turun" width="582" height="1100" fetchpriority="high"><img data-nilai="croissant" data-jauh="46vw" data-putar="-24" style="width:124%;max-width:none;margin-bottom:9%" src="foto/croissant.webp" alt="Dua croissant mentega berwarna cokelat keemasan" width="1175" height="444"><img data-nilai="donat" data-jauh="46vw" data-putar="30" src="foto/donat.webp" alt="Dua donat cokelat bertabur gula warna-warni" width="867" height="800"></div>
+    <div class="jam-buka"><p>Jalan Singosari 14, Semarang. Oven dibuka pukul 07.00.</p><a class="btn panah" href="#menu">Lihat semua menu<i></i></a></div>
+    <div class="kartu-saji">
+      <div class="isi setumpuk" id="rinci-saji">
+        <div data-nilai="es"><div><b>Es kopi sela</b><p>Rp24.000</p></div><button class="tambah" data-item="Es kopi sela" data-harga="24000" aria-label="Tambah es kopi sela"></button></div>
+        <div data-nilai="croissant"><div><b>Croissant mentega</b><p>Rp22.000</p></div><button class="tambah" data-item="Croissant mentega" data-harga="22000" aria-label="Tambah croissant mentega"></button></div>
+        <div data-nilai="donat"><div><b>Donat kentang</b><p>Rp14.000</p></div><button class="tambah" data-item="Donat kentang" data-harga="14000" aria-label="Tambah donat kentang"></button></div>
+      </div>
+      <div class="pilih-saji" role="group" aria-label="Menu andalan" data-pilih="#awal" data-otomatis="4600">
+        <button aria-pressed="true" aria-label="Es kopi sela" data-nilai="es" data-var="--panggung:#f4b43c" style="--w:#f9d58d"><img src="foto/gelas.webp" alt=""></button>
+        <button aria-label="Croissant mentega" data-nilai="croissant" data-var="--panggung:#a9cdea" style="--w:#cfe3f3"><img src="foto/croissant.webp" alt=""></button>
+        <button aria-label="Donat kentang" data-nilai="donat" data-var="--panggung:#f4a0b5" style="--w:#f9ccd7"><img src="foto/donat.webp" alt=""></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="bagian cerita">
+    <p class="redup">Dua orang di dapur,<br>satu oven, sejak 2019.</p>
+    <h2 data-gulir="terang">Biji disangrai <span class="kapsul"><img src="foto/biji.webp" alt=""></span> tiap Rabu. Adonan <span class="kapsul"><img src="foto/roti.webp" alt=""></span> dilipat malam sebelumnya. Kalau rak kosong pukul dua siang, kami pulang.</h2>
+  </section>
+
+  <section class="bagian" id="menu" style="padding-top:0">
+    <div class="kepala"><h2>Ambil yang kamu mau</h2><div class="tab" role="tablist" aria-label="Jenis menu" data-pilih="#daftar-menu"><button aria-selected="true" data-nilai="kopi">Kopi</button><button data-nilai="roti">Roti dan kue</button><button data-nilai="makan">Makan siang</button></div></div>
+    <div id="daftar-menu" class="menu-kisi">
+      <div class="bento" data-nilai="kopi">
+        <article class="ubin k5 t2" style="--w:#f9d58d"><img class="pot" src="foto/gelas.webp" alt="Es kopi susu dalam gelas tinggi" loading="lazy"><div class="bawah"><div><h3>Es kopi sela</h3><p class="harga">Rp24.000</p></div><button class="tambah" data-item="Es kopi sela" data-harga="24000" aria-label="Tambah es kopi sela"></button></div></article>
+        <article class="ubin k4 berfoto separuh"><div class="latar"><img src="foto/latte.webp" alt="Latte panas di cangkir hitam" loading="lazy"></div><div class="bawah"><div><h3>Latte</h3><p class="harga">Rp26.000</p></div><button class="tambah" data-item="Latte" data-harga="26000" aria-label="Tambah latte"></button></div></article>
+        <article class="ubin k3" style="--w:#e7e2dc"><img class="pot" src="foto/kopi-atas.webp" alt="Kopi tubruk dilihat dari atas" loading="lazy"><div class="bawah"><div><h3>Tubruk</h3><p class="harga">Rp14.000</p></div><button class="tambah" data-item="Tubruk" data-harga="14000" aria-label="Tambah tubruk"></button></div></article>
+        <article class="ubin k7 berfoto"><div class="latar"><img src="foto/seduh.webp" alt="Kopi diseduh manual dengan teko leher panjang" loading="lazy"></div><div class="bawah"><div><h3>Seduh manual</h3><p class="harga">Rp30.000, pilih biji di bar</p></div><button class="tambah" data-item="Seduh manual" data-harga="30000" aria-label="Tambah seduh manual"></button></div></article>
+      </div>
+      <div class="bento" data-nilai="roti" hidden>
+        <article class="ubin k7" style="--w:#cfe3f3"><img class="pot" src="foto/croissant.webp" alt="Croissant mentega" loading="lazy"><div class="bawah"><div><h3>Croissant mentega</h3><p class="harga">Rp22.000</p></div><button class="tambah" data-item="Croissant mentega" data-harga="22000" aria-label="Tambah croissant mentega"></button></div></article>
+        <article class="ubin k5 t2" style="--w:#e6d3c6"><img class="pot" src="foto/kue.webp" alt="Kue cokelat utuh dengan krim" loading="lazy"><div class="bawah"><div><h3>Kue cokelat utuh</h3><p class="harga">Rp285.000, pesan H-2</p></div><button class="tambah" data-item="Kue cokelat utuh" data-harga="285000" aria-label="Tambah kue cokelat utuh"></button></div></article>
+        <article class="ubin k3" style="--w:#f9ccd7"><img class="pot" src="foto/donat.webp" alt="Donat kentang cokelat" loading="lazy"><div class="bawah"><div><h3>Donat</h3><p class="harga">Rp14.000</p></div><button class="tambah" data-item="Donat kentang" data-harga="14000" aria-label="Tambah donat kentang"></button></div></article>
+        <article class="ubin k4 berfoto separuh"><div class="latar"><img src="foto/roti.webp" alt="Roti gandum bulat dengan biji-bijian" loading="lazy"></div><div class="bawah"><div><h3>Roti gandum</h3><p class="harga">Rp38.000</p></div><button class="tambah" data-item="Roti gandum" data-harga="38000" aria-label="Tambah roti gandum"></button></div></article>
+      </div>
+      <div class="bento" data-nilai="makan" hidden>
+        <article class="ubin k4 berfoto separuh"><div class="latar"><img src="foto/panggang.webp" alt="Daging panggang dengan jagung dan saus" loading="lazy"></div><div class="bawah"><div><h3>Ayam bakar</h3><p class="harga">Rp42.000</p></div><button class="tambah" data-item="Ayam bakar" data-harga="42000" aria-label="Tambah ayam bakar"></button></div></article>
+        <article class="ubin k3" style="--w:#d9e6c4"><img class="pot" src="foto/nasi-goreng-pot.webp" alt="Nasi goreng dalam wajan hitam" loading="lazy"><div class="bawah"><div><h3>Nasi goreng</h3><p class="harga">Rp32.000</p></div><button class="tambah" data-item="Nasi goreng" data-harga="32000" aria-label="Tambah nasi goreng"></button></div></article>
+        <article class="ubin k5 t2" style="--w:#c5dcb0"><img class="pot" src="foto/mangkuk.webp" alt="Mangkuk salad ikan panggang dengan sayur" loading="lazy"><div class="bawah"><div><h3>Mangkuk ikan panggang</h3><p class="harga">Rp45.000</p></div><button class="tambah" data-item="Mangkuk ikan panggang" data-harga="45000" aria-label="Tambah mangkuk ikan panggang"></button></div></article>
+        <article class="ubin k7 berfoto"><div class="latar"><img src="foto/pizza.webp" alt="Pizza keju di papan kayu" loading="lazy"></div><div class="bawah"><div><h3>Pizza loyang</h3><p class="harga">Rp68.000 untuk berdua</p></div><button class="tambah" data-item="Pizza loyang" data-harga="68000" aria-label="Tambah pizza loyang"></button></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sehari" id="sehari" data-gulir="adegan" data-transisi="lingkaran" aria-label="Sehari di Sela"><div class="tempel">
+    <article><div class="latar berselubung"><img src="foto/roti.webp" alt="Roti baru matang di atas meja gelap" loading="lazy"></div><div class="teks"><h2>07.00</h2><p>Loyang pertama keluar. Croissant habis paling cepat, biasanya sebelum pukul sembilan.</p></div><dl class="kaca data teks"><div><dt>Dari oven</dt><dd>40 croissant</dd></div><div><dt>Kursi kosong</dt><dd>banyak</dd></div><div><dt>Cocok untuk</dt><dd>sarapan cepat</dd></div></dl></article>
+    <article style="--tx:72%;--ty:44%"><div class="latar berselubung"><img src="foto/barista.webp" alt="Barista menakar kopi di mesin espresso" loading="lazy"></div><div class="teks"><h2>12.30</h2><p>Mesin espresso tidak berhenti. Pesan dari rumah supaya tidak antre.</p></div><dl class="kaca data teks"><div><dt>Antrean</dt><dd>10 menit</dd></div><div><dt>Kursi kosong</dt><dd>jarang</dd></div><div><dt>Cocok untuk</dt><dd>makan siang</dd></div></dl></article>
+    <article style="--tx:30%;--ty:60%"><div class="latar berselubung"><img src="foto/latte-tiga.webp" alt="Tiga orang mendekatkan cangkir latte" loading="lazy"></div><div class="teks"><h2>16.00</h2><p>Jam paling tenang. Roti sisa pagi dijual setengah harga sampai tutup.</p></div><dl class="kaca data teks"><div><dt>Roti sisa pagi</dt><dd>-50%</dd></div><div><dt>Kursi kosong</dt><dd>cukup</dd></div><div><dt>Tutup</dt><dd>18.00</dd></div></dl></article>
+  </div></section>
+
+  <section class="bagian tempat" id="tempat">
+    <div class="kepala"><h2>Kecil, dekat <span class="redup">Simpang Lima</span></h2><p class="redup">Parkir motor di depan, mobil di gedung sebelah.</p></div>
+    <div class="bento">
+      <article class="ubin k7 t2 berfoto"><div class="latar"><img src="foto/kafe-kayu.webp" alt="Ruang kedai dengan meja kayu panjang dan lampu gantung" loading="lazy"></div><div class="chips"><span class="chip kaca">22 kursi</span><span class="chip kaca">Colokan di tiap meja</span></div><h3 class="besar">Meja panjang di tengah boleh dipakai bareng</h3></article>
+      <article class="ubin k5 pekat"><p>Jam buka</p><dl class="data" style="padding:0"><div><dt>Selasa sampai Jumat</dt><dd>07.00 sampai 18.00</dd></div><div><dt>Sabtu, Minggu</dt><dd>06.30 sampai 18.00</dd></div><div><dt>Senin</dt><dd>tutup, adonan istirahat</dd></div></dl></article>
+      <article class="ubin k3" style="background:var(--panggung);transition:background .9s"><span class="nilai">72<small>jam</small></span><p>Adonan roti asam didiamkan sebelum dipanggang.</p></article>
+      <article class="ubin k2 berfoto"><div class="latar"><img src="foto/espresso.webp" alt="Segelas espresso terkena cahaya pagi" loading="lazy"></div><span></span></article>
+    </div>
+  </section>
+
+  <section class="bagian akhir lembar">
+    <div class="ajak"><h2>Mau dibungkus <span class="redup">untuk jam berapa?</span></h2><div><p class="redup" style="margin-bottom:22px">Kirim pesan pagi ini, kami siapkan di rak depan atas namamu. Bayar waktu ambil.</p><a class="btn panah" href="https://wa.me/6281234567890?text=Halo%20Sela%2C%20saya%20mau%20pesan%20untuk%20diambil.">Pesan lewat WA<i></i></a></div></div>
+    <div class="kolom-kaki"><div><p>Jalan Singosari 14, Semarang.<br>Lima menit jalan kaki dari Simpang Lima.</p></div><div><h3>Halaman</h3><a href="#menu">Menu</a><a href="#sehari">Sehari di Sela</a></div><div><h3>Ikuti</h3><a href="https://instagram.com/contoh">Instagram</a><a href="https://tiktok.com/@contoh">TikTok</a></div><div><h3>Kunjungi</h3><a href="https://maps.google.com/?q=Simpang+Lima+Semarang">Buka peta</a><a href="tel:+6281234567890">Telepon</a></div></div>
+    <div class="wordmark terpotong" aria-hidden="true"><span>Sela</span></div>
+  </section>
+</main>
+<div class="keranjang" data-keranjang="6281234567890" data-pembuka="Halo Sela, saya mau pesan:" aria-label="Pesananmu"></div>
+</body>
+</html>

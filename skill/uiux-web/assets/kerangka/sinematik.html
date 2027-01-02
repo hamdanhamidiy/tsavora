@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id" data-kursor="titik">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiga Fajar, perjalanan foto tujuh hari</title>
+<meta name="description" content="Perjalanan foto tujuh hari ke Bromo, Borobudur, dan Raja Ampat. Delapan peserta, dua pemandu, berangkat empat kali setahun.">
+<meta name="theme-color" content="#060b0c">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="../studio.css">
+<script src="../studio.js" defer></script>
+<script src="../lensa.js" defer></script>
+<!-- KERANGKA SINEMATIK: studio kreatif, film, fotografer, perjalanan, musik, portofolio, acara.
+     Momen khas: satu kanvas lensa di belakang seluruh halaman; foto berganti lewat kilat negatif lalu warna panas saat bagian berganti.
+     Ganti: foto lebar 1600px ke atas (data-lensa="titik fokus x y, terang, jenuh, putar"), kalimat, tanggal, nomor WA. -->
+<style>
+:root{
+ --bg:#060b0c;--ink:#f6f6f3;--redup:#c6cecd;--garis:rgb(246 246 243/.24);--muka:#121310;--aksen:#d41a09;--aksen-teks:#fff;--terang:#e9e9e6;--tinta:#0a0c0c;--gores:#ff5b41;
+ --huruf-judul:"Inter Tight",sans-serif;--huruf-teks:"Inter Tight",sans-serif;--tebal-judul:700;--rapat:-.065em;--tinggi-judul:.94;--gut:clamp(18px,3vw,52px);--lebar:1600px;--r:4px;--kursor:#fff;--pekat:#0a0c0c;--pekat-teks:#f6f6f3;--r-lembar:0px}
+.lensa{position:fixed;inset:0;width:100%;height:100lvh;z-index:-1;opacity:0;transition:opacity .5s}[data-lensa=siap] .lensa{opacity:1}
+img.latar{filter:brightness(.5) contrast(1.1) saturate(.8);z-index:-2}[data-lensa=siap] img.latar{visibility:hidden}
+h1 em,h2 em{font-weight:300;font-style:normal}.sambung{--lega:.5em;font-family:"Pinyon Script",cursive;font-weight:400;letter-spacing:0;color:var(--gores)}
+.nav{mix-blend-mode:normal}.nav.isi{background:linear-gradient(rgb(6 11 12/.82),transparent);backdrop-filter:none}.btn{border-radius:0;font-weight:600;--isi:#f6f6f3;--teks-btn:#0a0c0c;--tumpah:#d41a09;--tumpah-teks:#fff}.btn.utama{--isi:#d41a09;--teks-btn:#fff;--tumpah:#f6f6f3;--tumpah-teks:#0a0c0c}
+.awal::before{content:"";position:absolute;inset:0 0 70%;z-index:-1;background:linear-gradient(rgb(6 11 12/.62),transparent)}.tanda{position:absolute;top:50%;left:var(--gut);letter-spacing:1px;translate:0 -50%;line-height:1}.tanda+.tanda{left:auto;right:var(--gut)}
+.neg .panggung{color:#0a0c0c}
+/* Pembuka */
+.panggung{position:relative;min-height:100svh;padding:84px var(--gut) clamp(20px,3.4vh,38px);display:grid;grid-template-rows:1fr auto;overflow:clip}
+.awal h1{align-self:center;justify-self:center;font-size:clamp(5.4rem,min(19vw,34svh),19rem);line-height:.78;white-space:nowrap}.awal h1>span{display:block}.awal h1 .sambung{font-size:1.28em;line-height:.6;margin:-.02em 0 0 .72em;padding-bottom:.12em}
+.kaki{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 60px;align-items:end}.kaki p{max-width:44ch}.kaki div{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+/* Adegan: kartu cetak di tengah, dunia di belakangnya yang berganti */
+.rute .tempel>article{padding:84px var(--gut) clamp(20px,3.4vh,38px);display:grid;grid-template-rows:1fr auto;gap:20px;isolation:auto}.rute article>.latar{z-index:-2}
+.lakon{display:grid;place-items:center;align-content:center;gap:0}.klip{width:min(380px,66vw,46svh);background:#050808;color:#f6f6f3;padding:10px;rotate:var(--putar,-3deg);box-shadow:0 30px 80px -20px rgb(0 0 0/.75)}.klip img{width:100%;aspect-ratio:4/5;object-fit:cover}.klip p{display:flex;justify-content:space-between;margin-bottom:9px;font-size:.95rem}
+.lakon h2{font-size:clamp(4rem,min(15vw,27svh),15rem);line-height:.8;margin-top:-.52em;position:relative;z-index:1;text-align:center}
+.rinci{display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:16px 60px;align-items:end}.rinci>p{max-width:44ch}.rinci .data{width:min(100%,360px)}.rinci .data dt{font-weight:400}.rinci .data dd{text-align:right}
+/* Negatif: bagian terang */
+.negatif{--ink:#0a0c0c;--redup:#4d5554;--garis:rgb(10 12 12/.26);background:var(--terang);color:var(--ink)}
+.tanggal li{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) auto;gap:6px 30px;align-items:center;border-top:1px solid var(--garis);padding:clamp(16px,1.8vw,28px) 0}.tanggal li:last-child{border-bottom:1px solid var(--garis)}.tanggal h3{font-size:clamp(1.8rem,1.1rem + 2.6vw,3.9rem);line-height:.95}.tanggal span{color:var(--redup)}.tanggal .penuh{opacity:.55}.tanggal .tautan{justify-self:end}
+.bekal{padding-top:0}.bekal .ubin h3{letter-spacing:-.045em;font-weight:650}.bekal .nilai{font-weight:700}
+/* Hasil peserta: foto besar di tengah, tetangganya terpotong layar */
+.hasil{--bg:#060b0c;--ink:#f6f6f3;--redup:#c6cecd;overflow:clip}.hasil .rel{--w:min(80vw,980px)}.hasil .rel figure{aspect-ratio:16/10;position:relative;isolation:isolate;overflow:clip;color:#fff;display:flex;align-items:end;justify-content:space-between;gap:20px;padding:clamp(16px,1.7vw,28px)}.hasil .rel figcaption{font-size:clamp(1.3rem,1rem + 1.4vw,2.4rem);font-weight:650;letter-spacing:-.05em;line-height:1.05}.kendali{display:flex;gap:8px}.hasil .bulat{--muka:rgb(246 246 243/.15);color:#fff;border-radius:0}
+.akhir{text-align:left}.akhir h2{align-self:center;font-size:clamp(3.6rem,min(14vw,30svh),14rem);line-height:.82}.akhir::after{content:"";position:absolute;inset:55% 0 0;z-index:-1;background:linear-gradient(transparent,rgb(6 11 12/.8))}.akhir .kolom-kaki{border-top:1px solid var(--garis);padding-top:24px}.akhir .kolom-kaki p{margin-bottom:18px}.akhir h2 .sambung{color:inherit;font-size:1.15em;line-height:.6}.akhir .kaki a:not(.btn){display:inline-flex;min-height:44px;align-items:center}
+@media(max-width:820px){.awal h1{font-size:29vw}.awal h1 .sambung{margin-left:.3em}.kaki,.rinci{grid-template-columns:minmax(0,1fr)}.rinci .data{width:100%}.lakon h2{font-size:19vw;margin-top:-.4em}.tanggal li{grid-template-columns:minmax(0,1fr) auto}.tanggal span:nth-of-type(1){grid-row:2}.tanggal span:nth-of-type(2){grid-row:2;text-align:right}.tanggal .tautan{grid-row:1;grid-column:2}.hasil .rel figure{aspect-ratio:4/5}.akhir h2{font-size:18vw}.tanda{display:none}}
+</style>
+</head>
+<body>
+<a class="lompati" href="#rute">Langsung ke rute</a>
+<canvas class="lensa" aria-hidden="true"></canvas>
+<header class="nav">
+  <a class="merek" href="#awal">Tiga Fajar</a>
+  <nav class="menu" aria-label="Utama"><a href="#rute">Rute</a><a href="#tanggal">Tanggal</a><a href="#bawa">Yang dibawa</a></nav>
+  <a class="btn tumpah" href="#daftar">Ambil kursi</a>
+  <button class="burger" aria-label="Buka menu"></button>
+</header>
+<main>
+  <section class="panggung awal" id="awal">
+    <img class="latar" data-lensa=".5 .55 .82 .9 0" src="foto/bromo.webp" width="1900" height="1267" fetchpriority="high" alt="Gunung Bromo di atas lautan kabut saat fajar">
+    <div class="tanda" aria-hidden="true">++++</div><div class="tanda" aria-hidden="true">++++</div>
+    <h1 data-a="baris" aria-label="Tiga Fajar"><span>Tiga</span><span class="sambung">fajar</span></h1>
+    <div class="kaki"><p>Tujuh hari memotret matahari terbit di Bromo, Borobudur, dan Raja Ampat. Delapan orang, dua pemandu, tanpa bus besar.</p><div><a class="btn utama tumpah" href="#daftar">Ambil kursi</a><a class="tautan" href="#rute">Lihat rutenya<i></i></a></div></div>
+  </section>
+
+  <section class="rute" id="rute" data-gulir="adegan" aria-label="Rute">
+    <div class="tempel">
+      <article><img class="latar" data-lensa=".55 .5 .8 .9 .04" src="foto/bromo-senja.webp" loading="lazy" alt="">
+        <div class="lakon teks"><figure class="klip"><p><span>Penanjakan</span><span>04.48</span></p><img src="foto/bromo.webp" alt="Kawah Bromo tertutup kabut" loading="lazy"></figure><h2>Bromo</h2></div>
+        <div class="rinci teks"><p>Naik jip pukul tiga dari Cemoro Lawang. Kami berdiri di bukit yang lebih sepi, dua kilometer dari titik pandang utama.</p><dl class="kaca data"><div><dt>Menginap</dt><dd>2 malam, rumah warga</dd></div><div><dt>Suhu saat menunggu</dt><dd>4 °C</dd></div><div><dt>Berangkat</dt><dd>03.00</dd></div></dl></div></article>
+      <article><img class="latar" data-lensa=".5 .55 .85 .85 -.05" src="foto/borobudur.webp" loading="lazy" alt="">
+        <div class="lakon teks"><figure class="klip" style="--putar:4deg"><p><span>Arupadhatu</span><span>05.21</span></p><img src="foto/borobudur.webp" alt="Stupa Borobudur dalam kabut pagi" loading="lazy" style="object-position:70% 50%"></figure><h2>Borobudur</h2></div>
+        <div class="rinci teks"><p>Masuk sebelum gerbang umum dibuka. Setengah jam pertama tanpa bicara, hanya suara rana kamera.</p><dl class="kaca data"><div><dt>Menginap</dt><dd>2 malam, joglo</dd></div><div><dt>Sebelum pengunjung lain</dt><dd>30 menit</dd></div><div><dt>Masuk</dt><dd>04.40</dd></div></dl></div></article>
+      <article><img class="latar" data-lensa=".5 .6 .6 .95 .03" src="foto/raja-ampat.webp" loading="lazy" alt="">
+        <div class="lakon teks"><figure class="klip" style="--putar:-5deg"><p><span>Piaynemo</span><span>06.02</span></p><img src="foto/raja-ampat.webp" alt="Gugusan pulau karst Raja Ampat dari atas" loading="lazy" style="object-position:30% 50%"></figure><h2>Raja Ampat</h2></div>
+        <div class="rinci teks"><p>Perahu kayu berangkat gelap-gelap. Dari puncak Piaynemo, cahaya masuk dari belakang pulau satu per satu.</p><dl class="kaca data"><div><dt>Menginap</dt><dd>3 malam, di atas air</dd></div><div><dt>Anak tangga ke puncak</dt><dd>320</dd></div><div><dt>Berangkat</dt><dd>04.15</dd></div></dl></div></article>
+    </div>
+  </section>
+
+  <section class="bagian negatif" id="tanggal">
+    <div class="kepala"><h2 data-a="baris">Empat kali <em>setahun</em></h2><p class="redup">Rp14.800.000 per orang, sudah termasuk penerbangan antarkota, penginapan, dan semua izin foto.</p></div>
+    <ol class="tanggal">
+      <li class="penuh"><h3>12 Maret</h3><span>Musim kabut</span><span>Penuh</span><a class="tautan" href="#daftar">Daftar tunggu<i></i></a></li>
+      <li><h3>28 Mei</h3><span>Langit paling bersih</span><span>3 kursi</span><a class="tautan" href="#daftar">Ambil kursi<i></i></a></li>
+      <li><h3>6 Agustus</h3><span>Ada upacara Yadnya Kasada</span><span>5 kursi</span><a class="tautan" href="#daftar">Ambil kursi<i></i></a></li>
+      <li><h3>19 Oktober</h3><span>Laut paling tenang</span><span>8 kursi</span><a class="tautan" href="#daftar">Ambil kursi<i></i></a></li>
+    </ol>
+  </section>
+
+  <section class="bagian negatif bekal" id="bawa">
+    <div class="kepala"><h2>Kamera apa pun <em>boleh</em></h2><p class="redup">Foto diulas bareng tiap malam, sebentar saja.</p></div>
+    <div class="bento" style="--muka:#fff">
+      <article class="ubin k7 t2 berfoto"><div class="latar"><img src="foto/malam-sawah.webp" alt="Gunung dan sawah sebelum matahari terbit" loading="lazy"></div><div class="chips"><span class="chip kaca">Ponsel</span><span class="chip kaca">1/8 detik</span></div><h3 class="besar">Separuh peserta terakhir memotret pakai ponsel</h3></article>
+      <article class="ubin k5"><h3>Masuk ransel</h3><dl class="data" style="padding:0"><div><dt>Jaket tebal</dt><dd>untuk Bromo</dd></div><div><dt>Baju tipis</dt><dd>untuk Papua</dd></div><div><dt>Sepatu anti-selip</dt><dd>untuk semuanya</dd></div></dl></article>
+      <article class="ubin k3 pekat"><span class="nilai">2<small>orang</small></span><p>Berbagi satu tripod, kami yang bawa.</p></article>
+      <article class="ubin k2 berfoto"><div class="latar"><img src="foto/pengunjung.webp" alt="Seseorang berdiri memandang Borobudur" loading="lazy"></div><span></span></article>
+    </div>
+  </section>
+
+  <section class="bagian hasil">
+    <div class="kepala"><h2>Dari kamera <em>peserta</em></h2><div class="kendali"><button class="bulat" data-mundur data-untuk="#rel-hasil" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m14 6-6 6 6 6"/></svg></button><button class="bulat" data-maju data-untuk="#rel-hasil" aria-label="Berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m10 6 6 6-6 6"/></svg></button></div></div>
+    <div class="rel tengah penuh" id="rel-hasil" data-mulai="1">
+      <figure><div class="latar berselubung"><img src="foto/terasering.webp" alt="Sawah terasering di lereng hijau" loading="lazy"></div><figcaption>Perjalanan pulang, lewat Tegalalang</figcaption><span class="chip kaca">07.12</span></figure>
+      <figure><div class="latar berselubung"><img src="foto/bromo-senja.webp" alt="Bromo disinari cahaya jingga" loading="lazy"></div><figcaption>Kabut turun lima menit, lalu hilang</figcaption><span class="chip kaca">04.55</span></figure>
+      <figure><div class="latar berselubung"><img src="foto/pura-danau.webp" alt="Pura di tepi danau berkabut" loading="lazy"></div><figcaption>Danau Beratan, hari tambahan</figcaption><span class="chip kaca">05.40</span></figure>
+      <figure><div class="latar berselubung"><img src="foto/raja-ampat.webp" alt="Gugusan pulau karst dari atas" loading="lazy"></div><figcaption>Puncak Piaynemo</figcaption><span class="chip kaca">06.02</span></figure>
+    </div>
+  </section>
+
+  <section class="panggung akhir" id="daftar">
+    <img class="latar" data-lensa=".5 .6 .34 .95 0" src="foto/senja.webp" loading="lazy" alt="Laut tenang saat matahari terbit">
+    <h2 data-a="baris">Bangun <span class="sambung">pagi</span><br>bareng kami</h2>
+    <footer class="kolom-kaki"><div><p>Sebutkan tanggal dan kamera yang dipakai. Kami balas di hari yang sama.</p><a class="btn utama tumpah" style="display:inline-flex" href="https://wa.me/6281200000000?text=Halo%2C%20saya%20mau%20ikut%20Tiga%20Fajar">Kirim WhatsApp</a></div><div><h3>Perjalanan</h3><a href="#rute">Rute</a><a href="#tanggal">Tanggal</a></div><div><h3>Persiapan</h3><a href="#bawa">Yang dibawa</a><a href="mailto:halo@contoh.id">halo@contoh.id</a></div><div><h3>Ikuti</h3><a href="https://instagram.com/contoh">Instagram</a><a href="tel:+6281200000000">0812 0000 0000</a></div></footer>
+  </section>
+</main>
+</body>
+</html>
