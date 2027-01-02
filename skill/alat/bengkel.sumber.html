@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bengkel UI/UX Web</title>
+<meta name="description" content="Periksa halaman buatan AI di ukuran HP dan laptop, lalu unduh sebagai satu berkas.">
+<style>
+:root{--bg:#e9ecf1;--ink:#171b2b;--redup:#4d556c;--garis:#c3cad8;--kertas:#fff;--biru:#2340c4;--merah:#b3261e;--hijau:#11653f;--kuning:#7a5200}
+*{box-sizing:border-box;margin:0;min-width:0}[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:clamp(18px,4vw,48px);max-width:1240px;margin:auto}
+h1{font-size:clamp(1.9rem,1.4rem + 2vw,2.9rem);font-weight:600;letter-spacing:-.04em;line-height:1.05;max-width:16em}h2{font-size:1.25rem;font-weight:600;letter-spacing:-.02em;margin-bottom:10px}
+header p{color:var(--redup);margin:12px 0 28px;max-width:60ch}
+.petak{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}.kotak{background:var(--kertas);border-radius:14px;padding:clamp(16px,2vw,26px)}
+textarea{width:100%;min-height:190px;border:1px solid var(--garis);border-radius:8px;padding:12px;font:.86rem/1.45 ui-monospace,Menlo,Consolas,monospace;resize:vertical;color:inherit;background:#fbfcfe}label{display:block;font-weight:550;margin:0 0 6px}
+input[type=file]{width:100%;min-height:48px;padding:10px 0;font:inherit}.aksi{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button,a.btn{min-height:48px;padding:0 20px;border:0;border-radius:10px;background:var(--biru);color:#fff;font:inherit;font-weight:600;line-height:1.1;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}button.sunyi{background:#dfe4ef;color:var(--ink)}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid var(--biru);outline-offset:3px}
+#hasil{margin-top:20px}.lolos{color:var(--hijau)}.gagal{color:var(--merah)}#temuan{display:grid;gap:0;margin-top:6px}#temuan li{list-style:none;padding:14px 0;border-top:1px solid var(--garis)}#temuan{padding:0}#temuan b{display:block}#temuan small{color:var(--redup);font-size:.92rem;display:block;margin-top:3px}#temuan .lihat b{color:var(--kuning)}#temuan .wajib b{color:var(--merah)}
+.layar{display:flex;gap:16px;overflow-x:auto;padding-bottom:6px}.layar figure{flex:none}.layar figcaption{font-size:.9rem;color:var(--redup);margin-bottom:6px}.bingkai{position:relative;overflow:hidden;border:1px solid var(--garis);border-radius:10px;background:#fff}.bingkai iframe{border:0;transform-origin:0 0;position:absolute;left:0;top:0}
+#foto-perlu li{margin:4px 0 4px 18px}@media(max-width:820px){.petak{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><h1>Periksa halaman dari AI sebelum dikirim ke klien</h1><p>Tempel HTML dari ChatGPT, Gemini, atau AI lain. Semuanya diproses di perangkat ini, tidak ada yang dikirim ke mana pun.</p></header>
+<main>
+<div class="petak">
+  <section class="kotak"><h2>1. Masukkan halaman</h2>
+    <label for="kode">Kode HTML</label><textarea id="kode" spellcheck="false" placeholder="&lt;!doctype html&gt; ..."></textarea>
+    <label for="berkas" style="margin-top:14px">Atau pilih berkas .html</label><input type="file" id="berkas" accept=".html,.htm,text/html">
+    <label for="foto" style="margin-top:8px">Foto yang dipakai halaman (boleh banyak)</label><input type="file" id="foto" accept="image/*" multiple>
+    <div class="aksi"><button id="periksa">Periksa halaman</button></div></section>
+  <section class="kotak"><h2>2. Lihat hasilnya</h2><div class="layar" id="layar"><p style="color:var(--redup)">Tampilan HP dan laptop muncul di sini.</p></div></section>
+</div>
+<section class="kotak" id="hasil" hidden aria-live="polite"><h2 id="putusan"></h2><div id="foto-perlu"></div><ul id="temuan"></ul>
+  <div class="aksi"><button id="salin">Salin laporan untuk AI</button><button class="sunyi" id="unduh">Unduh satu berkas</button></div></section>
+</main>
+<script type="application/json" id="bahan">{{BAHAN}}</script>
+<script>
+const $ = s => document.querySelector(s), BAHAN = JSON.parse($('#bahan').textContent), foto = new Map(); let jadi = '', laporan = '', nama = 'halaman.html', putaran = 0;
+const baca = (f, jenis) => new Promise((s, t) => { const r = new FileReader(); r.onload = () => s(r.result); r.onerror = t; r[jenis](f); });
+/* Foto diperkecil ke 1600px supaya berkasnya ringan */
+const kecilkan = async f => { if (/svg|gif/.test(f.type)) return baca(f, 'readAsDataURL'); const b = await createImageBitmap(f), k = Math.min(1, 1600 / Math.max(b.width, b.height)), c = document.createElement('canvas'); c.width = b.width * k; c.height = b.height * k; c.getContext('2d').drawImage(b, 0, 0, c.width, c.height); return c.toDataURL('image/webp', .8); };
+$('#berkas').onchange = async e => { const f = e.target.files[0]; if (!f) return; nama = f.name; $('#kode').value = await baca(f, 'readAsText'); jalankan(); };
+$('#foto').onchange = async e => { for (const f of e.target.files) foto.set(f.name.toLowerCase(), await kecilkan(f)); if ($('#kode').value.trim()) jalankan(); };
+$('#periksa').onclick = () => jalankan();
+
+/* Buang pagar markdown, lalu masukkan mesin dan foto ke dalam halaman */
+const ramu = teks => {
+  let h = teks.replace(/^[\s\S]*?```(?:html)?\s*\n(?=\s*<)/i, '').replace(/\n```[\s\S]*$/, '').trim(); const akhir = [], kurang = new Set(), pangkal = u => u.split(/[?#]/)[0].split('/').pop();
+  if (!/<html/i.test(h)) h = `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>${h}</body></html>`;
+  const gambar = u => { if (/^(?:[a-z]+:|\/\/|#)/i.test(u.trim()) || !u.trim()) return u; const d = foto.get(pangkal(u).toLowerCase()); if (d) return d; kurang.add(pangkal(u)); return u; };
+  h = h.replace(/(<(?:img|video|source)\b[^>]*?\b(?:src|poster)=")([^"]+)"/gi, (_, a, b) => `${a}${gambar(b)}"`).replace(/(data-intip=")([^"]+)"/gi, (_, a, b) => `${a}${gambar(b)}"`).replace(/(data-jejak=")([^"]+)"/gi, (_, a, b) => `${a}${b.split(/[,|]/).map(x => gambar(x)).join('|')}"`).replace(/url\((["']?)(?!data:|https?:|#|%23)([^)"']+)\1\)/g, (_, q, b) => `url("${gambar(b)}")`.replaceAll('"', _.includes('"') ? '"' : "'"));
+  h = h.replace(/<link\b[^>]*>/gi, m => { const a = m.match(/href="([^"]+)"/), i = a && !/^https?:/.test(a[1]) && BAHAN.mesin[pangkal(a[1])]; return i ? `<style>\n${i}\n</style>` : m; });
+  h = h.replace(/<script\b([^>]*?)\bsrc="([^"]+)"[^>]*>\s*<\/script>/gi, (m, a, b) => { const i = !/^https?:/.test(b) && BAHAN.mesin[pangkal(b)]; if (!i) return m; akhir.push(`<script>\n${i.replace(/<\/script/gi, '<\\/script')}\n<\/script>`); return ''; });
+  if (/mesin3d\.js/.test(h)) { const m = BAHAN.mesin['mesin3d.js'], n = [...m.matchAll(/^export (?:async )?(?:function|const) (\w+)/gm)].map(x => x[1]), isi = m.replace(/<\/script/gi, '<\\/script').replace(/^export /gm, '').replace("import * as THREE from 'three';", ''); h = h.replace(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*mesin3d\.js['"];?/, (_, a) => `import * as THREE from 'three';\nconst MESIN3D = (() => {\n${isi}\nreturn { ${n.join(', ')} };\n})();\nconst {${a.replace(/\bas\b/g, ':')}} = MESIN3D;`); }
+  if (akhir.length) h = /<\/body>/i.test(h) ? h.replace(/<\/body>/i, () => akhir.join('\n') + '\n</body>') : h + akhir.join('\n');
+  return { h, kurang: [...kurang] };
+};
+
+/* Halaman dibuka di bingkai terpisah tanpa akses ke bengkel ini; hasil pemeriksaan dikirim lewat pesan */
+const buka = (h, lebar, tinggi, label) => new Promise(selesai => {
+  const id = `${++putaran}`, skala = Math.min(1, (lebar < 500 ? 230 : 560) / lebar), f = document.createElement('figure'), b = document.createElement('div'), i = document.createElement('iframe'), c = document.createElement('figcaption');
+  c.textContent = label; b.className = 'bingkai'; b.style.cssText = `width:${lebar * skala}px;height:${tinggi * skala}px`; i.title = label; i.style.cssText = `width:${lebar}px;height:${tinggi}px;transform:scale(${skala})`; i.setAttribute('sandbox', 'allow-scripts allow-popups'); b.append(i); f.append(c, b); $('#layar').append(f);
+  const pasang = `<script>(()=>{const G=[];addEventListener('error',e=>G.push(e.message||''));addEventListener('load',()=>setTimeout(()=>{let r;try{${'const K=' + JSON.stringify(BAHAN.contoh).replace(/</g, '\\u003c')};r=window.periksaStudio({contoh:K})}catch(e){r={temuan:[{tingkat:'lihat',kode:'pemeriksa',pesan:'Pemeriksa gagal jalan: '+e.message,cara:'',di:[]}],foto:[]}}parent.postMessage({id:'${id}',galat:G.filter(Boolean),temuan:r.temuan.map(t=>({...t,di:(t.di||[]).map(String)})),foto:(r.foto||[]).length},'*')},1400))})()<\/script><script>${BAHAN.inti.replace(/<\/script/gi, '<\\/script')}<\/script>`;
+  const waktu = setTimeout(() => { removeEventListener('message', dengar); selesai({ temuan: [{ tingkat: 'lihat', pesan: `Halaman di ${label} tidak selesai dimuat.`, cara: 'Periksa koneksi internet, lalu coba lagi.', di: [] }], galat: [], foto: 0 }); }, 15000);
+  const dengar = e => { if (e.source !== i.contentWindow || e.data?.id !== id) return; clearTimeout(waktu); removeEventListener('message', dengar); selesai(e.data); };
+  addEventListener('message', dengar); i.srcdoc = /<head[^>]*>/i.test(h) ? h.replace(/<head[^>]*>/i, m => m + pasang) : pasang + h;
+});
+
+async function jalankan() {
+  const t = $('#kode').value; if (!t.trim()) { $('#kode').focus(); return; } $('#periksa').disabled = true; $('#periksa').textContent = 'Memeriksa…'; $('#layar').textContent = '';
+  const { h, kurang } = ramu(t); jadi = h; const [hp, laptop] = await Promise.all([buka(h, 390, 844, 'HP'), buka(h, 1280, 800, 'Laptop')]), semua = new Map();
+  for (const [tempat, r] of [['HP', hp], ['laptop', laptop]]) { for (const x of r.temuan) { const k = x.kode + x.pesan.replace(/\d+/g, ''); semua.has(k) ? semua.get(k).tempat.add(tempat) : semua.set(k, { ...x, tempat: new Set([tempat]) }); } if (r.galat.length) semua.set('galat', { tingkat: 'gagal', pesan: 'Ada galat JavaScript.', cara: 'Perbaiki sampai tidak ada galat.', di: [...new Set(r.galat)].slice(0, 3), tempat: new Set([tempat]) }); }
+  if (hp.foto || laptop.foto) semua.set('foto', { tingkat: 'lihat', pesan: `${Math.max(hp.foto, laptop.foto)} teks berada di atas foto.`, cara: 'Lihat tampilannya di atas. Kalau ada yang sulit dibaca, gelapkan foto di belakang teks.', di: [], tempat: new Set(['HP', 'laptop']) });
+  const urut = [...semua.values()].sort((a, b) => (a.tingkat === 'lihat') - (b.tingkat === 'lihat')), wajib = urut.filter(x => x.tingkat === 'gagal').length;
+  $('#putusan').textContent = wajib ? `${wajib} hal wajib diperbaiki` : 'Lolos semua aturan wajib'; $('#putusan').className = wajib ? 'gagal' : 'lolos'; $('#temuan').textContent = ''; $('#foto-perlu').textContent = '';
+  if (kurang.length) { const p = document.createElement('p'); p.textContent = `Foto ini dipakai halaman tetapi belum dimasukkan: ${kurang.join(', ')}. Pilih fotonya di langkah 1, nama berkas harus sama.`; $('#foto-perlu').append(p); }
+  for (const x of urut) { const li = document.createElement('li'), b = document.createElement('b'), s = document.createElement('small'), d = document.createElement('small'); li.className = x.tingkat === 'gagal' ? 'wajib' : 'lihat'; b.textContent = `${x.pesan} (${[...x.tempat].join(' dan ')})`; s.textContent = x.cara; d.textContent = x.di?.length ? 'Di: ' + x.di.slice(0, 4).join(' | ') : ''; li.append(b, s, d); $('#temuan').append(li); }
+  laporan = wajib || urut.length ? `Halaman yang kamu buat sudah diperiksa di lebar 390px dan 1280px. Perbaiki semua yang WAJIB, pertahankan bagian lain, lalu kirim ulang berkas HTML utuh tanpa dipotong.\n\n${urut.map((x, i) => `${i + 1}. ${x.tingkat === 'gagal' ? 'WAJIB' : 'LIHAT'} (${[...x.tempat].join(', ')}): ${x.pesan} ${x.cara}${x.di?.length ? `\n   Di: ${x.di.slice(0, 4).join(' | ')}` : ''}`).join('\n')}` : 'Halaman lolos semua pemeriksaan.';
+  $('#hasil').hidden = false; $('#periksa').disabled = false; $('#periksa').textContent = 'Periksa halaman'; document.documentElement.dataset.selesai = wajib; $('#hasil').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+$('#salin').onclick = async e => { try { await navigator.clipboard.writeText(laporan); } catch { const a = document.createElement('textarea'); a.value = laporan; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); } e.target.textContent = 'Tersalin, tempel ke chat AI'; setTimeout(() => e.target.textContent = 'Salin laporan untuk AI', 2600); };
+$('#unduh').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([jadi], { type: 'text/html' })); a.download = nama.replace(/\.html?$/i, '') + '-jadi.html'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5e3); };
+</script>
+</body>
+</html>

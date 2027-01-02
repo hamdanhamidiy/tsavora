@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roda Plered, studio keramik di Purwakarta</title>
+<meta name="description" content="Studio keramik di Plered, Purwakarta. Peralatan makan dan vas dari tanah setempat, dibakar sekali dalam empat puluh hari.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200..600&display=swap">
+<link rel="stylesheet" href="../studio.css">
+<script src="../studio.js" defer></script>
+<!-- KERANGKA EDITORIAL: portofolio, seniman, fotografer, arsitek, fashion, galeri, furnitur.
+     Momen khas: karya berdiri melingkar dan berputar mengikuti gulir; di pembuka, foto karya tertinggal di jejak kursor.
+     Ganti: 6 sampai 8 foto karya sendiri, kalimat, daftar karya, alamat. Tanpa tombol berisi: semua ajakan berupa tautan. -->
+<style>
+:root{
+ --bg:#c5c8c7;--ink:#171918;--redup:#434948;--garis:rgb(23 25 24/.32);--muka:#b6bab9;--aksen:#171918;--aksen-teks:#fff;
+ --huruf-judul:"Hanken Grotesk",sans-serif;--huruf-teks:"Hanken Grotesk",sans-serif;--tebal-judul:250;--rapat:-.055em;--tinggi-judul:.98;--r:0px;--h2:clamp(2.3rem,1.3rem + 3.9vw,5rem)}
+.nav .merek{font-weight:450}.nav .tautan{font-weight:450}
+.awal{min-height:100svh;padding-top:96px;padding-bottom:clamp(20px,3.5vh,40px);display:grid;align-content:space-between;overflow:clip;isolation:isolate}
+.awal h1{font-size:clamp(3.5rem,.5rem + 9.2vw,11.4rem);line-height:.9;font-weight:200;letter-spacing:-.07em}.awal h1>span{display:block}.awal h1 .geser{padding-left:1.1em}
+.awal .benda{position:absolute;right:calc(var(--gut) - 1vw);bottom:0;width:min(47vw,800px);translate:0 7%;z-index:-1}
+.awal p{max-width:30ch;font-size:1.15rem}
+/* Cincin karya */
+.putaran{background:#101211;color:#f1f3f2;--ink:#f1f3f2}.putaran .tempel{display:grid}.putaran .tempel>*{grid-area:1/1}.putaran .cincin{--ar:4/5;--w:clamp(170px,21vw,360px);--r3:clamp(270px,38vw,660px);--dongak:-5deg;translate:0 9svh}.putaran .cincin img{filter:brightness(.92)}
+.putaran h2{place-self:start center;text-align:center;padding-top:clamp(84px,11svh,130px);z-index:2;pointer-events:none}html:not(.gerak) .putaran .tempel{height:100svh;overflow:clip}
+/* Katalog */
+.katalog{border-top:1px solid var(--garis)}.katalog a{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.2fr) 7rem 8rem;gap:4px 30px;align-items:baseline;padding:clamp(14px,1.5vw,22px) 0;border-bottom:1px solid var(--garis);text-decoration:none;transition:opacity .35s,padding .6s var(--out)}.katalog h3{font-size:clamp(1.7rem,1.1rem + 2.1vw,3.2rem);letter-spacing:-.05em;line-height:1}.katalog span{color:var(--redup)}.katalog span:last-child{text-align:right;color:var(--ink)}
+@media(hover:hover){.katalog:hover a:not(:hover){opacity:.34}.katalog a:hover{padding-left:3vw}}
+/* Proses */
+.proses{padding-top:0}.proses .foto{height:min(92svh,58vw);background:none}.proses .ket{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:26px var(--celah);margin-top:clamp(26px,4vw,60px)}.proses h2{grid-column:1/7}.proses .ket p:nth-of-type(1){grid-column:8/13;font-size:1.25rem;line-height:1.45}.proses .ket p:nth-of-type(2){grid-column:8/13;color:var(--redup)}
+.pasang{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--celah);align-items:end;margin-top:clamp(50px,9vw,150px)}.pasang figure:nth-child(1){grid-column:1/5}.pasang figure:nth-child(2){grid-column:6/13}.pasang figcaption{padding-top:12px;color:var(--redup)}
+.akhir{background:#101211;--ink:#f1f3f2;--redup:#a3aaa8;--garis:rgb(241 243 242/.28);color:var(--ink);display:grid;gap:clamp(60px,9vw,150px)}.akhir .surat{font:200 clamp(2.2rem,1rem + 6.4vw,8rem)/1 var(--huruf-judul);letter-spacing:-.06em;text-decoration:none;width:fit-content;max-width:100%;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .8s var(--out);padding-bottom:.08em}@media(hover:hover){.akhir .surat:hover{background-size:100% 1px}}
+.akhir .baris{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px 40px;border-top:1px solid var(--garis);padding-top:24px}.akhir address{font-style:normal;color:var(--redup)}.akhir .baris a{display:flex;align-items:center;min-height:44px;width:fit-content}
+@media(max-width:820px){
+ .awal .benda{width:112vw;right:-30vw;bottom:auto;top:calc(44svh);translate:0}.awal h1{font-size:18.5vw}.awal h1 .geser{padding-left:.5em}.awal p{font-size:1.05rem}
+ .katalog a{grid-template-columns:minmax(0,1fr) auto}.katalog h3{grid-area:1/1}.katalog span:nth-of-type(1){grid-area:2/1/auto/-1}.katalog span:nth-of-type(2){display:none}.katalog span:last-child{grid-area:1/2}
+ .proses .foto{height:120vw}.proses h2,.proses .ket p:nth-of-type(n){grid-column:1/-1}.pasang figure:nth-child(1){grid-column:1/9}.pasang figure:nth-child(2){grid-column:3/13}.akhir .baris{grid-template-columns:1fr 1fr}.akhir address{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<a class="lompati" href="#isi">Langsung ke isi</a>
+<header class="nav kabut">
+  <a class="merek" href="#awal">Roda Plered</a>
+  <nav class="menu" aria-label="Utama"><a href="#katalog">Katalog</a><a href="#proses">Proses</a><a href="#kunjungan">Kunjungan</a></nav>
+  <button class="burger" aria-label="Buka menu"></button>
+</header>
+<main id="isi">
+  <section class="bagian awal" id="awal" data-jejak="foto/botol-tanah.webp,foto/piring.webp,foto/vas-krem.webp,foto/roda-putar.webp">
+    <h1 data-a="baris"><span>Tanah Plered,</span><span class="geser">empat puluh hari</span></h1>
+    <img class="benda" src="foto/cangkir.webp" alt="Cangkir keramik krem berbintik dengan dasar cokelat madu" width="1204" height="620" fetchpriority="high">
+    <p data-a="kabur" data-d=".5">Studio keramik dua orang di Purwakarta. Satu tungku, sembilan pembakaran setahun.</p>
+  </section>
+
+  <section class="putaran" data-gulir="tempel" style="--panjang:320svh" aria-label="Karya">
+    <div class="tempel">
+      <div class="cincin" aria-hidden="true"><div><div><img src="foto/botol-tanah.webp" alt=""></div><div><img src="foto/roda-putar.webp" alt=""></div><div><img src="foto/vas-krem.webp" alt=""></div><div><img src="foto/piring.webp" alt=""></div><div><img src="foto/vas-gelap.webp" alt=""></div><div><img src="foto/botol-tanah.webp" alt="" style="object-position:80% 50%"></div><div><img src="foto/roda-putar.webp" alt="" style="object-position:20% 50%"></div><div><img src="foto/piring.webp" alt="" style="object-position:80% 50%"></div></div></div>
+      <h2>Enam puluh benda sekali bakar</h2>
+    </div>
+  </section>
+
+  <section class="bagian" id="katalog">
+    <div class="kepala"><h2 data-a="baris">Masih ada di rak</h2><p class="redup">Diperbarui setiap tungku dibuka. Yang sudah terjual tidak dibuat ulang dengan glasir yang sama.</p></div>
+    <div class="katalog">
+      <a href="#kunjungan" data-intip="foto/botol-tanah.webp"><h3>Botol abu kawah</h3><span>Tanah Plered, glasir abu sekam</span><span>24 cm</span><span>Rp680.000</span></a>
+      <a href="#kunjungan" data-intip="foto/piring.webp"><h3>Piring makan, set enam</h3><span>Tanah Plered, glasir susu</span><span>26 cm</span><span>Rp1.140.000</span></a>
+      <a href="#kunjungan" data-intip="foto/vas-krem.webp"><h3>Vas bulan</h3><span>Porselen Lodoyo, tanpa glasir</span><span>31 cm</span><span>Rp1.450.000</span></a>
+      <a href="#kunjungan" data-intip="foto/cangkir.webp"><h3>Cangkir pagi</h3><span>Tanah bintik, celup madu</span><span>9 cm</span><span>Rp165.000</span></a>
+      <a href="#kunjungan" data-intip="foto/vas-gelap.webp"><h3>Vas arang</h3><span>Tanah merah, bakar reduksi</span><span>28 cm</span><span>Rp920.000</span></a>
+    </div>
+  </section>
+
+  <section class="bagian proses" id="proses">
+    <div class="foto" data-gulir="besar"><img src="foto/roda-putar.webp" alt="Dua tangan membentuk tanah liat di atas roda putar" loading="lazy"></div>
+    <div class="ket"><h2 data-a="baris">Tanahnya diinjak dulu, baru diputar</h2><p>Tanah digali dari sawah Pak Entis pada musim kering, diinjak dua hari, lalu diperam tiga minggu sampai tidak retak saat diputar.</p><p>Tungku kayu menyala dua puluh enam jam. Kami bergantian tidur, dan pintunya baru dibuka setelah empat hari dingin sendiri.</p></div>
+    <div class="pasang"><figure data-gulir="melayang" style="--jauh:90px"><div class="foto" style="height:auto"><img src="foto/vas-krem.webp" alt="Vas bulat krem di atas balok kayu" loading="lazy"></div><figcaption>Vas bulan, sebelum dibakar</figcaption></figure><figure><div class="foto" style="height:auto"><img src="foto/vas-gelap.webp" alt="Vas abu gelap di meja studio" loading="lazy"></div><figcaption>Vas arang, pembakaran ketujuh</figcaption></figure></div>
+  </section>
+
+  <section class="bagian akhir" id="kunjungan">
+    <h2 data-a="baris" style="max-width:10em">Datang hari Sabtu, pegang barangnya langsung</h2>
+    <a class="surat" href="mailto:halo@contoh.id">halo@contoh.id</a>
+    <footer class="baris"><address>Kampung Anjun, Plered, Purwakarta. Sabtu pukul 09.00 sampai 15.00, kabari dulu sehari sebelumnya.</address><div><a href="https://wa.me/6281200000000">WhatsApp</a><a href="https://instagram.com/contoh">Instagram</a></div><div><a href="#awal">Kembali ke atas</a></div></footer>
+  </section>
+</main>
+</body>
+</html>
