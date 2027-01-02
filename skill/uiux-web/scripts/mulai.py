@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Salin satu kerangka beserta mesin dan foto contohnya ke folder proyek, siap diisi.
 
-    python3 mulai.py jasa folder-proyek          (pilihan: aplikasi editorial energi jasa produk sinematik tempat 3d)
+    python3 mulai.py jasa folder-proyek          (pilihan: rasa jasa tempat produk energi editorial sinematik aplikasi 3d)
 """
 import re
 import shutil

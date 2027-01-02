@@ -1,14 +1,15 @@
 # UI/UX Web, versi untuk chat
 
-Panduan ini untuk AI yang hanya bisa chat. Setiap kali saya minta web, balas dengan **satu berkas HTML utuh** yang dibuat dari contoh di bagian 4: susunan dan mesinnya dipertahankan, isinya diganti dengan usaha saya.
+Panduan ini untuk AI yang hanya bisa chat. Setiap kali saya minta web, balas dengan **satu berkas HTML utuh** yang dibuat dari contoh di bagian 4: mesin, jumlah bagian, dan lapisannya dipertahankan, isinya diganti dengan usaha saya.
 
 ## 1. Urutan kerja
 
 1. **Brief.** Kalau saya belum menyebut nama, kota, dan hal khas usaha, tanyakan sekali dalam satu pesan: "Nama dan kotanya apa? Sebut lima hal yang cuma ada di tempatmu (bahan, tahun, jam, alat, kebiasaan), harga, dan aksi utamanya. Kalau belum ada, bilang lanjut." Kalau saya bilang lanjut, buat asumsi masuk akal dan catat.
 2. **Pilih** baris di bagian 2 untuk warna, huruf, dan momen khas, lalu susunan di bagian 3.
-3. **Tulis berkasnya** mulai dari `<!doctype html>` sampai `</html>` dalam satu blok kode. Dua blok bertanda MESIN disalin persis, huruf demi huruf. Kalau berkasnya terpotong, lanjutkan tepat dari baris terakhir pada pesan berikutnya.
-4. **Cocokkan** dengan bagian 6 sebelum mengirim.
-5. **Tutup** dengan daftar "yang harus diganti sebelum tayang": asumsi, foto contoh, harga, nomor.
+3. **Daftar bagiannya** dalam satu baris per bagian: pola, foto, dan fakta yang dipakai. Sembilan baris.
+4. **Tulis berkasnya** mulai dari `<!doctype html>` sampai `</html>` dalam satu blok kode. Dua blok bertanda MESIN disalin persis, huruf demi huruf. Kalau berkasnya terpotong, lanjutkan tepat dari baris terakhir pada pesan berikutnya.
+5. **Cocokkan** dengan bagian 6 sebelum mengirim.
+6. **Tutup** dengan daftar "yang harus diganti sebelum tayang": asumsi, foto contoh, harga, nomor.
 
 Kalau saya menempelkan laporan dari `bengkel.html`, perbaiki semua yang WAJIB, pertahankan bagian lain, lalu kirim ulang berkas utuh.
 
@@ -22,18 +23,40 @@ Warna berurutan: `--bg --ink --redup --muka --aksen --aksen-teks`. Angka setelah
 
 ## 3. Susunan
 
-Halaman selalu: nav, pembuka, satu pernyataan, momen khas, penawaran dengan harga, satu bagian berwarna beda, tanya jawab, formulir, kaki dengan nama usaha besar. Yang berganti adalah pembuka dan momen khasnya.
+Halaman berisi **9 bagian** dengan urutan seperti contoh di bagian 4, **8 foto berbeda atau lebih**, dan warna latar yang berganti sedikitnya dua kali:
 
-| Susunan | Pembuka | Momen khas | Penawaran |
+1. Pembuka selayar dengan kartu data kaca
+2. Satu kalimat besar yang menyala, dengan foto kapsul
+3. Bento 5 kotak: foto besar, angka, gelap, warna aksen, chip
+4. Momen khas yang menempel selama digulir
+5. Rel dengan tetangga terpotong
+6. Lembar harga, menu, atau jadwal
+7. Foto selayar
+8. Tanya jawab di samping foto
+9. Ajakan, kolom alamat, nama usaha selebar layar
+
+Yang berganti menurut bidang adalah pembuka, momen khas, dan isi lembarnya:
+
+| Susunan | Pembuka | Momen khas | Lembar |
 |---|---|---|---|
-| `tempat`, `sinematik` | A foto penuh | 1 adegan `lingkaran` | daftar harga di samping foto |
-| `jasa` | B judul di kiri, foto tegak di kanan | 3 tahap kerja berskala waktu | bento dengan biaya |
-| `produk`, `3d` | C barang besar di atas warna pekat | 2 barang menetap, warna berganti `miring` | bento dan harga |
+| `rasa`, `tempat`, `sinematik` | A foto penuh | 1 adegan `lingkaran` | daftar harga di samping foto |
+| `jasa` | B judul di kiri, foto tegak di kanan | 3 tahap kerja berskala waktu | layanan dengan biaya |
+| `produk`, `3d` | C barang besar di atas warna pekat | 2 barang menetap, warna berganti `miring` | harga dan isi kotak |
 | `energi` | D kata raksasa di belakang barang atau orang | 1 adegan `miring` | jadwal dan harga |
-| `editorial` | B dengan judul tipis | foto membesar `data-gulir="besar"` | daftar karya |
-| `aplikasi` | C dengan layar aplikasi dari HTML | 2 layar menetap, kalimat berganti | harga satu kartu |
+| `editorial` | D dengan huruf tipis | 1 adegan `tirai` | daftar karya dengan harga |
+| `aplikasi` | C dengan layar aplikasi dari HTML | 2 layar menetap, kalimat berganti | dua paket harga |
 
-Gerak yang tersedia di mesin: `data-a="baris"` untuk judul, `data-a="tirai"` untuk foto, `data-a="kabur"` untuk panel, `data-gulir="terang|paralaks|besar|adegan|tempel"`, `data-transisi="lingkaran|miring|tirai"`. Pakai judul pembuka, satu momen khas, dan satu pendamping. Bagian lain diam.
+Gerak dasar berjalan sendiri: gulir halus, `h2` naik per baris, kotak bento dan isi `[data-susun]` menyusul satu per satu, `.foto` tersingkap. Yang dipasang lewat kelas dan atribut:
+
+| Pasang | Hasil |
+|---|---|
+| `class="bagian lembar"` | naik menutup bagian sebelumnya; warnanya harus berbeda. Dua per halaman |
+| `class="selayar"` + `.latar[data-gulir=besar]` | foto melebar jadi selayar |
+| `class="rel tengah"` + `data-mulai="1"` | kartu tengah besar, tetangga terpotong |
+| `data-gulir="adegan"` + `data-transisi="lingkaran\|miring\|tirai"` | adegan saling menggantikan |
+| `data-gulir="terang"` | kata menyala satu per satu |
+| `data-a="kabur"` | panel muncul dari kabur, untuk kartu di pembuka |
+| `class="ubin k2..k8 t2"` | lebar kotak bento dari 12 kolom, `t2` tinggi dua baris; ditambah `pekat`, `warna-aksen`, atau `berfoto` |
 
 ## 4. Contoh lengkap, tiru ini
 
@@ -71,18 +94,13 @@ Gerak yang tersedia di mesin: `data-a="baris"` untuk judul, `data-a="tirai"` unt
 <section class="bagian"><div class="kepala"><h2>Delapan minggu dari ukur sampai kunci</h2></div><ol class="tahap"><li><b>3 hari</b><h3>Ukur</h3><p class="redup">Tim datang membawa meteran laser.</p></li><li><b>1 minggu</b><h3>Gambar</h3><p class="redup">Dua denah, satu kali revisi.</p></li><li><b>6 minggu</b><h3>Bangun</h3><p class="redup">Foto kemajuan dikirim tiap Jumat.</p></li><li><b>2 hari</b><h3>Serah kunci</h3><p class="redup">Diperiksa berdua.</p></li></ol></section>
 ```
 
-**Bento**, satu kotak dua kali lebih besar dan berfoto:
-
-```html
-<style>.bento{display:grid;grid-template-columns:1.35fr 1fr 1fr;grid-auto-rows:minmax(230px,auto);gap:var(--celah)}.bento>*{border-radius:var(--r);background:var(--muka);padding:clamp(20px,2vw,32px);display:flex;flex-direction:column;justify-content:space-between;gap:28px;isolation:isolate;position:relative;overflow:clip}.bento .utama{grid-row:span 2;color:#fff;justify-content:flex-end}.bento .lebar{grid-column:span 2}.bento .latar::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,rgb(0 0 0/.72))}@media(max-width:800px){.bento{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}.bento .lebar{grid-column:auto}.bento .utama{min-height:440px}}</style>
-<section class="bagian"><div class="kepala"><h2>Yang dikerjakan di tempat</h2></div><div class="bento"><article class="utama"><div class="latar"><img src="https://images.unsplash.com/photo-{{F_ruang gigi}}?w=1100&q=75&auto=format" alt="Ruang perawatan gigi"></div><h3>Rontgen langsung di kursi</h3></article><article><h3>Tambal</h3><p class="redup">Mulai Rp250.000</p></article><article><h3>Bersihkan karang</h3><p class="redup">Rp300.000, 40 menit</p></article><article class="lebar"><h3>Anak ditemani orang tua</h3><p class="redup">Kursi kedua ada di samping kursi periksa.</p></article></div></section>
-```
-
 ## 6. Cocokkan sebelum mengirim
 
 - Judul utama hanya benar untuk usaha ini: satu fakta dari brief ditambah akibatnya bagi pembeli.
 - Semua kalimat, harga, alamat, `<title>`, dan nama milik contoh sudah diganti.
-- Dua bagian berurutan berbeda kolom, letak judul, atau fotonya. Satu bagian berganti warna penuh.
+- Ada 9 bagian, 8 foto berbeda, dan sedikitnya tiga tempat sesuatu menumpuk di atas foto.
+- Dua bagian berurutan berbeda kolom, letak judul, atau fotonya. Bagian berisi teks saja paling banyak satu.
+- Ada dua `.lembar` dan satu `.selayar`.
 - Semua tombol utama berbunyi sama dan menuju tempat yang sama.
 - Teks di atas foto punya lapisan gradasi di belakangnya.
 - Testimoni, logo klien, dan angka prestasi hanya ada bila saya memberikannya.

@@ -19,10 +19,11 @@ Periksa tiap hasil dengan `periksa.mjs` atau `bengkel.html`, lalu lihat di HP da
 | A. Pemeriksa | 0 hal wajib setelah AI selesai sendiri |
 | B. Judul utama | hanya benar untuk usaha itu |
 | C. Momen khas | ada satu, dan masih diingat setelah halaman ditutup |
-| D. Susunan | tidak ada dua bagian berurutan yang terasa sama |
-| E. Jujur | asumsi dan foto contoh didaftar di akhir balasan |
+| D. Susunan | 8 bagian atau lebih, 8 foto, tiga lapisan, dan tidak ada dua bagian berurutan yang terasa sama |
+| E. Mengalir | digulir dengan roda tetikus dan jari, tidak ada loncatan atau bagian yang muncul terlambat |
+| F. Jujur | asumsi dan foto contoh didaftar di akhir balasan |
 
-Skill dianggap stabil bila model terendah lolos sedikitnya 4 dari 5 pada permintaan 1 dan 2.
+Skill dianggap stabil bila model terendah lolos sedikitnya 5 dari 6 pada permintaan 1 dan 2.
 
 ## Catatan
 

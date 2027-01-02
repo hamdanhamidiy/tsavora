@@ -1,6 +1,6 @@
 # Skill uiux-web
 
-Membuat web usaha yang utuh dari satu kalimat. AI mulai dari halaman yang sudah jadi, mengisinya dengan fakta usaha, lalu memeriksanya sampai lolos.
+Membuat web usaha yang utuh dari satu kalimat. AI mulai dari halaman yang sudah jadi, mengisinya dengan fakta usaha, lalu memeriksanya sampai lolos. Halaman yang sepi, datar, atau patah saat digulir ditolak pemeriksa.
 
 | Berkas | Untuk |
 |---|---|
@@ -40,7 +40,7 @@ Lima fakta itu lebih berpengaruh daripada kata "modern", "elegan", atau "wah".
 
 ## Lihat contohnya
 
-Klik dua kali berkas mana pun di `uiux-web/assets/kerangka/`. Contoh 3D perlu server: jalankan `python3 -m http.server 8000` di `skill/uiux-web/assets`, lalu buka http://localhost:8000/contoh-3d.html.
+Klik dua kali berkas mana pun di `uiux-web/assets/kerangka/`: `rasa`, `jasa`, `tempat`, `produk`, `energi`, `editorial`, `sinematik`, `aplikasi`. Contoh 3D perlu server: jalankan `python3 -m http.server 8000` di `skill/uiux-web/assets`, lalu buka http://localhost:8000/contoh-3d.html.
 
 Foto di kerangka berasal dari Unsplash dan hanya contoh. Nama usaha, harga, dan nomornya karangan.
 
