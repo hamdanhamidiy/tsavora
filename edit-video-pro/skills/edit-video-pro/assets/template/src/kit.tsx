@@ -9,7 +9,7 @@ import './fonts';
 
 /* ---------- proyek ---------- */
 type Clip = {id: string; in: number; out: number; at?: number};
-type Seg = {fps: number; first: number; n: number; w: number; h: number; wall?: boolean; akhir?: number};
+type Seg = {fps: number; first: number; n: number; w: number; h: number; wall?: boolean; akhir?: number; wajah?: (number[] | null)[]};
 type Kata = {t: number; e?: number; w: string};
 export const VW: number = P.w, VH: number = P.h, FPS: number = P.fps;
 export const INK = P.tema.gelap, WHITE = P.tema.terang, YEL = P.tema.aksen, RED = P.tema.bahaya, GRN = P.tema.aman;
@@ -45,6 +45,8 @@ export const DULU = 0.3, LAMA = 0.72;
 export const masuk = (t: number, at: number, d = LAMA) => p(t, at - d * (DULU / LAMA), at + d * (1 - DULU / LAMA), LUNCUR);
 /** Kemajuan benda yang PERGI. Selesai di out + d. */
 export const pergi = (t: number, out: number, d = 0.34) => p(t, out, out + d, LEPAS);
+/** Tempat benda utama menurut susunan Kolase. Potongan tanpa x, y, w memakainya. */
+export const Tempat = React.createContext<{x: number; y: number; w: number; h?: number}>({x: VW / 2, y: VH * 0.55, w: VW * 0.75});
 /** ayunan kecil sesudah mendarat (derajat), supaya benda terasa punya berat */
 export const ayun = (t: number, at: number, kuat = 1.4) => { const x = t - at - 0.06; return x <= 0 ? 0 : Math.sin(x * 9) * Math.exp(-x * 5) * kuat; };
 /** Kabur searah gerak. vx, vy = kecepatan piksel per detik; sudutnya mengikuti arah. Diam = tajam dan gratis. Ia mengisi kotak w x h dari induknya; `rana` = lama rana terbuka (detik). */
@@ -91,6 +93,7 @@ export const Stage: React.FC<{cam: Cam; clip?: string; t0?: number; t?: number; 
   let cx = cam.cx, cy = cam.cy ?? FH - VH / 2 / s;
   if (plate) cx = Math.max(VW / 2 / s, Math.min(FW - VW / 2 / s, cx)); // tepi kiri-kanan footage tidak pernah masuk kanvas
   if (!g.wall && plate) { cy = Math.max(VH / 2 / s, Math.min(FH - VH / 2 / s, cy)); }
+  const muka = (g.wajah ?? [])[Math.floor((+n - 1) / Math.max(1, Math.round(g.fps / 4)))]; // dari mata sampai dagu, hanya untuk cek.mjs
   const src = `${HOST}/${seg}/${n}.jpg`, m = `${HOST}/${seg}m/${n}.webp`, sh = `${HOST}/${seg}s/${n}.webp`, lo = `${HOST}/${seg}l/${n}.jpg`;
   const box: React.CSSProperties = {position: 'absolute', left: 0, top: 0, width: FW, height: FH};
   const fg: React.CSSProperties = {...box, WebkitMaskImage: `url(${m})`, WebkitMaskSize: '100% 100%', maskImage: `url(${m})`, maskSize: '100% 100%'};
@@ -106,7 +109,8 @@ export const Stage: React.FC<{cam: Cam; clip?: string; t0?: number; t?: number; 
           <div style={{position: 'absolute', left: -40, top: FH - 95, width: FW + 80, height: 1250, background: `linear-gradient(180deg, ${hex(INK, 0)} 0px, ${hex(INK, 0.62)} 60px, ${hex(INK, 0.66)} 120px, ${hex(INK, 0.95)} 360px, ${INK} 560px)`}} />
         </> : null}
       </div> : null}
-      {behind ? <div style={{position: 'absolute', inset: 0}}>{behind}</div> : null}
+      {muka ? <div style={{...world, visibility: 'hidden'}}><div data-wajah="1" style={{position: 'absolute', left: muka[0] + muka[2] * 0.1, top: muka[1] + muka[3] * 0.34, width: muka[2] * 0.8, height: muka[3] * 0.58}} /></div> : null}
+      {behind ? <div data-belakang="1" style={{position: 'absolute', inset: 0}}>{behind}</div> : null}
       {behind || cut ? <div style={world}>
         {shadow ? <Img src={sh} style={{...box, opacity: shadow}} /> : null}
         <Img src={m} style={{...box, opacity: 0.001}} />
@@ -126,14 +130,15 @@ export const Vig: React.FC<{o?: number; b?: number}> = ({o = 0.6, b = 0.7}) => <
 type Kind = 'sans' | 'serif' | 'ital';
 const rgb = (c: string) => { const n = parseInt(c.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
 const glowOf = (c: string, k: number) => { const a = rgb(c), b = [a[0], Math.round(a[1] * 0.78), Math.round(a[2] * 0.4)]; const f = (x: number[], o: number) => `rgba(${x.join(',')},${(o * k).toFixed(3)})`; return `0 0 .05em ${f(a, 0.9)}, 0 0 .16em ${f(a, 0.62)}, 0 0 .42em ${f(b, 0.52)}, 0 0 1em ${f(b, 0.34)}`; };
-const TR = {sans: -0.058, serif: -0.022, ital: -0.022};
+/** jarak huruf (em). Lebih rapat dari ini huruf tebal saling menempel di sebagian pasangan huruf racik.py */
+const TR = {sans: -0.042, serif: -0.018, ital: -0.018};
 let ctx: CanvasRenderingContext2D | null = null;
-/** lebar teks dalam piksel, memakai huruf yang sama dengan yang digambar */
-export const lebar = (c: string, z: number, k: Kind = 'sans', w = 760) => {
+/** lebar teks dalam piksel, memakai huruf yang sama dengan yang digambar. tr = jarak huruf kalau berbeda dari bawaan. */
+export const lebar = (c: string, z: number, k: Kind = 'sans', w = 760, tr = TR[k]) => {
   if (typeof document === 'undefined') return c.length * z * 0.5;
   ctx ??= document.createElement('canvas').getContext('2d')!;
   ctx.font = `${k === 'ital' ? 'italic ' : ''}${k === 'sans' ? w : 400} ${z}px ${k === 'sans' ? 'IT' : 'IS'}`;
-  return ctx.measureText(c).width + (c.length * TR[k] + (k === 'sans' ? 0.075 * (c.split(' ').length - 1) : 0)) * z;
+  return ctx.measureText(c).width + (c.length * tr + (k === 'sans' ? 0.075 * (c.split(' ').length - 1) : 0)) * z;
 };
 export type WP = {c: string; at: number; out?: number; x: number; y: number; z: number; k?: Kind; w?: number; col?: string; glow?: boolean; al?: 'l' | 'c' | 'r'; r?: number; d?: number; style?: React.CSSProperties; order?: boolean; letter?: (i: number) => React.CSSProperties; blur?: number; od?: number; bebas?: boolean};
 /** Isi kalimat yang naik dari balik garis dasarnya, kata demi kata dari kiri (huruf = true: huruf demi huruf). Selalu utuh dan terbaca; tidak berkedip, tidak acak.
@@ -163,7 +168,7 @@ export const Tag: React.FC<TP> = ({c, at, out = 1e9, x, y, z, bg = YEL, col, al 
   const a = p(t, at - 0.07, at - 0.07 + d, LUNCUR), o = pergi(t, out, 0.26); const [q1, q2, q3] = rgb(bg), gelap = (q1 * 299 + q2 * 587 + q3 * 114) / 1000 > 150;
   return (
     <div style={{position: 'absolute', ...(al === 'l' ? {left: x} : al === 'r' ? {right: VW - x} : {left: x - 1500, width: 3000, textAlign: 'center'}), top: y - z * 0.94, transform: `rotate(${r}deg)`}}>
-      <div data-w={c} data-tag="1" data-z={z} data-bebas={bebas || o > 0.1 || a < 0.9 ? 1 : 0} style={{position: 'relative', display: 'inline-block', padding: `${z * 0.06}px ${z * 0.2}px ${z * 0.1}px ${z * 0.17}px`, fontFamily: 'IT', fontWeight: w, fontStyle: ital ? 'italic' : 'normal', fontSize: z, lineHeight: 1.04, letterSpacing: '-.055em', whiteSpace: 'pre', color: col ?? (gelap ? '#14110A' : '#fff'), clipPath: a < 1 || o > 0 ? `inset(0 ${((1 - a) * 100).toFixed(2)}% 0 ${(o * 100).toFixed(2)}% round ${z * round}px)` : undefined}}>
+      <div data-w={c} data-tag="1" data-z={z} data-bebas={bebas || o > 0.1 || a < 0.9 ? 1 : 0} style={{position: 'relative', display: 'inline-block', padding: `${z * 0.06}px ${z * 0.2}px ${z * 0.1}px ${z * 0.17}px`, fontFamily: 'IT', fontWeight: w, fontStyle: ital ? 'italic' : 'normal', fontSize: z, lineHeight: 1.04, letterSpacing: '-.04em', whiteSpace: 'pre', color: col ?? (gelap ? '#14110A' : '#fff'), clipPath: a < 1 || o > 0 ? `inset(0 ${((1 - a) * 100).toFixed(2)}% 0 ${(o * 100).toFixed(2)}% round ${z * round}px)` : undefined}}>
         <div style={{position: 'absolute', inset: 0, background: bg, borderRadius: z * round}} />
         <span style={{position: 'relative', display: 'inline-block', transform: `translateX(${((1 - a) * -0.35).toFixed(4)}em)`}}>{[...c].map((ch, i) => <span key={i} style={{display: 'inline-block'}}>{ch === ' ' ? '\u00a0' : ch}</span>)}</span>
       </div>
@@ -219,9 +224,12 @@ const periksa = (f: number) => {
       const d = (e as HTMLElement).dataset, z = +d.z! , tag = d.tag === '1'; let l = 1e9, r = -1e9, t = 1e9, b = -1e9;
       (tag ? [e] : [...e.children]).forEach((q) => { const k = q.getBoundingClientRect(); if (k.width < 0.01) return; l = Math.min(l, k.left); r = Math.max(r, k.right); t = Math.min(t, k.top); b = Math.max(b, k.bottom); });
       const ekor = /[gjpqy]/.test(d.w!); l = (l - S.left) / u; r = (r - S.left) / u; t = (t - S.top) / u; b = (b - S.top) / u;
-      return {w: d.w!, tag, l, r, t: tag ? t : t + z * 0.24, b: tag ? b : b - z * (ekor ? 0.06 : 0.24)};
+      return {w: d.w!, belakang: !!e.closest('[data-belakang]'), tag, l, r, t: tag ? t : t + z * 0.24, b: tag ? b : b - z * (ekor ? 0.06 : 0.24)};
     });
+    const muka = [...document.querySelectorAll('[data-wajah]')].filter((e) => !e.closest('[data-geser="1"]')).map((e) => { const k = e.getBoundingClientRect(); return {l: (k.left - S.left) / u, r: (k.right - S.left) / u, t: (k.top - S.top) / u, b: (k.bottom - S.top) / u}; });
+    console.log(`CEK0|${f}`);
     A.forEach((a, i) => {
+      if (!a.belakang) muka.forEach((m) => { const luas = Math.max(0, Math.min(a.r, m.r) - Math.max(a.l, m.l)) * Math.max(0, Math.min(a.b, m.b) - Math.max(a.t, m.t)) / ((m.r - m.l) * (m.b - m.t)); if (luas > 0.12) console.log(`CEK|${(f / FPS).toFixed(2)}|wajah|"${a.w}" menutup wajah x ${(luas * 100).toFixed(0)}%`); });
       if (a.l < 24 || a.r > VW - 24 || a.t < 24 || a.b > VH - 24) console.log(`CEK|${(f / FPS).toFixed(2)}|tepi|"${a.w}" x ${a.l.toFixed(0)}..${a.r.toFixed(0)} y ${a.t.toFixed(0)}..${a.b.toFixed(0)}`);
       A.slice(i + 1).forEach((b) => { const ox = Math.min(a.r, b.r) - Math.max(a.l, b.l), oy = Math.min(a.b, b.b) - Math.max(a.t, b.t); if (ox > 6 && oy > 6) console.log(`CEK|${(f / FPS).toFixed(2)}|tumpuk|"${a.w}" x "${b.w}" ${ox.toFixed(0)}x${oy.toFixed(0)}px`); });
     });

@@ -34,6 +34,7 @@ r={'sumber':nama,'hue':hue,'warna_dari':'footage' if hue in W else 'suasana','ke
  'transisi':pilih('transisi',['naik + kiri','naik + kanan + sapu sekali','buka + kiri','turun + kiri + buka sekali','sapu + naik','raster + kiri + buka sekali']),
  'pembuka':pilih('pembuka',['wajah dekat lalu kamera mundur halus','kolase penuh dengan pembicaranya di dalam','kartu foto berjatuhan lalu wajah','kata raksasa di belakang kepala','satu potongan foto besar + satu kata']),
  'susunan':pilih('susunan',['kolase utama, 2 kartu di belakang orang, 1 meja','kartu di belakang orang utama, 2 kolase','Bingkai dan KartuMiring berfoto utama, 1 kolase','kolase + potongan foto mengitari orang','meja di awal sebagai peta cerita, lalu kolase per gagasan','kolase utama, 1 adegan penjelas (./ilustrasi), foto di samping kepala','2 adegan penjelas (./ilustrasi), 1 kolase, 1 FotoPenuh']),
+ 'kolase':(lambda awal:[awal]+R.sample([x for x in ['poster','sudut','belah','tumpuk'] if x!=awal],3)+['penuh'])(R.choice([x for x in ['poster','sudut','belah','tumpuk'] if x not in [(y.get('kolase') or [None])[0] for y in H[-2:]]])),
  'penutup':pilih('penutup',['potongan foto kunci + selotip','Bingkai mengecil','kartu Penutup cahaya','meja dilihat dari jauh','wajah pembicara jadi kolase']),
  'tema':{'gelap':hx(hue,.32,.065),'terang':'#FFF9F2','aksen':aksen,'bahaya':utama,'aman':'#3DBE7B'}}
 print(json.dumps(r,indent=1,ensure_ascii=False));print('dihindari dari riwayat:',[(x['sumber'],x['kertas'],x['bentuk']) for x in H] or 'belum ada riwayat')

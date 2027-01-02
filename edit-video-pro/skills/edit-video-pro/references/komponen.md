@@ -84,7 +84,7 @@ Semua komponen bawaan sudah memakainya. Pakai juga saat menulis adegan sendiri, 
 | `Gambar` | `src a b kotak?=[x, y, w, h]`; simpan file di `media/gambar/` |
 | `Penutup` | `a miring? tebal sub? warna?` |
 
-Kata, selotip, raster, panggung, kolase, meja, kerumunan, grafik: `./modern`, lihat `gaya-modern.md`. Tangga, timbangan, penggaris, panel foto, foto penuh, tulisan tangan, bingkai panah: `./ilustrasi`, lihat `patokan.md`.
+Kata, selotip, raster, panggung, kolase, meja, kerumunan, grafik: `./modern`, lihat `gaya-modern.md`. Tangga, timbangan, penggaris, panel foto, foto penuh, tulisan tangan, bingkai panah: `./ilustrasi`, lihat `patokan.md`. `Peta` di `./peta`, `Jam` dan `Seharian` di `./jam`.
 
 ## Menulis adegan baru
 

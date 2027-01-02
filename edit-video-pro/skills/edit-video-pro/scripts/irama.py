@@ -33,9 +33,9 @@ print(f'diam terlama   : {m/fps:.2f} dtk'+(f' sampai {akhir/fps:.2f}' if m else 
 L=len(d)/fps;q=sorted([0,L]+[x/fps for x in keras]+[x/fps for h in halus for x in h]);jeda,di=max((b-a,a) for a,b in zip(q,q[1:]))
 print(f'perubahan besar : tiap {L/max(1,n):.1f} dtk; terlama tanpa perubahan {jeda:.1f} dtk mulai {di:.1f}')
 if not EST:
-    ok=L/max(1,n)<=3.2 and jeda<=7 and m/fps<=.8
-    print('SESUAI PATOKAN' if ok else 'BELUM SESUAI PATOKAN: '+'; '.join(x for x,y in((f'perubahan terlalu jarang (patokan tiap 1,3-2,2 dtk)',L/max(1,n)>3.2),(f'terlalu lama tanpa perubahan mulai {di:.1f} dtk',jeda>7),(f'gambar diam sampai {akhir/fps:.2f} dtk, beri gerak kecil',m/fps>.8)) if y));sys.exit()
+    ok=L/max(1,n)<=2.5 and jeda<=4.5 and m/fps<=.8
+    print('SESUAI PATOKAN' if ok else 'BELUM SESUAI PATOKAN: '+'; '.join(x for x,y in((f'perubahan terlalu jarang (patokan tiap 1,3-2,2 dtk)',L/max(1,n)>2.5),(f'{jeda:.1f} dtk tanpa perubahan besar mulai {di:.1f} (paling lama 4)',jeda>4.5),(f'gambar diam sampai {akhir/fps:.2f} dtk, beri gerak kecil',m/fps>.8)) if y));sys.exit(not ok)
 if keras:
     os.makedirs('out',exist_ok=True);p=[q for s in keras[:8] for q in (s-2,s-1,s,s+1)];sp.run(['ffmpeg','-v','error','-y','-i',f,'-vf','select='+"'"+'+'.join(f'eq(n,{max(0,q)})' for q in p)+"'"+f',scale=200:-2,tile=4x{len(keras[:8])}','-frames:v','1','out/mulus.jpg'],check=True);print('lihat out/mulus.jpg: tiap baris = 2 frame sebelum, 2 frame sesudah')
 ok=len(keras)<=max(1,n*.3) and m/fps<.5
-print('MULUS' if ok else 'BELUM MULUS: sambungkan potongan keras dengan estafet (references/transisi-mulus.md), beri gerak kecil di bagian diam. Potongan antarkalimat pada orang yang sama boleh dibiarkan.')
+print('MULUS' if ok else 'BELUM MULUS: sambungkan potongan keras dengan estafet (references/transisi-mulus.md), beri gerak kecil di bagian diam. Potongan antarkalimat pada orang yang sama boleh dibiarkan.');sys.exit(not ok)

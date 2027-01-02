@@ -26,6 +26,18 @@ Tiap foto menjawab satu kalimat. Lima cara menampilkannya, urut dari yang paling
 4. **Foto penuh** (`FotoPenuh`): 1-3 dtk, boleh berwarna asli atau satu warna (`duoton`). Penutup atau puncak.
 5. **Meja** (`Meja`): sekali per video, untuk "banyak urusan".
 
+**Susunan kolase selalu berganti** (`<Kolase susunan="...">`). Urutannya sudah diacak `racik.py` (`kolase`); jangan memakai susunan yang sama dua kali berurutan, dan jangan membiarkan sepertiga bawah layar kosong.
+
+| `susunan` | Yang terlihat | Cocok untuk |
+|---|---|---|
+| `poster` | bidang miring di tengah, judul di dalamnya, benda menindih tepinya | satu kata kunci 3-9 huruf |
+| `sudut` | bidang keluar dari pojok, benda di atasnya, judul besar di atas kertas kosong | berangkat, pindah, arah |
+| `belah` | separuh layar berwarna bertepi sobek, benda di garis batasnya | dua keadaan, perbandingan, menunggu |
+| `tumpuk` | tiga lembar kertas bertumpuk, judul di bawahnya | akibat, kesimpulan, benda tinggi |
+| `penuh` | seluruh layar berwarna, judul raksasa berulang di belakang benda | puncak, paling banyak sekali per video |
+
+`Potongan` di dalam `tengah` tidak perlu `x`, `y`, `w`: ia duduk di tempat benda utama susunannya dan ukurannya menyesuaikan. Kanvas mendatar (16:9) punya tata letak sendiri, kodenya sama.
+
 Benda berwarna asli di atas kertas hanya untuk hal yang diinginkan (piala emas); sisanya hitam putih, supaya yang satu itu menonjol. Cara mencari dan memotong: `foto-asli.md`.
 
 ## Adegan penjelas (`./ilustrasi`)
@@ -40,6 +52,10 @@ Minimal satu per video, dipilih dari kalimat yang menerangkan hubungan antarhal,
 - `<Menulis tangan="tangan.webp" ujung={[0.05, 0.08]} garis={[{titik: [[x, y], ...], at, d?}, ...]}>` tangan menulis di atas `FotoPenuh` papan tulis. `ujung` = letak kapur di fotonya, 0..1.
 - `<PitaPanah at out>` bingkai panah berjalan di kiri dan kanan pembicara. Teks minimal 170 px dari tepi.
 - `<Nomor n at y>` bulatan 1, 2, 3 untuk daftar. `<Foto src w>` foto untuk ditaruh di dalam adegan. `<Toga>` contoh benda dari kode.
+
+- `<Peta a b rute={[{lon, lat, at, n: 'Jakarta', atas?: 'berangkat dari', foto?}, ...]} sorot?={['Indonesia']}>` (`./peta`) peta dunia asli. Kamera mengikuti garis perjalanan dari satu tempat ke tempat berikutnya, pin jatuh tepat di `at`. Untuk perjalanan, asal-usul, merantau, sejarah tempat. Koordinat harus benar: cari dulu, jangan ditebak. 2-5 tempat, jarak antar-`at` minimal 1,2 dtk.
+- `<Seharian a b isi={[{at, jam: '05.00', foto?, atas?, c?}, ...]}>` (`./jam`) jam dinding yang terus berputar ke jam yang disebut, warna langit ikut berubah, fotonya bergeser seperti album. Untuk jadwal, rutinitas, kerja dari pagi sampai malam. Hanya jam yang diucapkan. `<Jam jam x y w>` untuk jamnya saja, mis. di samping kepala.
+- Teka-teki: `<Potongan ... ungkap={detik}>` tampil sebagai siluet gelap, lalu menjadi fotonya di detik jawabannya disebut.
 
 Benda contoh (toga) jangan dipakai di topik lain. Ganti dengan foto potongan atau SVG kecil yang mewakili isi video itu. Tidak ada adegan yang pas? Tulis baru dengan cara yang sama.
 
@@ -92,4 +108,4 @@ Penutup keempatnya: judul 2-4 kata + satu foto kunci + label nama acara + nama t
 
 ## Periksa
 
-`python3 $S/scripts/irama.py` harus `SESUAI PATOKAN` (keempat video patokan lolos). Lalu bandingkan `out/qc.jpg` dengan tabel di atas: ada foto di samping kepala? ada kolase yang bendanya bertambah? ada satu adegan penjelas? teks memakai tiga suara huruf? hanya dua warna? Kalau ada jawaban tidak, perbaiki dulu.
+`python3 $S/scripts/irama.py` harus `SESUAI PATOKAN` (perubahan besar rata-rata di bawah 2,5 dtk, terlama 4,5 dtk termasuk toleransi alat ukur). `python3 $S/scripts/halus.py` harus `HALUS`: tidak ada layar kosong sesudah transisi, tidak ada kedipan, tidak ada benda atau label yang muncul atau lenyap dalam satu frame. Lihat buktinya di `out/halus.jpg`. Lalu bandingkan `out/qc.jpg` dengan tabel di atas: ada foto di samping kepala? ada kolase yang bendanya bertambah? ada satu adegan penjelas? teks memakai tiga suara huruf? hanya dua warna? Kalau ada jawaban tidak, perbaiki dulu.

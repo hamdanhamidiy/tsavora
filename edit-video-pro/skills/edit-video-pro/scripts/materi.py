@@ -21,6 +21,16 @@ isi=lambda k:bersih(k['w']) not in ISI
 f=P.get('src');a=np.frombuffer(sp.run(['ffmpeg','-v','error','-i',f,'-vn','-af','highpass=f=90','-ac','1','-ar','16000','-f','s16le','-'],capture_output=True,check=True).stdout,'<i2').astype('f4')/32768
 n=len(a)//160;E=np.sqrt((a[:n*160].reshape(n,160)**2).mean(1)+1e-9);E=np.convolve(E,np.ones(3)/3,'same');DB=20*np.log10(E);KERAS=np.percentile(DB,85);DASAR=np.percentile(DB,5);SEPI=min(KERAS-14,max(DASAR+6,KERAS-26))   # di bawah SEPI = tidak ada suara
 db=lambda t:DB[min(n-1,max(0,int(t*100)))];L=n/100
+def bisu():
+    """bagian yang bersuara sekeras ucapan tetapi tidak ada kata di words.json. Tanpa ini ucapan yang luput dari transkrip hilang diam-diam."""
+    K=DB>KERAS-10
+    for k in W:K[max(0,int((k['t']-.12)*100)):int((min(k['e'],k['t']+1.1)+.15)*100)]=False
+    for b in P.get('bukan_ucapan',[])+[[b['in'],b['out']] for b in P.get('buang',[])]:K[int(b[0]*100):int(b[1]*100)]=False
+    R=[]
+    for i in np.flatnonzero(K):
+        if R and i-R[-1][1]<=35:R[-1][1]=i;R[-1][2]+=1
+        else:R.append([i,i,1])
+    return [(i/100,j/100) for i,j,m in R if m>=45]
 def sepi(x,lo,hi):
     """titik paling sepi di antara lo dan hi, sedekat mungkin dengan x"""
     i,j=int(max(0,lo)*100),int(min(L-.01,max(lo,hi))*100)
@@ -53,6 +63,7 @@ if '--susun' in sys.argv:
     for s,e in K:
         t=[s]+[c for c in cut if s+.25<c<e-.25]+[e];C+=[(x,y) for x,y in zip(t,t[1:])]
     nm=lambda i:chr(97+i%26)+(str(i//26) if i>=26 else '');KA=[c for c in P.get('clips',[]) if c.get('kait')];P['clips']=KA+[{'id':nm(i),'in':round(x,3),'out':round(y,3)} for i,(x,y) in enumerate(C)]
+    for x,y in bisu():print(f'  HATI-HATI: {x:.2f}-{y:.2f} bersuara tetapi tidak ada teksnya, jadi tidak ikut tersusun')
     json.dump(P,open('project.json','w'),ensure_ascii=False,indent=1);print(f'{len(C)} klip, {sum(y-x for x,y in C):.1f} dtk dari {L:.1f} dtk mentah -> project.json. Baca naskahnya, isi "buang" kalau ada yang memang perlu dibuang, lalu --susun lagi.')
     os.execv(sys.executable,[sys.executable,__file__])
 S=[c for c in CL if c.get('suara',True)]
@@ -72,6 +83,8 @@ if '--dengar' in sys.argv:
         print(f"  {t:6.2f}  \"{k['w']}\""+('  <- di tepi potongan, geser in/out' if tepi else ''))
     print('TERDENGAR JELAS' if r>=.85 and len(ekor)<=2 else 'PERIKSA: dengarkan detik di atas. Kata di tepi = potongan terlalu ketat; kata di tengah = efek suara menutupi, atau ejaan words.json keliru');sys.exit()
 salah=[];baca=[];w=lambda k:f"{k['w']}@{k['t']:.2f}"
+# 0. ucapan yang luput dari transkrip: semua pemeriksaan lain hanya melihat kata yang tertulis
+for x,y in bisu():salah.append(f"{x:.2f}-{y:.2f} bersuara tetapi tidak ada teksnya di words.json. Dengarkan: kalau ucapan, tambahkan katanya; kalau tawa, musik, atau bising, catat \"bukan_ucapan\": [[{x:.2f}, {y:.2f}]] di project.json")
 # 1. kata terpotong di tepi
 for i,c in enumerate(S):
     for tepi,x in(('awal',c['in']),('akhir',c['out'])):

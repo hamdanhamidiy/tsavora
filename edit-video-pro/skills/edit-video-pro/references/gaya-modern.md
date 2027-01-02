@@ -43,7 +43,7 @@ Sudah menjadi nilai bawaan komponen. Kalau menulis gerak sendiri, pakai `masuk`,
 - `<Timbul c at out x y z balik>` huruf naik berurutan, tebal seperti dicetak, gradasi aksen ke putih. Satu kata, maksimal sekali tiap 4 dtk.
 - `<Rentang dari="20" ke="25" at ke_at y>` angka bergulir seperti meteran. `<Definisi judul isi at y>` judul serif + penjelasan kata demi kata. `<Nama nama jabatan at>` sekali di awal. `<PilKecil>`, `<Selotip c at x y r bg>`.
 
-**Coretan** `<Coret j at out x y s h r col tebal>`; `j`: `lingkar` `oval` (melingkari benda), `ombak` `garis` (bawah kata), `panah`, `percik`, `gelembung`, `silang`. Maksimal tiga per layar.
+**Coretan** `<Coret j at out x y s h r col tebal>`; `j`: `lingkar` `oval` (melingkari benda), `ombak` `garis` (bawah kata), `panah`, `percik`, `gelembung`, `silang`, `hati`. Goresannya seperti spidol, `tebal` bawaan 11; jangan di bawah 8. Maksimal tiga per layar.
 
 **Transisi**: pakai `Rangkai` (`patokan.md`, Sambungan). Bumbu:
 - `<Blok at seed?>` glitch, hanya kalau diminta. Taruh di akhir `Kanvas`, ganti `seed` tiap pemakaian.
@@ -52,7 +52,7 @@ Sudah menjadi nilai bawaan komponen. Kalau menulis gerak sendiri, pakai `masuk`,
 **Latar dan adegan**
 - `<Panggung a warna? bola? hias? seed?>` latar grafis penuh, atau `behind={<Panggung .../>}` di `Bicara` untuk mengganti latar orangnya.
 - `<Bola x y r>` bola titik berputar, petanya khayalan. `<LatarMeja warna?>` meja gelap bercahaya jendela.
-- `<Kolase a b judul={{c, at}} atas label={[{c, at, x?, y?}]} orang={{cam, clip, t0}} gambar?>` memakai potongan orang dari footage sendiri, tidak butuh foto. Judul 3-8 huruf. Pastikan `label` jatuh di dada, bukan wajah.
+- `<Kolase a b susunan="poster|sudut|belah|tumpuk|penuh" judul={{c, at}} atas label={[{c, at, x?, y?}]} tengah={<Potongan src at />} orang={{cam, clip, t0}} gambar?>` `orang` memakai potongan dari footage sendiri, tidak butuh foto. Judul 3-9 huruf, ukurannya menyesuaikan dan warnanya selalu kontras dengan alasnya. `label` tanpa `x y` duduk di tempat yang benar menurut susunannya; kalau diatur sendiri, di dada, bukan wajah.
 - `<Bingkai a b isi={...}>` + teks. `isi` boleh `Kerumunan`, `Stage`, atau `<Img>`.
 - `<Kerumunan a b warna? langit?>` satu orang berbeda di antara banyak orang. `<Grafik data at lilin? y h>` sebagai `behind` atau isi.
 - `<KartuMiring a b isi={[{judul, sub?, at, foto?, warna?}]}>` 2-5 kartu. `<Meja a b sebar judul isi benda={[{j: 'polaroid'|'folder'|'catatan'|'pesan', teks?, sub?, foto?}]}>` 4-10 benda.

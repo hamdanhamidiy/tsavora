@@ -26,13 +26,36 @@ def dinding(f,al):
     lo=cv2.resize(f,q4,interpolation=cv2.INTER_AREA).astype(np.float32);b=cv2.bilateralFilter(lo,21,12,9);b=cv2.bilateralFilter(b,21,10,9)
     d=cv2.resize(b-lo,(FW,FH),interpolation=cv2.INTER_CUBIC);a=cv2.resize(cv2.dilate(cv2.resize(al,q4,interpolation=cv2.INTER_AREA),el(2)),(FW,FH)).astype(np.float32)/255
     d*=(1-a)[...,None];d+=np.random.default_rng(1).random(d.shape,dtype=np.float32);return np.clip(f+d,0,255).astype(np.uint8)
+def kotak_wajah(d,n):
+    """perkiraan kotak wajah [x,y,w,h] tiap 0,25 dtk dari masker orang: puncak kepala sampai leher. Dipakai cek.mjs untuk menolak teks yang menutup wajah."""
+    R=[]
+    for i in range(1,n+1,max(1,round(fps/4))):
+        m=cv2.imread(f'{d}/{i:04d}.webp',-1);R.append(None)
+        if m is None:continue
+        z=8;a=(cv2.resize(m[...,3],(FW//z,FH//z),interpolation=cv2.INTER_AREA)>128).astype('u1');k,L,T,_=cv2.connectedComponentsWithStats(a)
+        if k<2:continue
+        a=L==1+int(T[1:,4].argmax());y0=int(np.flatnonzero(a.any(1))[0]);x=int(np.median(np.flatnonzero(a[y0])));B=[]
+        for y in range(y0,a.shape[0]):   # ruas yang memuat puncak kepala, diikuti ke bawah
+            u=np.flatnonzero(np.diff(np.r_[0,a[y].astype('i1'),0]));r=next(((p,q) for p,q in zip(u[::2],u[1::2]) if p<=x<q),None)
+            if r is None:break
+            B.append(r);x=(r[0]+r[1])//2
+        l=np.array([q-p for p,q in B],'f4')
+        if len(l)<8:continue
+        # lebar naik sampai pelipis, menyempit di leher, melebar di bahu
+        atas=next((j for j in range(4,len(l)) if l[j]>=l[:j+1].max() and l[j:j+4].max()<=l[j]*1.03 and j>=.3*l[j]),None)
+        if atas is None:continue
+        ujung=min(len(l),atas+int(1.5*l[atas]));leher=atas+int(l[atas:ujung].argmin()) if ujung>atas+2 else atas;t=min(max(leher,int(.9*l[atas])),int(1.45*l[atas]),len(l)-1);p,q=B[atas];R[-1]=[int(v)*z for v in(p,y0,q-p,t)]
+    ada=[r for r in R if r];tengah=lambda i:[int(np.median([R[j][c] for j in range(max(0,i-2),min(len(R),i+3)) if R[j]])) for c in range(4)]   # satu frame meleset tidak ikut
+    return [tengah(i) if any(R[max(0,i-2):i+3]) else None for i in range(len(R))] if ada else []
 S='media/segs.json';segs=json.load(open(S)) if os.path.exists(S) else {}
 so=ort.SessionOptions();so.intra_op_num_threads=max(1,(os.cpu_count() or 2)-1);contoh='--contoh' in sys.argv;pilih=[x for x in sys.argv[1:] if not x.startswith('--')];lembar=[]
 for c in CL+P.get('extra',[]):
     s=c['id'];a=max(0,int(c['in']*fps)-2);b=int(c['out']*fps)+3
     if c.get('gambar') is False or (pilih and s not in pilih):continue
     kunci={'first':a,'n':b-a+1,'grade':G,'wall':wall,'src':P['src']}
-    if not contoh and segs.get(s,{}).get('kunci')==kunci:print(s,'sudah');continue
+    if not contoh and segs.get(s,{}).get('kunci')==kunci:
+        if 'wajah' not in segs[s]:segs[s]['wajah']=kotak_wajah(f'media/{s}m',segs[s]['n']);json.dump(segs,open(S,'w'),indent=1)   # proyek lama
+        print(s,'sudah');continue
     base='out/_c' if contoh else 'media/'+s
     if contoh:a=b=(a+b)//2
     D={k:base+k for k in ('','m','s','l')}
@@ -65,5 +88,5 @@ for c in CL+P.get('extra',[]):
     # kamera sumber sudah pindah sebelum potongan habis: tahan gambar di frame terakhir sebelum pindah (suara tetap)
     kc=[cv2.resize(cv2.imread(f"{D['l']}/{q:04d}.jpg",0),(96,54)).astype('f4') for q in range(max(1,n-7),n+1)];pd=[q for q in range(1,len(kc)) if np.abs(kc[q]-kc[q-1]).mean()>12];akhir={'akhir':n-len(kc)+pd[0]} if pd else {}
     if pd:print(s,'kamera sumber pindah di ujung klip: gambar ditahan di frame',akhir['akhir'],flush=True)
-    kunci['n']=b-a+1;segs=json.load(open(S)) if os.path.exists(S) else {};segs[s]={'fps':fps,'first':a,'n':n,'w':FW,'h':FH,'wall':wall,'kunci':kunci,**akhir};json.dump(segs,open(S,'w'),indent=1);print(s,'selesai',n,'frame',f'{time.time()-t0:.0f} dtk',flush=True)
+    kunci['n']=b-a+1;segs=json.load(open(S)) if os.path.exists(S) else {};segs[s]={'fps':fps,'first':a,'n':n,'w':FW,'h':FH,'wall':wall,'wajah':kotak_wajah(D['m'],n),'kunci':kunci,**akhir};json.dump(segs,open(S,'w'),indent=1);print(s,'selesai',n,'frame',f'{time.time()-t0:.0f} dtk',flush=True)
 if contoh:cv2.imwrite('out/contoh_footage.jpg',np.vstack(lembar));print('out/contoh_footage.jpg: asli | hasil | masker orang di atas hijau')

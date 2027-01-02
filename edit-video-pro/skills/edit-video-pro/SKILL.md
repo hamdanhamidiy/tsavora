@@ -22,10 +22,12 @@ Tujuan: user cukup mengirim video atau satu kalimat ide, lalu menerima video jad
 | 5 | Olah footage | `python3 $S/scripts/footage.py --contoh` (lihat hasilnya), lalu tanpa `--contoh` |
 | 6 | Tulis `src/Main.tsx` | bagian 4; `npx tsc -p .` harus bersih |
 | 7 | Suara | isi `sfx` di `project.json` (bagian 6), lalu `python3 $S/scripts/mix.py` dan `python3 $S/scripts/materi.py --dengar` |
-| 8 | Periksa **sebelum** render | `python3 $S/scripts/materi.py` tetap MATERI UTUH, `node cek.mjs` harus BERSIH, `node still.mjs 0.5 1.8 ...` lalu lihat `out/lihat.jpg` |
-| 9 | Render, gabung, QC | `node render.mjs --menit 9` (ulangi sampai `SELESAI RENDER`), `python3 $S/scripts/gabung.py`, `python3 $S/scripts/qc.py`, lihat `out/qc.jpg`, lalu `python3 $S/scripts/irama.py` harus SESUAI PATOKAN |
+| 8 | Periksa **sebelum** render | `python3 $S/scripts/materi.py` tetap MATERI UTUH, `node cek.mjs` harus BERSIH (teks bertumpuk, keluar tepi, menutup wajah), `node still.mjs 0.5 1.8 ...` lalu lihat `out/lihat.jpg` |
+| 9 | Render, gabung, QC | `node render.mjs --menit 9` (ulangi sampai `SELESAI RENDER`), `python3 $S/scripts/gabung.py`, `python3 $S/scripts/qc.py`, lihat `out/qc.jpg`, lalu `python3 $S/scripts/irama.py` harus SESUAI PATOKAN dan `python3 $S/scripts/halus.py` harus HALUS |
 
-Langkah 2-3 dan 5 dilewati kalau tidak ada footage. Langkah 8 paling menghemat waktu: render ulang jauh lebih mahal daripada gambar diam.
+Langkah 2-3 dan 5 dilewati kalau tidak ada footage. Langkah 8 paling menghemat waktu: render ulang jauh lebih mahal daripada gambar diam. Semua pemeriksa keluar dengan status gagal kalau ada masalah: **jangan lanjut ke langkah berikutnya selama masih gagal**.
+
+`siapkan.sh` juga mengecek apakah foto Pexels bisa diakses. Kalau tidak, sampaikan ke user saat itu juga, bukan di akhir.
 
 **Bertanya hanya kalau topik atau bahannya tidak diketahui**, satu kali. Gaya, warna, durasi, dan urutan diputuskan sendiri. Di awal, sebut rencananya dalam 2-3 baris lalu langsung kerjakan.
 
@@ -121,12 +123,15 @@ Pilih adegan dari **arti kalimatnya**, bukan bergiliran:
 | Berpikir berlebihan, proses, sistem | `Gir` |
 | Dulu, kenangan, sejarah | `FilmLama` |
 | Angka, langkah, foto produk | `Angka`, `Daftar`, `Gambar` di atas `Latar` |
+| Perjalanan, asal daerah, merantau | `Peta` |
+| Jadwal, rutinitas, pagi sampai malam | `Seharian`, atau `Jam` di samping kepala |
+| Teka-teki, "ternyata..." | `Potongan` dengan `ungkap` di `Kolase` |
 | Umur, jangka waktu, angka berputar | `Rentang` di atas `Bingkai` |
 | Kebanyakan orang lawan satu orang | `Kerumunan` |
 | Istilah, teori | `LatarMeja` + `Definisi` |
 | Daftar jenis atau pilihan | `KartuMiring` |
 | Banyak urusan, arsip, distraksi | `Meja` |
-| Kritik, label, sejarah | `Kolase` |
+| Kritik, label, sejarah | `Kolase`, ganti `susunan` tiap kali |
 | Tren, naik turun | `Grafik` |
 | Mimpi besar, puncak emosi | `Panggung` + `Timbul` |
 | Tahapan, hampir berhasil, ditolak | `Tangga` |
@@ -139,7 +144,7 @@ Pilih adegan dari **arti kalimatnya**, bukan bergiliran:
 | Satu benda disebut sambil lalu | `Potongan` di samping kepala (`behind`) |
 | Penutup | foto kunci di `Kolase` + `Selotip`, atau `Penutup` |
 
-`Rentang` sampai `Timbul` ada di `./modern`, `Tangga` sampai `PitaPanah` di `./ilustrasi`, `Potongan` dan `KartuFoto` di `./foto`, `Rangkai` di `./sambung`. `./mulus` (estafet penuh, tanpa potongan sama sekali) hanya kalau user memintanya: `references/transisi-mulus.md`.
+`Rentang` sampai `Timbul` ada di `./modern`, `Tangga` sampai `PitaPanah` di `./ilustrasi`, `Potongan` dan `KartuFoto` di `./foto`, `Peta` di `./peta`, `Jam` dan `Seharian` di `./jam`, `Rangkai` di `./sambung`. `./mulus` (estafet penuh, tanpa potongan sama sekali) hanya kalau user memintanya: `references/transisi-mulus.md`.
 
 Kalau tidak ada yang pas, **tulis adegan baru** dari alat di `kit.tsx`. Satu atau dua adegan khas yang dibuat khusus untuk isi videonya membuat hasil tidak terasa seperti template. **Bahan visual utama adalah foto asli yang mewakili kalimatnya**: baca `references/foto-asli.md`, buat tabel kalimat -> foto -> gerak, cari dan potong fotonya dengan `scripts/foto.py`. Pakai 10-18 foto untuk video 30-60 detik tanpa menunggu diminta. Benda 3D yang bercerita (`references/tiga-dimensi.md`) dipakai kalau user memintanya.
 
@@ -149,7 +154,7 @@ Kalau tidak ada yang pas, **tulis adegan baru** dari alat di `kit.tsx`. Satu ata
 1. **Satu hal bergerak pada satu waktu.** Saat teks masuk, kamera pelan. Saat kamera menghentak, teks diam.
 2. **Adegan berganti tiap 1,5-4 detik**, mengikuti kalimat. Jangan memotong di tengah kata.
 3. **Kontras ukuran**: kata sambung kecil (62-92), kata kunci besar (164-312). Maksimal satu kata menyala per layar.
-4. **Teks tidak pernah menutup wajah.** Atas kepala atau dada ke bawah. Cek dengan mata di `out/lihat.jpg`, pemeriksa otomatis tidak mengenali wajah.
+4. **Teks tidak pernah menutup wajah.** Atas kepala atau dada ke bawah. `cek.mjs` menolaknya dari perkiraan letak kepala; foto orang di kolase tidak dikenali, jadi tetap lihat `out/lihat.jpg`.
 5. **Pindah dunia = ada yang membawa; orang yang sama = potong.** Wajah ke grafis dan sebaliknya selalu lewat benda atau kamera (`naik`, `sapu`, `kiri`, `buka`). Potong bersih hanya antara dua gambar pembicara.
 6. **Gerak punya berat.** Berangkat halus, cepat di tengah dengan kabur searah gerak, mendarat lembut. Tidak ada benda yang meloncat, memudar masuk, berkedip, atau hilang mendadak; semua yang datang juga pergi (`out`).
 7. **Tiap gerakan besar punya bunyi**, dan suara orang selalu paling depan.
@@ -167,9 +172,10 @@ Hanya kalau user memberi file musik sendiri dan meminta dipasang: `"music": {"fi
 
 - Render disimpan per 4 detik. Kalau proses mati, jalankan perintah yang sama dan ia melanjutkan. `--menit 9` membuatnya berhenti rapi sebelum batas waktu perintah.
 - Jangan menutup balasan selagi render berjalan di latar belakang: proses biasanya ikut berhenti. Tunggu sampai selesai dulu.
-- **Revisi satu bagian:** ubah kodenya, `node render.mjs --ulang 12.4-13.1`, lalu `gabung.py`. Tidak perlu render penuh.
+- Setelah kode, foto, atau klip berubah, `node render.mjs` merender ulang semuanya dengan sendirinya: hasil lama tidak pernah dipakai diam-diam.
+- **Revisi satu bagian:** ubah kodenya, `node render.mjs --ulang 12.4-13.1`, lalu `gabung.py`. Tidak perlu render penuh. Pakai ini hanya kalau yang berubah memang hanya di detik itu.
 - **Revisi suara saja:** `mix.py` lalu `gabung.py`, tanpa render.
-- **Menggeser potongan klip** mengubah semua waktu setelahnya: render ulang dari titik itu sampai akhir.
+- **Menggeser potongan klip** mengubah semua waktu setelahnya: jalankan `node render.mjs` tanpa `--ulang`.
 - Kirim hasil dengan nama yang tetap; versi revisi menimpa file yang sama kecuali user mau membandingkan.
 
 Masalah yang sudah dikenal dan obatnya: `references/masalah.md`. Baca kalau ada yang gagal atau terlihat aneh.

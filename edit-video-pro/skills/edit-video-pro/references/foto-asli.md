@@ -16,20 +16,29 @@ Pexels gratis untuk video, termasuk komersial. Jangan menampilkan orang di foto 
 
 ```json
 {"warna": "#E8357F", "foto": [
-  {"id": "stop", "pexels": 9017588, "potong": true, "tepi": [1,1,1,0]},
+  {"id": "stop", "pexels": 9017588, "potong": true},
   {"id": "tangan", "pexels": 37459166, "potong": true, "pisah": 2, "tepi": [0,0,1,0]},
   {"id": "malam", "pexels": 8070525},
   {"id": "kertas", "pexels": 1587442, "bw": true, "remas": 7}
 ]}
 ```
 
-`potong` = buang latar, hitam putih, garis tepi `warna`. `tepi` = sisi [kiri, atas, kanan, bawah] yang bergaris; 0 untuk sisi yang memang terpotong. `pisah: 2` = dua benda jadi `<id>1`, `<id>2` supaya bisa digerakkan sendiri. `kotak: [x0,y0,x1,y1]` = ambil sebagian (0..1). `remas: 7` = gumpalan kertas `remas1..7` dari tekstur. `balik`, `kontras`, `terang`, `garis`, `file`/`url`. Sumber tercatat di `media/gambar/SUMBER.txt`. Selalu lihat hasil potongannya sebelum dipakai.
+`potong` = buang latar, hitam putih, garis tepi `warna`. Sisa latar, bayangan, dan garis tipis yang menggantung dibersihkan sendiri. Sisi yang terpotong tepi foto otomatis jadi **kertas sobek**, jadi lengan atau badan tidak lagi putus lurus di udara; `tepi: [kiri, atas, kanan, bawah]` dengan 0 = biarkan sisi itu polos karena akan menempel tepi kanvas.
+
+| Hasil di `out/foto.jpg` | Obat |
+|---|---|
+| Ada sisa benda lain yang menempel | `"buang": [[x0, y0, x1, y1], ...]` kotak yang dihapus (0..1 dari foto yang dipakai) |
+| Bagian benda ikut hilang, atau bendanya memang beberapa | `"banyak": true` |
+| Tali, kabel, atau tangkai tipis ikut hilang | `"tipis": true` |
+| Terlalu keras atau terlalu pucat | `"kontras"`: 1 wajar, 0.6 lembut, 1.4 keras; `"terang"`: -40..40 |
+
+`pisah: 2` = dua benda jadi `<id>1`, `<id>2` supaya bisa digerakkan sendiri. `kotak: [x0,y0,x1,y1]` = ambil sebagian (0..1). `remas: 7` = gumpalan kertas `remas1..7` dari tekstur. `balik`, `garis` (tebal garis tepi), `file`/`url`. Sumber tercatat di `media/gambar/SUMBER.txt`. Selalu lihat hasil potongannya sebelum dipakai.
 
 Pakai warna utama dari `racik.py` (`tema.bahaya`) sebagai `warna`, supaya garis tepinya serasi.
 
 ## Komponen (`./foto`)
 
-- `<Potongan src at x y w dari="kiri|kanan|atas|bawah|pop" r balik pukul={detik} besar pergi={[detik, dx, dy]} miring={[[detik, derajat]]}>` satu potongan. `at` = saat mendarat; ia berangkat 0,3 dtk lebih awal dari luar layar dengan kabur gerak, lalu bergoyang halus. `out` = pergi lewat sisi datangnya, atau `ke`.
+- `<Potongan src at x y w dari="kiri|kanan|atas|bawah|pop" r balik pukul={detik} besar pergi={[detik, dx, dy]} miring={[[detik, derajat]]}>` satu potongan. `at` = saat mendarat; ia berangkat 0,3 dtk lebih awal dari luar layar dengan kabur gerak, lalu bergoyang halus. `out` = pergi lewat sisi datangnya, atau `ke`. `ungkap={detik}` = siluet gelap sampai detik itu. Di dalam `Kolase`, kosongkan `x y w`.
 - `<KartuFoto src at x y w h r putar={detik} src2 redup fokus>` kartu bersudut bulat, selalu utuh. Datang dari `dari` (1 kanan, -1 kiri), pergi ke seberangnya. `putar` membalik kartu; tanpa `src2` fotonya jadi tercermin (cocok untuk "sebaliknya", "berbalik").
 - `<KertasRemas at tinggi>` gunungan kertas jatuh (gagal, sia-sia, sampah).
 - `Kolase` punya `tengah={<Potongan .../>}`: di atas blok warna, di bawah selotip. `orang` = potongan pembicaranya sendiri, jadi ia tetap tampil di dalam kolase.
@@ -37,7 +46,7 @@ Pakai warna utama dari `racik.py` (`tema.bahaya`) sebagai `warna`, supaya garis 
 
 ## Tiga susunan
 
-1. **Kolase penuh** (1-2 dtk): `atas` serif kecil, `judul` kata utama di blok warna, potongan di `tengah`, kata penutup di `Selotip`. Kepala potongan jangan menutup judul.
+1. **Kolase penuh** (1-2 dtk): `atas` serif kecil, `judul` kata utama, potongan di `tengah`, kata penutup di `label` atau `Selotip`. Lima `susunan` bergantian (`patokan.md`, Aset).
 2. **Kartu di belakang orang** (`behind` di `Bicara`): satu kartu besar + satu kecil miring berlawanan, `Coret lingkar` di belakangnya, teks di atas kartu, kata terakhir di `Selotip` warna.
 3. **Meja**: jendela foto utama, kamera mundur, 6-9 polaroid dan pesan berdatangan.
 

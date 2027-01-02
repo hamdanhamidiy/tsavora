@@ -29,7 +29,36 @@ d=model('sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12');c
 d=model('sherpa-onnx-whisper-turbo');wh=so.OfflineRecognizer.from_whisper(encoder=d+'/turbo-encoder.int8.onnx',decoder=d+'/turbo-decoder.int8.onnx',tokens=d+'/turbo-tokens.txt',language=lang,task='transcribe',num_threads=2,tail_paddings=800)
 def run(r,x):
     s=r.create_stream();s.accept_waveform(16000,x);r.decode_stream(s);return s.result
-cl=lambda s:re.sub(r'[^\w]','',s.lower());out=[]
+cl=lambda s:re.sub(r'[^\w]','',s.lower());out=[];tambalan=[]
+mirip=lambda a,b:difflib.SequenceMatcher(None,a,b,autojunk=False).ratio()
+def dengar(x,K,dalam=0):
+    """dengarkan ulang bagian berisi kata CTC K. Hasil Whisper berubah-ubah menurut jendelanya: coba tiga jendela, lalu belah dua di jeda terlebar.
+    Hasil = [kata]; kalau tidak ada yang mirip bunyi CTC, kata CTC apa adanya."""
+    B=''.join(k[0] for k in K);s,f=K[0][1],K[-1][2];H=(0,[])
+    for m,n in((.12,.3),(.25,.55),(.02,.12)):
+        T=[w for w in run(wh,x[int(max(0,s-m)*16000):int((f+n)*16000)]).text.split() if cl(w)];H=max(H,(mirip(''.join(map(cl,T)),B),T),key=lambda h:h[0])
+        if H[0]>.8:return H[1]
+    if f-s>2.5 and len(K)>=4 and dalam<2 and H[0]<.72:
+        b=max(range(1,len(K)),key=lambda n:K[n][1]-K[n-1][2]-.15*abs((K[n][1]-s)/(f-s)-.5)*(f-s));T=dengar(x,K[:b],dalam+1)+dengar(x,K[b:],dalam+1);H=max(H,(mirip(''.join(map(cl,T)),B)+.05,T),key=lambda h:h[0])
+    return H[1] if H[0]>=.5 else [k[0] for k in K]
+def lengkapi(W,K,x):
+    """Whisper kadang berhenti di tengah dan membuang sisa kalimat. Bagian yang didengar model CTC (minimal 3 kata atau 12 huruf, dan 0,8 dtk) tetapi tidak ada padanannya di Whisper didengarkan ulang lalu disisipkan."""
+    A=''.join(cl(w) for w in W);B=''.join(k[0] for k in K)
+    # huruf di antara dua padanan: kalau jumlahnya sepadan berarti hanya beda ejaan, bukan hilang
+    blok=[m for m in difflib.SequenceMatcher(None,A,B,autojunk=False).get_matching_blocks() if m.size>=3 or not m.size];pa=pb=0;lubang=[];sisip=[]
+    for m in blok:
+        if (m.b-pb)>=8 and (m.a-pa)<.5*(m.b-pb):lubang.append((pa,m.a,pb,m.b))
+        pa,pb=m.a+m.size,m.b+m.size
+    aw=np.cumsum([0]+[len(k[0]) for k in K]);bw=np.cumsum([0]+[len(cl(w)) for w in W])
+    for a0,a1,b0,b1 in lubang:
+        i=[n for n in range(len(K)) if min(aw[n+1],b1)-max(aw[n],b0)>=.6*(aw[n+1]-aw[n])]
+        if not i or (len(i)<3 and b1-b0<12) or K[i[-1]][2]-K[i[0]][1]<.8:continue
+        T=dengar(x,[K[n] for n in i]);u=[n for n in range(len(W)) if bw[n]>=a0 and bw[n+1]<=a1];p=u[0] if u else int(np.searchsorted(bw,a0,'left'))
+        if T and p and mirip(cl(T[0]),cl(W[p-1]))>.75:T=T[1:]   # jendela lebar ikut menangkap kata tetangganya
+        if T and p+len(u)<len(W) and mirip(cl(T[-1]),cl(W[p+len(u)]))>.75:T=T[:-1]
+        sisip.append((p,len(u),T));tambalan.append((t0+K[i[0]][1],t0+K[i[-1]][2],' '.join(T)))
+    for p,u,T in reversed(sisip):W[p:p+u]=T
+    return W
 for i,(p,q) in enumerate(zip(cut,cut[1:])):
     x=a[p*160:q*160];t0=p/100;r=run(ctc,x);K=[];cur='';st=la=0
     for k,t in zip(r.tokens,r.timestamps):
@@ -41,7 +70,9 @@ for i,(p,q) in enumerate(zip(cut,cut[1:])):
             cur+=k;la=t
     if cl(cur):K.append((cl(cur),st,la))
     W=run(wh,x).text.split();W=[w for w in W if cl(w)]
-    if len(W)>2.2*len(K)+3 or not K:W=[k[0] for k in K]   # Whisper mengarang saat hening: percayai CTC
+    nw,nk=sum(len(cl(w)) for w in W),sum(len(k[0]) for k in K)   # huruf, bukan kata: CTC sering menempelkan beberapa kata
+    if not K or nw>1.9*nk+12:W=dengar(x,K) if K else []   # Whisper mengarang saat hening
+    elif K:W=lengkapi(W,K,x)
     # jajarkan huruf demi huruf, lalu ambil waktu huruf pertama tiap kata
     A=''.join(cl(w) for w in W);B=''.join(k[0] for k in K);pos=[None]*(len(A)+1)
     tb=[k[1]+(k[2]-k[1])*j/max(1,len(k[0])-1) for k in K for j in range(len(k[0]))]
@@ -59,3 +90,6 @@ for i,(p,q) in enumerate(zip(cut,cut[1:])):
 for i in range(1,len(out)):
     if out[i]['t']<=out[i-1]['t']:out[i]['t']=round(out[i-1]['t']+.05,3)
 simpan(out)
+if tambalan:
+    print('\nSEMPAT HILANG, sudah ditambal. Dengarkan dan betulkan ejaannya di words.json:')
+    for s,f,t in tambalan:print(f'  {s:.2f}-{f:.2f}  {t}')
