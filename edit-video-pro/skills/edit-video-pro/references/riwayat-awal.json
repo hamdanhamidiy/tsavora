@@ -1,0 +1,46 @@
+[
+ {
+  "sumber": "patokan definisi orang besar",
+  "hue": 152,
+  "kertas": "kraft",
+  "bentuk": "kuas",
+  "huruf": "archivo playfair-display",
+  "transisi": "Raster + Dorong kiri",
+  "pembuka": "wajah + satu kata serif",
+  "susunan": "kolase utama, kartu di belakang orang, papan tulis",
+  "penutup": "potongan foto kunci + selotip"
+ },
+ {
+  "sumber": "patokan usaha dan hasil",
+  "hue": 8,
+  "kertas": "warna",
+  "bentuk": "belah",
+  "huruf": "sora lora",
+  "transisi": "Dorong kiri + Batang",
+  "pembuka": "wajah + label stabilo",
+  "susunan": "kolase + penggaris + panel tiga foto",
+  "penutup": "kartu foto + potongan foto kunci"
+ },
+ {
+  "sumber": "patokan picky",
+  "hue": 280,
+  "kertas": "titik",
+  "bentuk": "kotak",
+  "huruf": "outfit cormorant-garamond",
+  "transisi": "Raster + potong bersih",
+  "pembuka": "wajah + satu kata serif",
+  "susunan": "tangga, timbangan, foto di samping kepala",
+  "penutup": "foto penuh + kata aksen"
+ },
+ {
+  "sumber": "Klip264_Berani_Bilang_Enggak.mp4",
+  "hue": 330,
+  "kertas": "krem",
+  "bentuk": "kotak",
+  "huruf": "bawaan",
+  "transisi": "Raster + Blok",
+  "pembuka": "strobo siluet",
+  "susunan": "kolase utama, 2 kartu di belakang orang, 1 meja",
+  "penutup": "potongan foto kunci + selotip"
+ }
+]
