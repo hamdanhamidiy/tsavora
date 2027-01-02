@@ -18,20 +18,20 @@ export const Bicara: React.FC<{a: number; b: number; cam: Cam; cam2?: Partial<Ca
 type K = {judul: string; sub?: string; at: number; ok?: boolean};
 export const Kartu: React.FC<{a: number; kiri: K; kanan: K; children?: React.ReactNode}> = ({a, kiri, kanan, children}) => {
   const t = useT(), f = [spr(t, kiri.at - 0.06, 1.7, 7), spr(t, kanan.at - 0.06, 1.7, 7)], act = [p(t, kiri.at - 0.12, kiri.at + 0.2) * (1 - 0.75 * p(t, kanan.at - 0.12, kanan.at + 0.17, SOFT)), p(t, kanan.at - 0.1, kanan.at + 0.24)], k = shake(t, kiri.at + 0.1, 8);
-  const warna = (q: K) => (q.ok ? GRN : RED), cx = VW / 2, top = VH > VW ? VH * 0.34 : (VH - 640) / 2;
+  const warna = (q: K) => (q.ok ? GRN : RED), cx = VW / 2, V = VH > VW, hk = V ? 800 : 610, top = V ? VH * 0.315 : (VH - 640) / 2; // tegak: kartu lebih jangkung supaya tengah layar terisi
   return (
     <AbsoluteFill style={{background: INK, transform: `translate(${k.x}px,${k.y}px)`}}>
       <Cahaya x={mix(36, 64, act[1])} y={50} r={900} col="#1F6E63" kuat={0.95} o={1 - Math.max(act[0], act[1]) * 0.7} /><Cahaya x={34} y={50} r={900} col={warna(kiri)} kuat={0.62} o={act[0]} /><Cahaya x={66} y={50} r={900} col={warna(kanan)} kuat={0.62} o={act[1]} /><Grid />
       <div style={{position: 'absolute', inset: 0, perspective: 1700, perspectiveOrigin: '50% 48%'}}><div style={{position: 'absolute', inset: 0, transformStyle: 'preserve-3d', transform: `rotateY(${mix(-7, 7, p(t, kiri.at - 0.3, kanan.at + 0.5, SOFT))}deg) scale(${mix(0.86, 0.98, p(t, a, a + 1.5))})`}}>
         {[kiri, kanan].map((q, i) => { const c = warna(q), an = mix(180, 0, f[i]) + Math.sin(t * 1.4 + i * 2) * 3, L = p(f[i], 0.35, 0.8, LIN), dim = i === 0 ? act[1] : 0, x = cx - 458 + i * 480; const face: React.CSSProperties = {position: 'absolute', inset: 0, borderRadius: 48, backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden'}; return (
-          <div key={i} style={{position: 'absolute', left: x, top, width: 436, height: 610, transformStyle: 'preserve-3d', transform: `translateY(${-act[i] * 34 + Math.sin(t * 1.7 + i * 2) * 6}px) translateZ(${act[i] * 90}px) rotateY(${an}deg) rotateX(${mix(6, 2, f[i])}deg)`}}>
-            <div style={{position: 'absolute', left: 20, right: 20, top: 690, height: 60, borderRadius: '50%', background: 'rgba(0,0,0,.75)', filter: 'blur(26px)', transform: `rotateY(${-an}deg)`}} />
+          <div key={i} style={{position: 'absolute', left: x, top, width: 436, height: hk, transformStyle: 'preserve-3d', transform: `translateY(${-act[i] * 34 + Math.sin(t * 1.7 + i * 2) * 6}px) translateZ(${act[i] * 90}px) rotateY(${an}deg) rotateX(${mix(6, 2, f[i])}deg)`}}>
+            <div style={{position: 'absolute', left: 20, right: 20, top: hk + 80, height: 60, borderRadius: '50%', background: 'rgba(0,0,0,.75)', filter: 'blur(26px)', transform: `rotateY(${-an}deg)`}} />
             <div style={{...face, transform: 'rotateY(180deg)', background: 'linear-gradient(160deg, rgba(160,190,190,.20), rgba(24,40,44,.42) 60%, rgba(120,150,150,.14))', boxShadow: 'inset 0 0 0 2px rgba(220,240,236,.20)', display: 'grid', placeItems: 'center', fontFamily: 'IS', fontStyle: 'italic', fontSize: 230, color: 'rgba(224,240,236,.20)'}}>?</div>
             <div style={{...face, background: 'linear-gradient(165deg,#FFFDF6 0%,#EFE9DA 62%,#D9D1BD 100%)', boxShadow: `0 0 ${90 * act[i]}px ${hex(c, 0.6 * act[i])}, inset 0 0 0 ${5 * act[i]}px ${c}`, color: '#15130E', textAlign: 'center', filter: dim ? `brightness(${1 - dim * 0.42})` : undefined}}>
-              <div style={{position: 'absolute', left: 133, top: 84, width: 170, height: 170, borderRadius: 85, background: c, transform: `scale(${spr(L, 0.1, 1.4, 5)})`, display: 'grid', placeItems: 'center', boxShadow: `0 18px 40px ${hex(c, 0.4)}`}}>
+              <div style={{position: 'absolute', left: 133, top: V ? 140 : 84, width: 170, height: 170, borderRadius: 85, background: c, transform: `scale(${spr(L, 0.1, 1.4, 5) * (V ? 1.25 : 1)})`, display: 'grid', placeItems: 'center', boxShadow: `0 18px 40px ${hex(c, 0.4)}`}}>
                 <svg width="92" height="92" viewBox="0 0 92 92" fill="none" stroke="#fff" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round">{q.ok ? <path d="M12 48 L36 72 L80 20" strokeDasharray="100" strokeDashoffset={100 * (1 - p(L, 0.4, 1))} /> : <><path d="M18 18 L74 74" strokeDasharray="80" strokeDashoffset={80 * (1 - p(L, 0.3, 0.7))} /><path d="M74 18 L18 74" strokeDasharray="80" strokeDashoffset={80 * (1 - p(L, 0.55, 1))} /></>}</svg></div>
-              <div style={{position: 'absolute', left: 16, right: 16, top: 312, fontFamily: 'IT', fontWeight: 800, fontSize: Math.min(84, 760 / q.judul.length), lineHeight: 1.1, letterSpacing: '-.06em'}}>{q.judul}</div>
-              <div style={{position: 'absolute', left: 30, right: 30, top: 432, fontFamily: 'IT', fontWeight: 520, fontSize: 39, letterSpacing: '-.035em', lineHeight: 1.14, color: '#5A5446'}}>{q.sub}</div>
+              <div style={{position: 'absolute', left: 16, right: 16, top: V ? 420 : 312, fontFamily: 'IT', fontWeight: 800, fontSize: Math.min(92, (q.judul.includes(' ') ? 620 : 760) / Math.max(...(q.judul.includes(' ') ? q.judul.split(' ').map((x) => x.length) : [q.judul.length]))), lineHeight: 1.1, letterSpacing: '-.06em'}}>{q.judul}</div>
+              <div style={{position: 'absolute', left: 30, right: 30, top: V ? 650 : q.judul.includes(' ') ? 532 : 432, fontFamily: 'IT', fontWeight: 520, fontSize: 39, letterSpacing: '-.035em', lineHeight: 1.14, color: '#5A5446'}}>{q.sub}</div>
             </div>
           </div>); })}
       </div></div>
@@ -155,12 +155,12 @@ export const Gambar: React.FC<{src: string; a: number; b: number; kotak?: [numbe
 const hangat = (c: string) => { const n = parseInt(c.slice(1), 16), q = [n >> 16, (n >> 8) & 255, n & 255]; return q[0] >= q[1] && q[1] > q[2] ? '#' + [0.5, 0.36, 0.2].map((f, i) => Math.round(q[i] * f).toString(16).padStart(2, '0')).join('') : campur(c, INK, 0.52); };
 /** Kartu penutup: gumpalan cahaya yang menajam jadi nama. */
 export const Penutup: React.FC<{a: number; miring?: string; tebal: string; sub?: string; warna?: string}> = ({a, miring, tebal, sub, warna = hangat(YEL)}) => {
-  const t = useT(), k = p(t, a, a + 0.63), bl = 1 - p(t, a + 0.04, a + 0.68, SOFT), n = (miring?.length ?? 0) * 0.42 + tebal.length * 0.52 + 0.3, z = Math.min(176, (VW - 150) / n);
+  const t = useT(), k = p(t, a, a + 0.63), bl = 1 - p(t, a + 0.04, a + 0.68, SOFT), n = (miring?.length ?? 0) * 0.42 + tebal.length * 0.52 + 0.3, dua = VH > VW && !!miring, z = dua ? Math.min(150, (VW - 170) / (miring!.length * 0.42 + 0.3)) : Math.min(176, (VW - 150) / n), zt = dua ? Math.min(290, (VW - 150) / (tebal.length * 0.54 + 0.2)) : z * 0.9; // tegak: dua baris supaya kata intinya besar
   return (
     <AbsoluteFill style={{background: INK}}><Cahaya y={48} r={950} col={warna} kuat={0.95} o={mix(1.4, 1, p(t, a, a + 1.2, SOFT))} />
       <div data-w={tebal} data-tag="1" data-z={z} data-bebas={bl > 0.3 ? 1 : 0} style={{position: 'absolute', left: '50%', top: '46%', filter: bl > 0.01 ? `blur(${bl * 46}px)` : undefined, transform: `translate(-50%,-50%) scale(${mix(0.35, 1, k)})`, color: WHITE, textShadow: `0 0 ${40 + bl * 60}px ${hex(YEL, 0.35 + bl * 0.6)}`, whiteSpace: 'pre', lineHeight: 1.15}}>
-        {miring ? <span style={{fontFamily: 'IS', fontStyle: 'italic', fontSize: z, letterSpacing: '-.03em'}}>{miring} </span> : null}<span style={{fontFamily: 'IT', fontWeight: 820, fontSize: z * 0.9, letterSpacing: '-.065em'}}>{tebal}</span></div>
-      {sub ? <W c={sub} at={a + 0.6} x={VW / 2} y={VH * 0.46 + z * 1.16} z={Math.min(58, (VW - 160) / (sub.length * 0.5))} al="c" w={480} col="#E8DCC0" d={0.5} /> : null}
+        {miring ? <span style={{fontFamily: 'IS', fontStyle: 'italic', fontSize: z, letterSpacing: '-.03em', ...(dua ? {display: 'block', textAlign: 'center', lineHeight: 1.05} : {})}}>{miring}{dua ? '' : ' '}</span> : null}<span style={{fontFamily: 'IT', fontWeight: 820, fontSize: zt, letterSpacing: '-.065em', ...(dua ? {display: 'block', textAlign: 'center', lineHeight: 1.08} : {})}}>{tebal}</span></div>
+      {sub ? <W c={sub} at={a + 0.6} x={VW / 2} y={VH * 0.46 + (dua ? (z * 1.05 + zt * 1.08) / 2 + 92 : z * 1.16)} z={Math.min(58, (VW - 160) / (sub.length * 0.5))} al="c" w={480} col="#E8DCC0" d={0.5} /> : null}
       <AbsoluteFill style={{background: '#FFF6DC', opacity: 1 - p(t, a, a + 0.18, OUT)}} />
     </AbsoluteFill>
   );

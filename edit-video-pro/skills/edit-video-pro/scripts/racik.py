@@ -1,7 +1,7 @@
 """Racik tampilan yang berbeda untuk tiap video: warna dari footage, kertas, bentuk, huruf, transisi, susunan.
 python3 racik.py mentah.mp4 [--suasana hangat|tegas|tenang|ceria|gelap] [--simpan]   -> cetak resep; --simpan menulis ke project.json dan riwayat
 Riwayat dibaca dari riwayat-gaya.json di folder proyek dan sampai 3 folder di atasnya. Resep yang mirip 5 video terakhir tidak dipilih."""
-import sys,json,os,hashlib,subprocess as sp,random,colorsys,numpy as np
+import sys,json,os,re,hashlib,subprocess as sp,random,colorsys,numpy as np
 A=sys.argv[1:];src=next((x for x in A if os.path.exists(x) and not x.startswith('--')),None);su=A[A.index('--suasana')+1] if '--suasana' in A else None;HR='riwayat-gaya.json'
 jalur=[os.path.join(*(['..']*i),HR) if i else HR for i in range(4)];H=[]
 awal=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','references','riwayat-awal.json')
@@ -29,6 +29,7 @@ def pilih(k,op,n=3):
 kertas=pilih('kertas',{'gelap':['gelap','koran','warna'],'ceria':['warna','titik','kotak','krem','kraft'],'tenang':['kotak','krem','warna','titik','koran']}.get(su,['krem','gelap','kraft','kotak','koran','warna','titik']))
 L=lambda h:.42 if 40<=h<=200 else .5
 utama=hx(hue,.82,L(hue)+.05 if kertas!='kraft' else .38);aksen=hx(a2,.95,.62 if not 215<=a2<=285 else .74)
+WATAK=[['editorial','selotip','tumpuk','garis'],['serif','stabilo','tumpuk','lingkar'],['timbul','pita','tumpuk','selotip'],['neon','editorial','stabilo','garis'],['pita','serif','selotip','tumpuk'],['stabilo','timbul','lingkar','editorial'],['garis','neon','tumpuk','pita'],['lingkar','selotip','editorial','timbul']]   # empat gaya teks per video (naskah.tsx)
 r={'sumber':nama,'hue':hue,'warna_dari':'footage' if hue in W else 'suasana','kertas':kertas,'bentuk':pilih('bentuk',['kotak','lingkaran','sobek','lengkung','belah','garis','kuas']),
  'huruf':pilih('huruf',['bawaan','archivo playfair-display','bricolage-grotesque instrument-serif','space-grotesk fraunces','sora lora','outfit cormorant-garamond','familjen-grotesk newsreader','unbounded cormorant-garamond']),
  'transisi':pilih('transisi',['naik + kiri','naik + kanan + sapu sekali','buka + kiri','turun + kiri + buka sekali','sapu + naik','raster + kiri + buka sekali']),
@@ -36,9 +37,11 @@ r={'sumber':nama,'hue':hue,'warna_dari':'footage' if hue in W else 'suasana','ke
  'susunan':pilih('susunan',['kolase utama, 2 kartu di belakang orang, 1 meja','kartu di belakang orang utama, 2 kolase','Bingkai dan KartuMiring berfoto utama, 1 kolase','kolase + potongan foto mengitari orang','meja di awal sebagai peta cerita, lalu kolase per gagasan','kolase utama, 1 adegan penjelas (./ilustrasi), foto di samping kepala','2 adegan penjelas (./ilustrasi), 1 kolase, 1 FotoPenuh']),
  'kolase':(lambda awal:[awal]+R.sample([x for x in ['poster','sudut','belah','tumpuk'] if x!=awal],3)+['penuh'])(R.choice([x for x in ['poster','sudut','belah','tumpuk'] if x not in [(y.get('kolase') or [None])[0] for y in H[-2:]]])),
  'penutup':pilih('penutup',['potongan foto kunci + selotip','Bingkai mengecil','kartu Penutup cahaya','meja dilihat dari jauh','wajah pembicara jadi kolase']),
+ 'teks':pilih('teks',WATAK),
  'tema':{'gelap':hx(hue,.32,.065),'terang':'#FFF9F2','aksen':aksen,'bahaya':utama,'aman':'#3DBE7B'}}
+_l=[x for x in re.findall(r'\w+',r['transisi']) if x in('naik','turun','kiri','kanan','sapu','raster')];r['lewat']=_l+R.sample([x for x in('naik','turun','kiri','kanan','sapu','raster') if x not in _l],2)
 print(json.dumps(r,indent=1,ensure_ascii=False));print('dihindari dari riwayat:',[(x['sumber'],x['kertas'],x['bentuk']) for x in H] or 'belum ada riwayat')
 if '--simpan' in A:
-    p=json.load(open('project.json'));p['tema']=r['tema'];p['gaya']={k:r[k] for k in('kertas','bentuk')};json.dump(p,open('project.json','w'),indent=1,ensure_ascii=False)
+    p=json.load(open('project.json'));p['tema']=r['tema'];p['gaya']={k:r[k] for k in('kertas','bentuk')};p['resep']={**{k:r[k] for k in('teks','lewat','pembuka','kolase')},'benih':R.randrange(1<<30)};json.dump(p,open('project.json','w'),indent=1,ensure_ascii=False)
     t=next((j for j in jalur[::-1] if os.path.exists(j)),'../'+HR);L_=json.load(open(t)) if os.path.exists(t) else [];L_=[x for x in L_ if x['sumber']!=nama]+[{k:v for k,v in r.items() if k not in('tema','warna_dari')}];json.dump(L_,open(t,'w'),indent=1,ensure_ascii=False);print('tersimpan: project.json,',t)
     if r['huruf']!='bawaan':print('jalankan: python3 $S/scripts/huruf.py',r['huruf'])

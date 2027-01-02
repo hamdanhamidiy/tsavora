@@ -59,7 +59,11 @@ if '--susun' in sys.argv:
         akhir=min(tenang+.16,pe-.04) if pe-e>.12 else sepi((e+pe)/2,e-.02,pe+.02);K.append([awal,max(akhir,e)])
     for p_,q in zip(K,K[1:]):
         if p_[1]>q[0]:p_[1]=q[0]=(p_[1]+q[0])/2
-    cut=kamera();C=[]
+    cut=[]   # kilatan atau transisi di video mentah terbaca sebagai beberapa potongan berdempetan: cukup satu batas
+    for c in kamera():
+        if cut and c-cut[-1]<.4:cut[-1]=c
+        else:cut.append(c)
+    C=[]
     for s,e in K:
         t=[s]+[c for c in cut if s+.25<c<e-.25]+[e];C+=[(x,y) for x,y in zip(t,t[1:])]
     nm=lambda i:chr(97+i%26)+(str(i//26) if i>=26 else '');KA=[c for c in P.get('clips',[]) if c.get('kait')];P['clips']=KA+[{'id':nm(i),'in':round(x,3),'out':round(y,3)} for i,(x,y) in enumerate(C)]

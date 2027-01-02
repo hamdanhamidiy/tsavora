@@ -14,7 +14,7 @@ type Kata = {t: number; e?: number; w: string};
 export const VW: number = P.w, VH: number = P.h, FPS: number = P.fps;
 export const INK = P.tema.gelap, WHITE = P.tema.terang, YEL = P.tema.aksen, RED = P.tema.bahaya, GRN = P.tema.aman;
 export const HOST = 'http://127.0.0.1:9200';
-const segs = SEGS as Record<string, Seg>;
+const segs = SEGS as Record<string, Seg>; export {segs as SEG};
 let _c = 0;
 export const CLIPS = (P.clips as Clip[]).map((c) => { const at = c.at ?? _c; _c = at + c.out - c.in; return {...c, at, end: at + c.out - c.in}; });
 /** panjang video, sama dengan scripts/waktu.py */
@@ -229,7 +229,7 @@ const periksa = (f: number) => {
     const muka = [...document.querySelectorAll('[data-wajah]')].filter((e) => !e.closest('[data-geser="1"]')).map((e) => { const k = e.getBoundingClientRect(); return {l: (k.left - S.left) / u, r: (k.right - S.left) / u, t: (k.top - S.top) / u, b: (k.bottom - S.top) / u}; });
     console.log(`CEK0|${f}`);
     A.forEach((a, i) => {
-      if (!a.belakang) muka.forEach((m) => { const luas = Math.max(0, Math.min(a.r, m.r) - Math.max(a.l, m.l)) * Math.max(0, Math.min(a.b, m.b) - Math.max(a.t, m.t)) / ((m.r - m.l) * (m.b - m.t)); if (luas > 0.12) console.log(`CEK|${(f / FPS).toFixed(2)}|wajah|"${a.w}" menutup wajah x ${(luas * 100).toFixed(0)}%`); });
+      if (!a.belakang) muka.forEach((m) => { const luas = Math.max(0, Math.min(a.r, m.r) - Math.max(a.l, m.l)) * Math.max(0, Math.min(a.b, m.b) - Math.max(a.t, m.t)) / ((m.r - m.l) * (m.b - m.t)); const W = (m.r - m.l) / 0.8, masuk = Math.min(a.r, m.r + W * 0.13) - Math.max(a.l, m.l - W * 0.13), tinggi = Math.min(a.b, m.b) - Math.max(a.t, m.t); if (luas > 0.12 || (masuk > W * 0.05 && tinggi > (m.b - m.t) * 0.25)) console.log(`CEK|${(f / FPS).toFixed(2)}|wajah|"${a.w}" menutup wajah x ${(Math.max(luas, (masuk * tinggi) / (W * (m.b - m.t))) * 100).toFixed(0)}%`); });
       if (a.l < 24 || a.r > VW - 24 || a.t < 24 || a.b > VH - 24) console.log(`CEK|${(f / FPS).toFixed(2)}|tepi|"${a.w}" x ${a.l.toFixed(0)}..${a.r.toFixed(0)} y ${a.t.toFixed(0)}..${a.b.toFixed(0)}`);
       A.slice(i + 1).forEach((b) => { const ox = Math.min(a.r, b.r) - Math.max(a.l, b.l), oy = Math.min(a.b, b.b) - Math.max(a.t, b.t); if (ox > 6 && oy > 6) console.log(`CEK|${(f / FPS).toFixed(2)}|tumpuk|"${a.w}" x "${b.w}" ${ox.toFixed(0)}x${oy.toFixed(0)}px`); });
     });

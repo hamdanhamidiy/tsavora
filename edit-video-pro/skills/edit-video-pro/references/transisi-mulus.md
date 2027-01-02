@@ -86,7 +86,7 @@ Contoh utuh yang sudah dirender dan lolos: `references/contoh-mulus.tsx`.
 - Kecepatan puncak lalu berhenti total pada gambar yang detail. Boleh hanya kalau tujuannya bidang polos.
 - Semua benda bergerak bersamaan dengan durasi sama.
 
-Lama render terukur di 4 inti tanpa GPU, 1080p: contoh yang padat transisi rata-rata 0,7 dtk per frame, puncak transisi 1-2 dtk per frame, frame tenang 0,2-0,4 dtk. Jadi video yang banyak estafetnya perlu waktu 2-3 kali lebih lama daripada tabel di SKILL.md; beri tahu user. Untuk draf, pakai `--skala 0.5`, dan jangan mengubah `maks` hanya demi cepat: kabur 4 sampel terlihat berbayang.
+Lama render terukur di 4 inti tanpa GPU, 1080p: contoh yang padat transisi rata-rata 0,7 dtk per frame, puncak transisi 1-2 dtk per frame, frame tenang 0,2-0,4 dtk. Jadi video yang banyak estafetnya perlu waktu 2-3 kali lebih lama daripada tabel di `manual.md`; beri tahu user. Untuk draf, pakai `--skala 0.5`, dan jangan mengubah `maks` hanya demi cepat: kabur 4 sampel terlihat berbayang.
 
 ## Periksa
 

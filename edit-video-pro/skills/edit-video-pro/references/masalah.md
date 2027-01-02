@@ -1,5 +1,20 @@
 # Masalah yang sudah dikenal
 
+## Saat memakai `jalan.py`
+
+Catatan tiap langkah ada di `out/<langkah>.log`, catatan kemajuannya di `jalan.json`.
+
+| Gejala | Sebab dan obat |
+|---|---|
+| `MASIH BERJALAN` terus, angkanya tidak berubah | Lihat `out/<langkah>.log`. Kalau memang macet, jalankan perintah yang sama lagi: langkah yang mati dimulai dari titik terakhir |
+| `bersuara tetapi tidak ada teksnya` | Ucapan: sisipkan katanya di baris terdekat `ucapan.txt`. Tawa, musik, bising: `jalan.py --bukan-ucapan 27.5-28.2` |
+| `src/Main.tsx sudah disunting tangan` | Pindahkan perubahanmu ke `src/khusus.tsx`, lalu `python3 $S/scripts/rencana.py --tulis --paksa` |
+| Mengulang satu langkah | Hapus barisnya di bagian `lulus` pada `jalan.json` |
+| Mulai dari awal | Pakai `--proyek nama-baru`, jangan menghapus folder lama |
+| `port 9200 dipakai proses lain` | Render atau pemeriksa lain masih berjalan: tunggu sampai selesai |
+
+## Umum
+
 | Gejala | Sebab dan obat |
 |---|---|
 | `Kata "x" ke-n tidak ada` | Ejaan di `words.json` berbeda, atau kata itu di luar `clips`. Pesannya menampilkan daftar kata yang ada |
