@@ -2,12 +2,12 @@
  *  Ini titik awal: ubah, gabung, atau tulis adegan baru sesuai isi videonya. */
 import React from 'react';
 import {AbsoluteFill, Easing, Img, random, useCurrentFrame} from 'remotion';
-import {bump, Cahaya, Cam, campur, FPS, frameOf, Fx, GRN, Grid, hex, HOST, IN, INK, IO, LIN, mix, OUT, p, RED, shake, SOFT, spr, Stage, Tag, useT, VH, Vig, VW, W, WHITE, YEL} from './kit';
+import {bump, Cahaya, Cam, campur, FPS, frameOf, Fx, GRN, Grid, hex, HOST, IN, INK, IO, LIN, LUNCUR, masuk, mix, OUT, p, RED, shake, SOFT, spr, Stage, useT, VH, Vig, VW, W, WHITE, YEL} from './kit';
 import {Msg, Phone, Screen} from './hp';
 
 /** Orang bicara, kamera bergerak dari cam ke cam2. pukul = detik kata penekanan (kamera menghentak masuk). fokus = [mulai, selesai] latar & orang mengabur supaya teks menonjol. strobo = detik orangnya berkedip jadi siluet putih tiga kali (pembuka). */
 export const Bicara: React.FC<{a: number; b: number; cam: Cam; cam2?: Partial<Cam>; clip?: string; t0?: number; pukul?: number; fokus?: [number, number]; behind?: React.ReactNode; children?: React.ReactNode; gelap?: number; filter?: string; floor?: boolean; masuk?: 'zoom' | 'diam'; strobo?: number}> = ({a, b, cam, cam2 = {}, clip, t0, pukul, fokus, behind, children, gelap = 0.6, filter, floor, masuk = 'zoom', strobo}) => {
-  const t = useT(), k = p(t, a, b, SOFT), i = masuk === 'zoom' ? 1 - p(t, a - 0.1, a + 0.5) : 0, h = pukul ? p(t, pukul, pukul + 0.28) : 0, sk = pukul ? shake(t, pukul, 9) : {x: 0, y: 0, r: 0};
+  const t = useT(), k = p(t, a, b, SOFT), i = masuk === 'zoom' ? 1 - p(t, a - 0.34, a + 0.56, LUNCUR) : 0, h = pukul ? p(t, pukul - 0.12, pukul + 0.34, LUNCUR) : 0, sk = pukul ? shake(t, pukul, 4) : {x: 0, y: 0, r: 0};
   const s = mix(cam.s, cam2.s ?? cam.s * 1.05, k) + i * 0.3 + h * 0.16, cy = cam.cy === undefined ? undefined : mix(cam.cy, cam2.cy ?? cam.cy, k);
   const f = fokus ? p(t, fokus[0], fokus[0] + 0.3, SOFT) * (1 - p(t, fokus[1], fokus[1] + 0.2, LIN)) : 0;
   const kam = {cx: mix(cam.cx, cam2.cx ?? cam.cx, k), cy, s, dx: sk.x, dy: sk.y, r: sk.r}, q = strobo === undefined ? -1 : t - strobo, nyala = (q >= 0 && q < 0.034) || (q >= 0.067 && q < 0.1) || (q >= 0.134 && q < 0.167);
@@ -64,7 +64,7 @@ export const Pil: React.FC<{a: number; b: number; sebar: number; isi: string[]; 
 
 /** Layar terbelah atas-bawah (9:16) atau kiri-kanan (16:9). Dua sudut dari klip yang sama atau klip berbeda. */
 export const Belah: React.FC<{a: number; satu: {cam: Cam; clip?: string; t0?: number}; dua: {cam: Cam; clip?: string; t0?: number}; children?: React.ReactNode}> = ({a, satu, dua, children}) => {
-  const t = useT(), k = p(t, a, a + 0.42, OUT), V = VH > VW, w = V ? VW : VW / 2 - 4, h = V ? VH / 2 - 4 : VH;
+  const t = useT(), k = mix(0.7, 1, masuk(t, a)), V = VH > VW, w = V ? VW : VW / 2 - 4, h = V ? VH / 2 - 4 : VH;
   return (
     <AbsoluteFill style={{background: INK}}>
       {[satu, dua].map((q, i) => <div key={i} style={{position: 'absolute', left: V ? 0 : i * (VW / 2 + 4), top: V ? i * (VH / 2 + 4) : 0, width: w, height: h, overflow: 'hidden', transform: V ? `translateX(${(1 - k) * (i ? 1 : -1) * VW}px)` : `translateY(${(1 - k) * (i ? 1 : -1) * VH}px)`}}>
@@ -136,7 +136,7 @@ export const Latar: React.FC<{warna: string[]; dasar?: string; grid?: boolean; c
 /** Angka besar yang menghitung naik. Pakai hanya untuk angka yang memang diberikan user. */
 export const Angka: React.FC<{at: number; dari?: number; ke: number; d?: number; awal?: string; akhir?: string; desimal?: number; x?: number; y: number; z?: number; glow?: boolean}> = ({at, dari = 0, ke, d = 1.1, awal = '', akhir = '', desimal = 0, x = VW / 2, y, z = 330, glow = true}) => {
   const t = useT(); if (t < at) return null; const v = mix(dari, ke, p(t, at, at + d, Easing.bezier(0.2, 0.7, 0.1, 1)));
-  return <W c={`${awal}${v.toLocaleString('id-ID', {minimumFractionDigits: desimal, maximumFractionDigits: desimal})}${akhir}`} seed="angka" at={at} x={x} y={y} z={z} w={840} al="c" glow={glow} style={{fontVariantNumeric: 'tabular-nums'}} />;
+  return <W c={`${awal}${v.toLocaleString('id-ID', {minimumFractionDigits: desimal, maximumFractionDigits: desimal})}${akhir}`}  at={at} x={x} y={y} z={z} w={840} al="c" glow={glow} style={{fontVariantNumeric: 'tabular-nums'}} />;
 };
 
 /** Daftar poin yang masuk satu per satu; poin lama meredup saat poin baru datang. */
@@ -147,8 +147,8 @@ export const Daftar: React.FC<{isi: {c: string; at: number}[]; x?: number; y: nu
 
 /** Foto/gambar user: zoom pelan (ken burns) dengan sudut membulat. Simpan gambar di media/gambar/. */
 export const Gambar: React.FC<{src: string; a: number; b: number; kotak?: [number, number, number, number]; dari?: number; ke?: number}> = ({src, a, b, kotak, dari = 1.02, ke = 1.12}) => {
-  const t = useT(), [x, y, w, h] = kotak ?? [0, 0, VW, VH], i = p(t, a, a + 0.5);
-  return <div style={{position: 'absolute', left: x, top: y, width: w, height: h, overflow: 'hidden', borderRadius: kotak ? 40 : 0, opacity: p(t, a, a + 0.2, LIN), transform: kotak ? `translateY(${(1 - i) * 90}px) scale(${mix(0.94, 1, i)})` : undefined, boxShadow: kotak ? '0 50px 120px rgba(0,0,0,.5)' : undefined}}><Img src={`${HOST}/gambar/${src}`} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${mix(dari, ke, p(t, a, b, LIN))})`}} /></div>;
+  const t = useT(), [x, y, w, h] = kotak ?? [0, 0, VW, VH], i = masuk(t, a);
+  return <div style={{position: 'absolute', left: x, top: y, width: w, height: h, overflow: 'hidden', borderRadius: kotak ? 40 : 0, transform: kotak ? `translateY(${((1 - i) * (VH - y + 60)).toFixed(1)}px) rotate(${((1 - i) * 6).toFixed(2)}deg)` : undefined, boxShadow: kotak ? '0 50px 120px rgba(0,0,0,.5)' : undefined}}><Img src={`${HOST}/gambar/${src}`} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${mix(dari, ke, p(t, a, b, LIN))})`}} /></div>;
 };
 
 /** warna kartu penutup dari aksen: kuning digeser ke amber supaya tidak jadi hijau lumut saat digelapkan */

@@ -2,7 +2,7 @@
  *  Waktu = detik video jadi, posisi = piksel kanvas. Isi `benda` boleh foto potongan (<Foto src>) atau gambar kode. */
 import React from 'react';
 import {AbsoluteFill, Img} from 'remotion';
-import {campur, HOST, IN, INK, IO, LIN, mix, OUT, p, RED, SOFT, spr, useT, VH, VW, WHITE, YEL} from './kit';
+import {campur, cepat, DULU, HOST, IN, INK, IO, Laju, LIN, masuk, mix, p, RED, SOFT, spr, useT, VH, VW, WHITE, YEL} from './kit';
 import {AlasKertas, Kertas} from './modern';
 
 /** Foto dari media/gambar selebar w, tanpa gerak sendiri: untuk ditaruh di dalam adegan lain. */
@@ -31,7 +31,7 @@ export const Tangga: React.FC<{a: number; benda: React.ReactNode; naik: number[]
 
 /** Timbangan: dua hal dibandingkan. miring = [[detik, derajat]]: minus = kiri turun, plus = kanan turun. kiri/kanan = {isi, at, out?}. Teks di atas y 560. */
 export const Timbangan: React.FC<{a: number; kiri: {isi: React.ReactNode; at: number; out?: number}; kanan: ({isi: React.ReactNode; at: number; out?: number})[]; miring: [number, number][]; warna?: string; kertas?: Kertas; children?: React.ReactNode}> = ({a, kiri, kanan, miring, warna = RED, kertas = 'titik', children}) => {
-  const t = useT(), r = miring.reduce((q, [s, v], i) => q + (v - (i ? miring[i - 1][1] : 0)) * spr(t, s, 1.3, 4.5), 0) + Math.sin(t * 1.5) * 0.5, cx = VW / 2, cy = VH * 0.36, L = VW * 0.315, tali = VH * 0.23, q = p(t, a, a + 0.5), rad = (r * Math.PI) / 180;
+  const t = useT(), r = miring.reduce((q, [s, v], i) => q + (v - (i ? miring[i - 1][1] : 0)) * spr(t, s, 1.3, 4.5), 0) + Math.sin(t * 1.5) * 0.5, cx = VW / 2, cy = VH * 0.36, L = VW * 0.315, tali = VH * 0.23, q = masuk(t, a), rad = (r * Math.PI) / 180;
   const sisi = (s: 1 | -1) => ({x: cx + s * Math.cos(rad) * L, y: cy + s * Math.sin(rad) * L}), pw = VW * 0.185;
   const piring = (s: 1 | -1, isi: {isi: React.ReactNode; at: number; out?: number}[]) => { const e = sisi(s), y = e.y + tali; return <React.Fragment key={s}><svg width={VW} height={VH} style={{position: 'absolute', inset: 0}}><path d={`M${e.x} ${e.y}L${e.x - pw + 14} ${y}M${e.x} ${e.y}L${e.x + pw - 14} ${y}`} stroke={INK} strokeWidth={7} fill="none" /></svg>
     {isi.filter((b) => t >= b.at && t < (b.out ?? 1e9) + 0.2).map((b, i) => { const m = p(t, b.at, b.at + 0.32, IN), o = p(t, b.out ?? 1e9, (b.out ?? 1e9) + 0.2, IN); return <Alas key={i} x={e.x + o * s * 500} y={y + 10 - (1 - m) * 1100}>{b.isi}</Alas>; })}
@@ -46,12 +46,12 @@ export const Timbangan: React.FC<{a: number; kiri: {isi: React.ReactNode; at: nu
 /** Penggaris yang memanjang di antara dua benda: jarak, waktu, proses. tinggi = [[detik, piksel]] berurutan. puncak menempel di ujung atas, kaki di dasar.
  *  satuan = tulisan tiap garis besar, dihitung dari bawah (hanya angka yang diucapkan pembicara). Teks di atas y 480. */
 export const Penggaris: React.FC<{a: number; tinggi: [number, number][]; puncak?: React.ReactNode; atPuncak?: number; kaki?: React.ReactNode; atKaki?: number; x?: number; dasar?: number; w?: number; satuan?: (i: number) => string; warna?: string; kertas?: Kertas; children?: React.ReactNode}> = ({a, tinggi, puncak, atPuncak = a, kaki, atKaki = a, x = VW / 2, dasar = VH * 0.74, w = 176, satuan, warna = YEL, kertas, children}) => {
-  const t = useT(), h = tinggi.reduce((q, [s, v], i) => q + (v - (i ? tinggi[i - 1][1] : 0)) * p(t, s, s + 0.9, SOFT), 0), jatuh = 1 - p(t, atPuncak, atPuncak + 0.4, OUT), masuk = 1 - p(t, atKaki, atKaki + 0.45, OUT);
+  const t = useT(), h = tinggi.reduce((q, [s, v], i) => q + (v - (i ? tinggi[i - 1][1] : 0)) * p(t, s, s + 0.9, SOFT), 0), jatuh = 1 - masuk(t, atPuncak), datang = 1 - masuk(t, atKaki);
   return <AbsoluteFill style={{overflow: 'hidden'}}><AlasKertas jenis={kertas} /><AbsoluteFill style={{transform: `scale(${1 + 0.022 * Math.max(0, t - a)})`, transformOrigin: '50% 80%'}}>
     <div style={{position: 'absolute', left: x - w / 2, top: dasar - h, width: w, height: h, background: warna, boxShadow: '0 18px 30px rgba(0,0,0,.16)', overflow: 'hidden'}}>{Array.from({length: Math.ceil(h / 96)}).map((_, i) => <div key={i} style={{position: 'absolute', left: 0, bottom: (i + 1) * 96, width: (i + 1) % 5 ? w * 0.34 : w * 0.62, height: 7, background: INK}} />)}</div>
     {satuan ? Array.from({length: Math.floor(h / 480)}).map((_, i) => <div key={i} style={{position: 'absolute', left: x + w / 2 + 34, top: dasar - (i + 1) * 480 - 36, fontFamily: 'IT', fontWeight: 800, fontSize: 60, letterSpacing: '-.04em', color: INK}}>{satuan(i + 1)}</div>) : null}
-    {puncak && t >= atPuncak ? <Alas x={x} y={dasar - h + 14 - jatuh * 1100} r={Math.sin(t * 1.5) * 1.2}>{puncak}</Alas> : null}
-    {kaki && t >= atKaki ? <Alas x={x - masuk * 1000} y={dasar + 170} r={masuk * -12}>{kaki}</Alas> : null}</AbsoluteFill>{children}
+    {puncak && t >= atPuncak - DULU ? <Alas x={x} y={dasar - h + 14 - jatuh * 1100} r={Math.sin(t * 1.5) * 1.2}>{puncak}</Alas> : null}
+    {kaki && t >= atKaki - DULU ? <Alas x={x - datang * 1000} y={dasar + 170} r={datang * -12}>{kaki}</Alas> : null}</AbsoluteFill>{children}
   </AbsoluteFill>;
 };
 
@@ -65,8 +65,8 @@ export const PitaPanah: React.FC<{at: number; out?: number; w?: number; warna?: 
 export const panelY = (i: number, n: number) => (VH * (i + 0.72)) / n;
 export const PanelFoto: React.FC<{isi: {src: string; at: number; fokus?: string}[]; redup?: number; children?: React.ReactNode}> = ({isi, redup = 0.4, children}) => {
   const t = useT(), n = isi.length, h = VH / n, m = 75;
-  return <AbsoluteFill style={{background: INK, overflow: 'hidden'}}>{isi.map((q, i) => { if (t < q.at) return null; const k = 1 - p(t, q.at, q.at + 0.42), at = i ? m : 0, bw = i < n - 1 ? m : 0;
-    return <div key={i} style={{position: 'absolute', left: 0, top: i * h - at, width: VW, height: h + at + bw, transform: `translateX(${(i % 2 ? -1 : 1) * k * VW}px)`, clipPath: `polygon(0 ${i ? m * 2 : 0}px, 100% 0, 100% ${h + at + bw - (i < n - 1 ? m * 2 : 0) - 10}px, 0 100%)`}}><Img src={`${HOST}/gambar/${q.src}`} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: q.fokus ?? '50% 40%', transform: `scale(${1.05 + 0.03 * Math.min(4, t - q.at)})`}} /><div style={{position: 'absolute', inset: 0, background: `linear-gradient(180deg, ${campur(INK, WHITE, 0.25)}, ${INK})`, opacity: redup}} /></div>; })}{children}</AbsoluteFill>;
+  return <AbsoluteFill style={{background: INK, overflow: 'hidden'}}>{isi.map((q, i) => { if (t < q.at - DULU) return null; const f = (u: number) => ({x: (i % 2 ? -1 : 1) * (1 - masuk(u, q.at)) * VW, y: 0}), at = i ? m : 0, bw = i < n - 1 ? m : 0;
+    return <div key={i} style={{position: 'absolute', left: 0, top: i * h - at, width: VW, height: h + at + bw, transform: `translateX(${f(t).x.toFixed(2)}px)`}}><Laju {...cepat(f, t)} w={VW} h={h + at + bw}><div style={{position: 'absolute', inset: 0, clipPath: `polygon(0 ${i ? m * 2 : 0}px, 100% 0, 100% ${h + at + bw - (i < n - 1 ? m * 2 : 0) - 10}px, 0 100%)`}}><Img src={`${HOST}/gambar/${q.src}`} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: q.fokus ?? '50% 40%', transform: `scale(${1.05 + 0.03 * Math.min(4, t - q.at)})`}} /><div style={{position: 'absolute', inset: 0, background: `linear-gradient(180deg, ${campur(INK, WHITE, 0.25)}, ${INK})`, opacity: redup}} /></div></Laju></div>; })}{children}</AbsoluteFill>;
 };
 
 /** Satu foto memenuhi layar, maju pelan: suasana atau tempat, 1-3 dtk. terang = foto terang, tepi atas dicerahkan supaya teks gelap terbaca. children = teks, Jalur, Coret. */

@@ -1,39 +1,32 @@
-/** Gerak modern: teks berkedip, blok glitch, raster, batang sapu, panggung, kolase, meja digital, kerumunan 3D, grafik.
+/** Gerak modern: teks yang naik dari garis, selotip, raster, batang sapu, panggung, kolase, meja digital, kerumunan 3D, grafik.
  *  Semua digambar dari kode dan memakai warna tema, jadi tidak butuh aset dari luar. Waktu = detik video jadi. Panduan pilih: references/gaya-modern.md */
 import React from 'react';
 import {AbsoluteFill, Img, random} from 'remotion';
 import P from '../project.json';
-import {Cam, campur, GRN, hex, HOST, IN, INK, IO, lebar, LIN, mix, p, RED, SOFT, spr, Stage, useT, VH, Vig, VW, WHITE, YEL} from './kit';
+import {ayun, Cam, campur, cepat, DULU, GRN, hex, HOST, INK, IO, Laju, Lapis, lebar, LIN, LUNCUR, masuk, mix, Naik, p, pergi, RED, SOFT, Stage, useT, VH, Vig, VW, WHITE, YEL} from './kit';
 
 type Kind = 'sans' | 'serif' | 'ital';
 const foto = (s: string) => (/^https?:/.test(s) ? s : `${HOST}/${s.includes('/') ? s : 'gambar/' + s}`);
 const terang = (c: string) => { const n = parseInt(c.slice(1), 16); return ((n >> 16) * 3 + ((n >> 8) & 255) * 6 + (n & 255)) / 10 > 110; };
 const gelap = (c: string, k: number) => campur(c, '#000000', k);
-const hurufKe = (c: string) => [...c].map((ch) => (ch === ' ' ? '\u00a0' : ch));
 
 /* ---------- teks ---------- */
-/** Kurva kedip 6 titik: 100-25-50-25-67-100 % dalam 0,2 dtk. */
-export const kedip = (t: number, at: number, len = 0.2) => {
-  const x = (t - at) / len, T = [0, 0.16, 0.34, 0.5, 0.68, 1], V = [1, 0.25, 0.5, 0.25, 0.67, 1];
-  if (x < 0) return 0; if (x >= 1) return 1;
-  let i = 0; while (x > T[i + 1]) i++; return mix(V[i], V[i + 1], (x - T[i]) / (T[i + 1] - T[i]));
-};
-/** Satu frasa yang menyala berkedip, dari kabur mendatar ke tajam, dari warna aksen ke putih. pita = bidang tembus di belakang teks. maks = lebar terbesar (mengecil sendiri). */
-export const Kedip: React.FC<{c: string; at: number; out?: number; x?: number; y: number; z: number; k?: Kind; w?: number; al?: 'l' | 'c' | 'r'; warna?: string; akhir?: string; pita?: boolean; maks?: number; bebas?: boolean}> = ({c, at, out = 1e9, x = VW / 2, y, z: z0, k = 'sans', w = 700, al = 'c', warna = YEL, akhir = WHITE, pita, maks = VW - 156, bebas}) => {
-  const t = useT(); if (t < at || t >= out) return null;
-  const z = Math.min(z0, (z0 * maks) / lebar(c, z0, k, w)), L = lebar(c, z, k, w), kiri = al === 'l' ? x : al === 'r' ? x - L : x - L / 2;
-  const o = kedip(t, at), b = (1 - p(t, at, at + 0.17, SOFT)) * z * 0.1 + p(t, out - 0.1, out, IN) * z * 0.07, id = `kd${c.replace(/\W/g, '')}${Math.round(at * 100)}`;
+/** Satu frasa yang naik dari balik garis dasarnya, kata demi kata, sambil berubah dari warna aksen ke putih. Tidak pernah berkedip. pita = bidang tembus di belakang teks. maks = lebar terbesar (mengecil sendiri). huruf = true: huruf demi huruf. */
+export const Kata: React.FC<{c: string; at: number; out?: number; x?: number; y: number; z: number; k?: Kind; w?: number; al?: 'l' | 'c' | 'r'; warna?: string; akhir?: string; pita?: boolean; maks?: number; bebas?: boolean; huruf?: boolean}> = ({c, at, out = 1e9, x = VW / 2, y, z: z0, k = 'sans', w = 700, al = 'c', warna = YEL, akhir = WHITE, pita, maks = VW - 156, bebas, huruf}) => {
+  const t = useT(); if (t < at - 0.07 || t > out + 0.44) return null;
+  const z = Math.min(z0, (z0 * maks) / lebar(c, z0, k, w)), L = lebar(c, z, k, w), kiri = al === 'l' ? x : al === 'r' ? x - L : x - L / 2, a = p(t, at - 0.12, at + 0.36, LUNCUR), o = pergi(t, out, 0.3), n = c.split(' ').length;
   return <>
-    {pita ? <div style={{position: 'absolute', left: kiri - z * 0.55, top: y - z * 0.42, width: (L + z * 0.9) * p(t, at - 0.04, at + 0.26), height: z * 0.62, background: hex(warna, 0.17)}} /> : null}
-    {b > 0.4 ? <svg width="0" height="0" style={{position: 'absolute'}}><filter id={id} x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation={`${b} ${b * 0.12}`} /></filter></svg> : null}
-    <div data-w={c} data-z={z} data-bebas={bebas ? 1 : 0} style={{position: 'absolute', left: kiri, top: y - z * 0.86, fontFamily: k === 'sans' ? 'IT' : 'IS', fontStyle: k === 'ital' ? 'italic' : 'normal', fontWeight: k === 'sans' ? w : 400, fontSize: z, lineHeight: 1.12, letterSpacing: k === 'sans' ? '-.058em' : '-.022em', wordSpacing: k === 'sans' ? '.075em' : undefined, whiteSpace: 'pre', color: campur(warna, akhir, p(t, at + 0.05, at + 0.2, LIN)), opacity: o, filter: b > 0.4 ? `url(#${id})` : undefined, textShadow: terang(akhir) ? '0 4px 36px rgba(0,0,0,.45)' : undefined}}>
-      {hurufKe(c).map((h, i) => <span key={i}>{h}</span>)}</div>
+    {pita ? <div style={{position: 'absolute', left: kiri - z * 0.55, top: y - z * 0.42, width: L + z * 0.9, height: z * 0.62, background: hex(warna, 0.17), clipPath: `inset(0 ${((1 - a) * 100).toFixed(2)}% 0 ${(o * 100).toFixed(2)}%)`}} /> : null}
+    <div data-w={c} data-z={z} data-bebas={bebas || t < at + 0.2 || t > out ? 1 : 0} style={{position: 'absolute', left: kiri, top: y - z * 0.86, fontFamily: k === 'sans' ? 'IT' : 'IS', fontStyle: k === 'ital' ? 'italic' : 'normal', fontWeight: k === 'sans' ? w : 400, fontSize: z, lineHeight: 1.12, letterSpacing: k === 'sans' ? '-.058em' : '-.022em', wordSpacing: k === 'sans' ? '.075em' : undefined, whiteSpace: 'pre', textShadow: terang(akhir) ? '0 4px 36px rgba(0,0,0,.45)' : undefined}}>
+      <Naik c={c} at={at} out={out} huruf={huruf} gaya={(i) => ({color: campur(warna, akhir, p(t, at + 0.1 + i * Math.min(0.06, 0.24 / n), at + 0.5 + i * Math.min(0.06, 0.24 / n), LIN))})} /></div>
   </>;
 };
-/** Label pil kecil. */
+/** nama lama dari Kata, supaya proyek lama tetap jalan */
+export const Kedip = Kata;
+/** Label pil kecil, terbuka dari kiri bersama tulisannya. x = tepi kanan. */
 export const PilKecil: React.FC<{c: string; at: number; out?: number; x: number; y: number; z?: number; bg?: string; col?: string}> = ({c, at, out = 1e9, x, y, z = 46, bg = WHITE, col = INK}) => {
-  const t = useT(); if (t < at || t >= out) return null; const L = lebar(c, z, 'sans', 640) + z * 0.9;
-  return <div data-w={c} data-tag="1" data-z={z} style={{position: 'absolute', left: x - L, top: y - z * 0.98, width: L, height: z * 1.34, borderRadius: z, background: bg, color: col, display: 'grid', placeItems: 'center', fontFamily: 'IT', fontWeight: 640, fontSize: z, letterSpacing: '-.05em', whiteSpace: 'pre', opacity: kedip(t, at), transform: `scale(${mix(0.8, 1, spr(t, at, 2, 9))})`}}>{c}</div>;
+  const t = useT(); if (t < at - 0.07 || t > out + 0.26) return null; const L = lebar(c, z, 'sans', 640) + z * 0.9, k = p(t, at - 0.07, at + 0.37, LUNCUR), o = pergi(t, out, 0.26);
+  return <div data-w={c} data-tag="1" data-z={z} data-bebas={k < 0.9 || o > 0 ? 1 : 0} style={{position: 'absolute', left: x - L, top: y - z * 0.98, width: L, height: z * 1.34, background: bg, color: col, display: 'grid', placeItems: 'center', fontFamily: 'IT', fontWeight: 640, fontSize: z, letterSpacing: '-.05em', whiteSpace: 'pre', clipPath: `inset(0 ${((1 - k) * 100).toFixed(2)}% 0 ${(o * 100).toFixed(2)}% round ${z}px)`}}><span style={{transform: `translateX(${((1 - k) * -0.4).toFixed(3)}em)`}}>{c}</span></div>;
 };
 type Bag = {c: string; at: number};
 /** Susunan editorial tiga tingkat: kata kecil di kiri atas, kata utama besar, ekor kecil di kanan bawah. y = garis dasar kata utama. */
@@ -41,45 +34,47 @@ export const Frasa: React.FC<{atas?: Bag; utama: Bag & {k?: Kind; w?: number; wa
   const k = utama.k ?? 'sans', w = utama.w ?? 700, mk = VW - 156, z = Math.min(z0, (z0 * mk) / lebar(utama.c, z0, k, w)), L = lebar(utama.c, z, k, w), s = Math.max(46, z * 0.34);
   const yb = y + z * (/[gjpqy,]/.test(utama.c) ? 0.24 : 0.12) + s * 0.76;
   return <>
-    {atas ? <Kedip c={atas.c} at={atas.at} out={out} x={x - L / 2 + z * 0.06} y={y - z * 0.86} z={s} w={580} al="l" akhir={akhir} /> : null}
-    <Kedip c={utama.c} at={utama.at} out={out} x={x} y={y} z={z} k={k} w={w} warna={utama.warna} pita={pita} akhir={akhir} />
-    {bawah ? bawah.pil ? <PilKecil c={bawah.c} at={bawah.at} out={out} x={x + L / 2} y={yb + s * 0.22} z={s * 0.92} /> : <Kedip c={bawah.c} at={bawah.at} out={out} x={x + L / 2} y={yb} z={bawah.k === 'ital' ? s * 1.25 : s} k={bawah.k} w={580} al="r" akhir={akhir} /> : null}
+    {atas ? <Kata c={atas.c} at={atas.at} out={out} x={x - L / 2 + z * 0.06} y={y - z * 0.86} z={s} w={580} al="l" akhir={akhir} /> : null}
+    <Kata c={utama.c} at={utama.at} out={out} x={x} y={y} z={z} k={k} w={w} warna={utama.warna} pita={pita} akhir={akhir} />
+    {bawah ? bawah.pil ? <PilKecil c={bawah.c} at={bawah.at} out={out} x={x + L / 2} y={yb + s * 0.22} z={s * 0.92} /> : <Kata c={bawah.c} at={bawah.at} out={out} x={x + L / 2} y={yb} z={bawah.k === 'ital' ? s * 1.25 : s} k={bawah.k} w={580} al="r" akhir={akhir} /> : null}
   </>;
 };
-/** Rentang angka "20 -- 25" yang berputar lalu berhenti. */
+/** satu angka yang bergulir ke tempatnya seperti meteran. q = kemajuan 0..1 */
+const Gulir: React.FC<{h: string; q: number}> = ({h, q}) => { if (!/\d/.test(h)) return <span style={{opacity: q > 0 ? 1 : 0}}>{h}</span>; const v = +h + 10 - 7 * (1 - q), b = Math.floor(v), s = v - b; return <span style={{display: 'inline-block', position: 'relative', clipPath: 'inset(0 -.1em)', opacity: q > 0 ? 1 : 0}}><span style={{display: 'inline-block', transform: `translateY(${(-s * 1.12).toFixed(4)}em)`}}>{b % 10}</span><span style={{position: 'absolute', left: 0, top: 0, transform: `translateY(${((1 - s) * 1.12).toFixed(4)}em)`}}>{(b + 1) % 10}</span></span>; };
+/** Rentang angka "20 -- 25": angkanya bergulir seperti meteran lalu berhenti. */
 export const Rentang: React.FC<{dari: string; ke: string; at: number; ke_at?: number; out?: number; y: number; z?: number; x?: number}> = ({dari, ke, at, ke_at = at + 0.35, out = 1e9, y, z = 120, x = VW / 2}) => {
-  const t = useT(); if (t < at || t >= out) return null; const g = z * 1.15;
-  const D = (s: string, a: number, kanan: boolean) => t < a ? null : <div data-w={s} data-z={z} style={{position: 'absolute', left: kanan ? x + g * 0.72 : x - g * 0.72 - lebar(s, z, 'sans', 700), top: y - z * 0.86, fontFamily: 'IT', fontWeight: 700, fontSize: z, lineHeight: 1.12, letterSpacing: '-.058em', color: WHITE, textShadow: '0 4px 36px rgba(0,0,0,.45)'}}>{[...s].map((h, i) => { const henti = a + 0.16 + i * 0.13; return <span key={i} style={{opacity: t < henti ? 0.62 : 1}}>{t < henti && /\d/.test(h) ? Math.floor(random(`${s}${i}${Math.floor(t * 20)}`) * 10) : h}</span>; })}</div>;
-  return <>{D(dari, at, false)}<div style={{position: 'absolute', left: x - g * 0.5, top: y - z * 0.36, width: g * p(t, at + 0.05, at + 0.4), height: Math.max(4, z * 0.04), background: WHITE}} />{D(ke, ke_at, true)}</>;
+  const t = useT(); if (t < at - 0.1 || t > out + 0.3) return null; const g = z * 1.15, o = pergi(t, out, 0.3);
+  const D = (s: string, a: number, kanan: boolean) => t < a - 0.1 ? null : <div data-w={s} data-z={z} data-bebas={t < a + 0.5 || o > 0 ? 1 : 0} style={{position: 'absolute', left: kanan ? x + g * 0.72 : x - g * 0.72 - lebar(s, z, 'sans', 700), top: y - z * 0.86, fontFamily: 'IT', fontWeight: 700, fontSize: z, lineHeight: 1.12, letterSpacing: '-.058em', whiteSpace: 'pre', color: WHITE, textShadow: '0 4px 36px rgba(0,0,0,.45)'}}>{[...s].map((h, i) => <Gulir key={i} h={h} q={p(t, a - 0.1 + i * 0.07, a + 0.55 + i * 0.07, LUNCUR)} />)}</div>;
+  return <div style={{position: 'absolute', inset: 0, clipPath: o > 0 ? `inset(0 0 ${VH - y - z * 0.3 + o * z * 1.3}px 0)` : undefined, transform: `translateY(${-o * z * 0.5}px)`}}>{D(dari, at, false)}<div style={{position: 'absolute', left: x - g * 0.5, top: y - z * 0.36, width: g * p(t, at, at + 0.45, LUNCUR), height: Math.max(4, z * 0.04), background: WHITE}} />{D(ke, ke_at, true)}</div>;
 };
-/** Kata timbul: huruf berjatuhan dan berputar di ruang 3D lalu rapat, warnanya bergradasi aksen ke putih. Untuk satu kata kunci. */
+/** Kata timbul: huruf naik berurutan dari balik garis, tebal seperti dicetak, warnanya bergradasi aksen ke putih. Untuk satu kata kunci. */
 export const Timbul: React.FC<{c: string; at: number; out?: number; x?: number; y: number; z: number; w?: number; balik?: boolean; maks?: number; warna?: string; akhir?: string; bebas?: boolean}> = ({c, at, out = 1e9, x = VW / 2, y, z: z0, w = 760, balik, maks = VW - 156, warna = YEL, akhir = WHITE, bebas}) => {
-  const t = useT(); if (t < at || t >= out + 0.14) return null;
-  const z = Math.min(z0, (z0 * maks) / lebar(c, z0, 'sans', w)), L = lebar(c, z, 'sans', w), H = hurufKe(c), n = Math.max(1, H.length - 1), o = p(t, out, out + 0.14, IN), siap = t > at + n * 0.028 + 0.4;
-  return <div data-w={c} data-z={z} data-bebas={bebas || !siap || o > 0 ? 1 : 0} style={{position: 'absolute', left: x - L / 2, top: y - z * 0.86, fontFamily: 'IT', fontWeight: w, fontSize: z, lineHeight: 1.12, letterSpacing: '-.058em', wordSpacing: '.075em', whiteSpace: 'pre', opacity: 1 - o, transform: `scale(${1 + o * 0.12})`}}>
-    {H.map((h, i) => { const s = at + i * 0.028, k = p(t, s, s + 0.42), q = 1 - k, r = (f: string) => random(`${c}${i}${f}`) - 0.5, m = balik ? 1 - i / n : i / n, col = campur(warna, akhir, Math.min(1, m * 1.25)), d = campur(col, INK, 0.62);
-      return <span key={i} style={{display: 'inline-block', color: col, opacity: Math.min(1, k * 2.4), transform: `perspective(900px) translate3d(${r('x') * q * z}px,${(r('y') - 0.35) * q * z}px,${q * 260}px) rotateX(${q * 95 * Math.sign(r('a') || 1)}deg) rotateZ(${r('b') * q * 130}deg)`, filter: q > 0.04 ? `blur(${q * 9}px)` : undefined, textShadow: `0 1px 0 ${d}, 0 2px 0 ${d}, 0 4px 0 ${d}, 0 6px 0 ${d}, 0 14px 22px rgba(0,0,0,.5)`}}>{h}</span>; })}
+  const t = useT(); if (t < at - 0.07 || t > out + 0.44) return null;
+  const z = Math.min(z0, (z0 * maks) / lebar(c, z0, 'sans', w)), L = lebar(c, z, 'sans', w);
+  return <div data-w={c} data-z={z} data-bebas={bebas || t < at + 0.5 || t > out ? 1 : 0} style={{position: 'absolute', left: x - L / 2, top: y - z * 0.86, fontFamily: 'IT', fontWeight: w, fontSize: z, lineHeight: 1.12, letterSpacing: '-.058em', wordSpacing: '.075em', whiteSpace: 'pre', transform: `scale(${mix(1.06, 1, p(t, at - 0.07, at + 0.8, LUNCUR)).toFixed(4)})`, transformOrigin: '50% 80%'}}>
+    <Naik c={c} at={at} out={out} huruf d={0.52} gaya={(i, n) => { const m = balik ? 1 - i / Math.max(1, n - 1) : i / Math.max(1, n - 1), col = campur(warna, akhir, Math.min(1, m * 1.25)), d = campur(col, INK, 0.62); return {color: col, textShadow: `0 1px 0 ${d}, 0 2px 0 ${d}, 0 4px 0 ${d}, 0 6px 0 ${d}, 0 14px 22px rgba(0,0,0,.5)`}; }} />
   </div>;
 };
-/** Judul serif + penjelasan yang terketik per kata. isi harus benar: jangan mengarang definisi. */
+/** Judul serif + penjelasan yang muncul kata demi kata. isi harus benar: jangan mengarang definisi. */
 export const Definisi: React.FC<{judul: string; isi: string; at: number; out?: number; x?: number; y?: number; lebarTeks?: number; laju?: number}> = ({judul, isi, at, out = 1e9, x = 90, y = VH * 0.42, lebarTeks = VW - 180, laju = 0.055}) => {
-  const t = useT(); if (t < at || t >= out) return null;
-  return <><Kedip c={judul} at={at} out={out} x={x} y={y} z={104} k="serif" al="l" maks={lebarTeks} />
-    <div style={{position: 'absolute', left: x + 4, top: y + 44, width: lebarTeks, fontFamily: 'IT', fontWeight: 480, fontSize: 46, lineHeight: 1.3, letterSpacing: '-.03em', color: hex(WHITE, 0.86)}}>{isi.split(' ').map((q, i) => <span key={i} style={{opacity: kedip(t, at + 0.25 + i * laju, 0.14)}}>{q} </span>)}</div></>;
+  const t = useT(); if (t < at - 0.07 || t > out + 0.44) return null; const o = pergi(t, out, 0.3);
+  return <><Kata c={judul} at={at} out={out} x={x} y={y} z={104} k="serif" al="l" maks={lebarTeks} />
+    <div style={{position: 'absolute', left: x + 4, top: y + 44, width: lebarTeks, fontFamily: 'IT', fontWeight: 480, fontSize: 46, lineHeight: 1.3, letterSpacing: '-.03em', color: hex(WHITE, 0.86), opacity: 1 - o, transform: `translateY(${-o * 40}px)`}}>{isi.split(' ').map((q, i) => { const k = p(t, at + 0.15 + i * laju, at + 0.5 + i * laju, LUNCUR); return <React.Fragment key={i}><span style={{display: 'inline-block', opacity: k, transform: `translateY(${((1 - k) * 0.5).toFixed(3)}em)`}}>{q}</span> </React.Fragment>; })}</div></>;
 };
 /** Nama + jabatan pembicara, muncul sekali di awal. */
-export const Nama: React.FC<{nama: string; jabatan?: string; at: number; out?: number; x?: number; y?: number}> = ({nama, jabatan, at, out, x = 84, y = VH * 0.77}) => <><Kedip c={nama} at={at} out={out} x={x} y={y} z={58} w={640} al="l" />{jabatan ? <Kedip c={jabatan} at={at + 0.1} out={out} x={x} y={y + 58} z={44} w={440} al="l" /> : null}</>;
-/** Label selotip untuk kolase: huruf tebal di pita warna, terbuka dari kiri. */
+export const Nama: React.FC<{nama: string; jabatan?: string; at: number; out?: number; x?: number; y?: number}> = ({nama, jabatan, at, out, x = 84, y = VH * 0.77}) => <><Kata c={nama} at={at} out={out} x={x} y={y} z={58} w={640} al="l" />{jabatan ? <Kata c={jabatan} at={at + 0.1} out={out} x={x} y={y + 58} z={44} w={440} al="l" /> : null}</>;
+/** Label selotip untuk kolase: huruf tebal di pita warna. Pita dan tulisannya ditarik bersama dari kiri dengan ujung sobek, mendarat dengan ayunan kecil; pergi = tergulung ke kanan. */
 export const Selotip: React.FC<{c: string; at: number; x: number; y: number; z?: number; r?: number; bg?: string; col?: string; maks?: number; out?: number}> = ({c, at, x, y, z: z0 = 84, r = -2, bg = YEL, col = '#111111', maks = VW - 60 - x, out = 1e9}) => {
-  const t = useT(); if (t < at || t >= out) return null; const z = Math.min(z0, (z0 * maks) / (lebar(c, z0, 'sans', 860) + z0 * 0.6)), k = p(t, at, at + 0.26);
-  return <div data-w={c} data-tag="1" data-z={z} data-bebas={k < 0.9 ? 1 : 0} style={{position: 'absolute', left: x, top: y - z, transform: `rotate(${r}deg)`, transformOrigin: '0 50%'}}><div style={{background: bg, color: col, padding: `${z * 0.02}px ${z * 0.3}px ${z * 0.08}px`, fontFamily: 'IT', fontWeight: 860, fontSize: z, lineHeight: 1.12, letterSpacing: '-.05em', wordSpacing: '.075em', whiteSpace: 'pre', clipPath: `polygon(0 6%, 1.2% 0, ${k * 100}% 0, ${k * 100 - 1}% 38%, ${k * 100}% 62%, ${k * 100 - 1.2}% 100%, 0.8% 100%, 0 70%)`}}>{c}</div></div>;
+  const t = useT(); if (t < at - 0.1 || t > out + 0.3) return null; const z = Math.min(z0, (z0 * maks) / (lebar(c, z0, 'sans', 860) + z0 * (0.6 + c.length * 0.026))), k = p(t, at - 0.1, at + 0.38, LUNCUR), o = pergi(t, out, 0.3), A = k * 101.2, B = o * 101.2;
+  const sb = (n: number) => random(`st${c}${n}`) * 1.1, kanan = [0, 0.22, 0.45, 0.7, 1].map((f, i) => `${(A - sb(i) - (i % 2 ? 0.9 : 0)).toFixed(2)}% ${f * 100}%`), kiri = [1, 0.74, 0.5, 0.25, 0].map((f, i) => `${(B + sb(i + 9) * (i % 2 ? 1 : 0.2)).toFixed(2)}% ${f * 100}%`);
+  return <div data-w={c} data-tag="1" data-z={z} data-bebas={k < 0.9 || o > 0 ? 1 : 0} style={{position: 'absolute', left: x, top: y - z, transform: `rotate(${(r + (1 - k) * 3 * (r < 0 ? 1 : -1) + ayun(t, at + 0.12, 0.7)).toFixed(3)}deg)`, transformOrigin: '0 50%', filter: 'drop-shadow(0 7px 7px rgba(0,0,0,.22))'}}><div style={{background: bg, color: col, padding: `${z * 0.02}px ${z * 0.3}px ${z * 0.08}px`, fontFamily: 'IT', fontWeight: 860, fontSize: z, lineHeight: 1.12, letterSpacing: '-.032em', wordSpacing: '.05em', whiteSpace: 'pre', clipPath: `polygon(${[...kanan, ...kiri].join(',')})`}}><span style={{display: 'inline-block', transform: `translateX(${((1 - k) * -0.5).toFixed(3)}em)`}}>{c}</span></div></div>;
 };
 
 /* ---------- coretan tangan ---------- */
 /** Coretan yang tergambar sendiri dan bergetar pelan seperti gambar tangan. x, y = tengah (panah: ekor). */
 export const Coret: React.FC<{j: 'hati' | 'lingkar' | 'oval' | 'ombak' | 'garis' | 'panah' | 'percik' | 'gelembung' | 'silang'; at: number; out?: number; x: number; y: number; s?: number; h?: number; r?: number; col?: string; tebal?: number; d?: number}> = ({j, at, out = 1e9, x, y, s = 200, h, r = 0, col = WHITE, tebal = 7, d = 0.45}) => {
-  const t = useT(); if (t < at || t >= out + 0.12) return null;
-  const f = Math.floor(t * 8) % 4, g = (i: number) => (random(`${j}${x}${i}${f}`) - 0.5) * s * 0.022, k = p(t, at, at + d, SOFT), H = h ?? s * (j === 'oval' ? 0.5 : 1);
+  const t = useT(); if (t < at || t >= out + 0.3) return null;
+  const f = Math.floor(t * 8) % 4, hps = pergi(t, out, 0.3), g = (i: number) => (random(`${j}${x}${i}${f}`) - 0.5) * s * 0.022, k = p(t, at, at + d, SOFT), H = h ?? s * (j === 'oval' ? 0.5 : 1);
   const ring = (cx: number, cy: number, a: number, b: number, q = 0) => Array.from({length: 19}).map((_, i) => { const u = (i / 18) * 6.6 - 1.7; return [cx + Math.cos(u) * (a + g(i + q)) + (i > 16 ? a * 0.03 : 0), cy + Math.sin(u) * (b + g(i + q + 30))]; }).reduce((d, m, i, L) => { if (!i) return `M${m[0].toFixed(1)} ${m[1].toFixed(1)}`; const n = L[i + 1]; return d + (n ? `Q${m[0].toFixed(1)} ${m[1].toFixed(1)} ${((m[0] + n[0]) / 2).toFixed(1)} ${((m[1] + n[1]) / 2).toFixed(1)}` : `L${m[0].toFixed(1)} ${m[1].toFixed(1)}`); }, '');
   const D: Record<string, string[]> = {
     hati: [`M0 ${s * 0.42} C${-s * 0.2 + g(1)} ${s * 0.2} ${-s * 0.56 + g(2)} ${-s * 0.02} ${-s * 0.48} ${-s * 0.26 + g(3)} C${-s * 0.4} ${-s * 0.5} ${-s * 0.1} ${-s * 0.48 + g(4)} 0 ${-s * 0.2} C${s * 0.1} ${-s * 0.48 + g(5)} ${s * 0.4} ${-s * 0.5} ${s * 0.48 + g(6)} ${-s * 0.26} C${s * 0.56 + g(7)} ${-s * 0.02} ${s * 0.2} ${s * 0.2 + g(8)} 0 ${s * 0.42}`],
@@ -91,11 +86,11 @@ export const Coret: React.FC<{j: 'hati' | 'lingkar' | 'oval' | 'ombak' | 'garis'
     gelembung: [ring(0, 0, s * 0.24, s * 0.24), ring(s * 0.42, -s * 0.24, s * 0.15, s * 0.15, 9), ring(s * 0.64, -s * 0.44, s * 0.07, s * 0.07, 20)],
     silang: [`M${-s / 2} ${-s / 2}L${s / 2} ${s / 2}`, `M${s / 2} ${-s / 2}L${-s / 2} ${s / 2}`],
   };
-  return <svg style={{position: 'absolute', left: x, top: y, overflow: 'visible', width: 1, height: 1, opacity: 1 - p(t, out, out + 0.12, LIN)}}><g transform={`rotate(${r})`} fill="none" stroke={col} strokeWidth={tebal} strokeLinecap="round" strokeLinejoin="round">{D[j].map((q, i) => <path key={i} d={q} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - p(k, (i / D[j].length) * 0.5, (i / D[j].length) * 0.5 + 0.5, LIN)} opacity={k > 0.01 ? 1 : 0} />)}</g></svg>;
+  return <svg style={{position: 'absolute', left: x, top: y, overflow: 'visible', width: 1, height: 1}}><g transform={`rotate(${r})`} fill="none" stroke={col} strokeWidth={tebal} strokeLinecap="round" strokeLinejoin="round">{D[j].map((q, i) => <path key={i} d={q} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - p(k, (i / D[j].length) * 0.5, (i / D[j].length) * 0.5 + 0.5, LIN) - hps} opacity={k > 0.01 ? 1 : 0} />)}</g></svg>;
 };
 
 /* ---------- transisi ---------- */
-/** Blok glitch: beberapa persegi menegatifkan gambar di sekitar sambungan. Taruh paling akhir di Kanvas. seed mengubah susunannya. */
+/** BUKAN gaya baku; pakai hanya kalau diminta. Blok glitch: beberapa persegi menegatifkan gambar di sekitar sambungan. Taruh paling akhir di Kanvas. seed mengubah susunannya. */
 export const Blok: React.FC<{at: number; len?: number; seed?: string}> = ({at, len = 0.34, seed = ''}) => {
   const t = useT(); if (t < at - 0.07 || t > at + len) return null; const g = (i: number, a: number) => (seed ? (random(`${seed}${at}${i}`) - 0.5) * a : 0), balik = seed && random(`${seed}${at}`) > 0.5;
   const B = [[0, 0, 0.25, 0.12, -0.07, len * 0.8], [0.36, 0.21, 0.64, 0.115, -0.034, len], [0, 0.435, 0.36, 0.115, 0, len * 0.9], [0, 0.75, 0.96, 0.05, 0.1, len], [0.64, 0.962, 0.36, 0.028, 0.067, len * 0.85]];
@@ -168,23 +163,25 @@ export const Bidang: React.FC<{bentuk?: Bentuk; warna?: string}> = ({bentuk = GA
     : bentuk === 'kuas' ? <>{[0, 1, 2, 3, 4].map((i) => <div key={i} style={{...b, inset: 'auto', left: `${-9 + random(`ks${i}`) * 9}%`, top: `${i * 19.5}%`, width: `${104 + random(`kw${i}`) * 12}%`, height: '25%', borderRadius: '30px 90px 40px 110px / 60px 40px 80px 50px', transform: `rotate(${(random(`kr${i}`) - 0.5) * 3}deg)`, background: warna}} />)}</>
     : <div style={b} />}</div>;
 };
-/** Kolase kertas: blok warna, kata raksasa tercetak, potongan orang hitam putih, selotip. orang = potongan dari footage sendiri; gambar = file PNG tembus di media/gambar. */
+/** warna tulisan yang terbaca di atas bidang warna */
+const tinta = (bg: string) => { const L = (c: string) => { const n = parseInt(c.slice(1), 16), f = (v: number) => (v /= 255) <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return 0.2126 * f(n >> 16) + 0.7152 * f((n >> 8) & 255) + 0.0722 * f(n & 255); }; const d = gelap(bg, 0.86), k = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); return k(L(bg), L(d)) >= 3.6 ? d : '#FFFAF2'; };
+/** Kolase kertas berlapis: bidang, orang, dan label bergeser dengan kecepatan berbeda saat kamera merayap. Blok warna, kata raksasa tercetak, potongan orang hitam putih, selotip. orang = potongan dari footage sendiri; gambar = file PNG tembus di media/gambar. */
 export const Kolase: React.FC<{a: number; b: number; judul?: Bag; atas?: Bag; label?: (Bag & {x?: number; y?: number; r?: number; bg?: string; col?: string; z?: number})[]; orang?: {cam: Cam; clip?: string; t0?: number}; gambar?: string; warna?: string; tengah?: React.ReactNode; kertas?: Kertas; bentuk?: Bentuk; children?: React.ReactNode}> = ({a, b, judul, atas, label = [], orang, gambar, warna = RED, tengah, kertas = GAYA.kertas, bentuk = GAYA.bentuk, children}) => {
-  const t = useT(), k = p(t, a, b, LIN), i = p(t, a, a + 0.5), up = (d: number) => (1 - p(t, a + d, a + d + 0.5)) * 900, bx = VW * 0.16, by = VH * 0.24, bw = VW * 0.7, bh = VH * 0.46;
-  const zj = judul ? Math.min(300, (300 * (bw + 60)) / lebar(judul.c, 300, 'sans', 900)) : 0;
+  const t = useT(), bx = VW * 0.16, by = VH * 0.24, bw = VW * 0.7, bh = VH * 0.46, arah = random(`ar${a}`) > 0.5 ? 1 : -1, fb = (s: number) => ({x: 0, y: (1 - masuk(s, a)) * (VH - by + 120)}), fo = (s: number) => ({x: 0, y: (1 - masuk(s, a + 0.05)) * VH * 0.82}), i = masuk(t, a);
+  const zj = judul ? Math.min(300, (300 * bw * 0.93) / (lebar(judul.c, 300, 'sans', 900) + judul.c.length * 6.6)) : 0;
   return <AbsoluteFill style={{overflow: 'hidden'}}><AlasKertas jenis={kertas} warna={warna} />
-    <div style={{position: 'absolute', inset: 0, transform: `scale(${mix(1, 1.07, k)}) rotate(${mix(-0.6, 0.9, k)}deg)`}}>
-      <div style={{position: 'absolute', left: bx, top: by, width: bw, height: bh, transform: `translateY(${up(0)}px) rotate(${mix(6, -2.5, i)}deg)`}}><Bidang bentuk={bentuk} warna={warna} /></div>
-      {judul && t >= judul.at ? <div style={{position: 'absolute', left: bx - 30, width: bw + 60, top: by + 40, textAlign: 'center', fontFamily: 'IT', fontWeight: 900, fontSize: zj, lineHeight: 1, letterSpacing: '-.058em', color: kertas === 'gelap' ? '#FFFAF2' : gelap(warna, 0.86), whiteSpace: 'pre', transform: `rotate(-2.5deg)`, opacity: 0.94}}>{[...judul.c].map((h, j) => <span key={j} style={{display: 'inline-block', transform: `translateY(${(1 - p(t, judul.at + j * 0.03, judul.at + j * 0.03 + 0.3)) * -90}px) rotate(${(1 - p(t, judul.at + j * 0.03, judul.at + j * 0.03 + 0.35)) * (j % 2 ? 24 : -24)}deg)`, opacity: p(t, judul.at + j * 0.03, judul.at + j * 0.03 + 0.08, LIN)}}>{h === ' ' ? '\u00a0' : h}</span>)}</div> : null}
-    </div>
-    <div style={{position: 'absolute', inset: 0, transform: `translateY(${up(0.1)}px) scale(${mix(1, 1.13, k)})`, transformOrigin: '50% 100%', filter: 'drop-shadow(0 0 1px #fff) drop-shadow(0 22px 26px rgba(0,0,0,.38))'}}>
+    <Lapis z={0} a={a} b={b} arah={arah}><div style={{position: 'absolute', inset: 0, transform: `translateY(${fb(t).y.toFixed(2)}px)`}}><Laju {...cepat(fb, t)}>
+      <div style={{position: 'absolute', left: bx, top: by, width: bw, height: bh, transform: `rotate(${(mix(7, -2.5, i) + ayun(t, a + 0.1, 0.8)).toFixed(3)}deg)`}}><Bidang bentuk={bentuk} warna={warna} />
+        {judul && t > judul.at - 0.1 ? <div style={{position: 'absolute', left: 0, right: 0, top: 40, display: 'flex', justifyContent: 'center', fontFamily: 'IT', fontWeight: 900, fontSize: zj, lineHeight: 1, letterSpacing: '-.036em', color: tinta(warna), whiteSpace: 'pre'}}><Naik c={judul.c} at={judul.at} huruf d={0.5} /></div> : null}</div></Laju></div></Lapis>
+    {orang || gambar ? <Lapis z={1} a={a} b={b} arah={arah}><div style={{position: 'absolute', inset: 0, transform: `translateY(${fo(t).y.toFixed(2)}px)`}}><Laju {...cepat(fo, t)}><div style={{position: 'absolute', inset: 0, filter: 'drop-shadow(0 0 1px #fff) drop-shadow(0 22px 26px rgba(0,0,0,.38))'}}>
       {orang ? <Stage cam={orang.cam} clip={orang.clip} t0={orang.t0} plate={false} cut shadow={0} filter="grayscale(1) contrast(1.28) brightness(1.18)" /> : null}
       {gambar ? <Img src={foto(gambar)} style={{position: 'absolute', left: VW * 0.1, bottom: 0, width: VW * 0.8, height: VH * 0.62, objectFit: 'contain', objectPosition: '50% 100%', filter: 'grayscale(1) contrast(1.2)'}} /> : null}
-    </div>
-    {tengah}
-    {atas ? <Kedip c={atas.c} at={atas.at} x={VW / 2} y={VH * 0.16} z={96} k="serif" warna={warna} akhir={KERTAS[kertas].teks} /> : null}
-    {label.map((q, j) => <Selotip key={j} c={q.c} at={q.at} x={q.x ?? 60 + (j % 2) * 90} y={q.y ?? VH * 0.72 + j * 150} r={q.r ?? (j % 2 ? 1.5 : -2.5)} z={q.z ?? 104} bg={q.bg} col={q.col} />)}
-    {children}
+    </div></Laju></div></Lapis> : null}
+    {tengah ? <Lapis z={1} a={a} b={b} arah={arah}>{tengah}</Lapis> : null}
+    <Lapis z={2} a={a} b={b} arah={arah}>
+      {atas ? <Kata c={atas.c} at={atas.at} x={VW / 2} y={VH * 0.16} z={96} k="serif" warna={warna} akhir={KERTAS[kertas].teks} /> : null}
+      {label.map((q, j) => <Selotip key={j} c={q.c} at={q.at} x={q.x ?? 60 + (j % 2) * 90} y={q.y ?? VH * 0.72 + j * 150} r={q.r ?? (j % 2 ? 1.5 : -2.5)} z={q.z ?? 104} bg={q.bg} col={q.col} />)}
+      {children}</Lapis>
   </AbsoluteFill>;
 };
 /** Gambar/footage satu layar penuh yang mengecil menjadi bingkai di atas kertas putih. isi = gambar latarnya, children = teks di atasnya. */
@@ -202,22 +199,22 @@ export const LatarMeja: React.FC<{warna?: string; seed?: string}> = ({warna = '#
 export const KartuMiring: React.FC<{a: number; b: number; isi: {judul: string; sub?: string; at: number; foto?: string; warna?: string}[]; children?: React.ReactNode}> = ({a, b, isi, children}) => {
   const t = useT(), k = p(t, a, b, LIN), n = isi.length, h = Math.min(330, (VH * 0.74 - (n - 1) * 34) / n), top = (VH - n * h - (n - 1) * 34) / 2, W0 = Math.min(VW * 0.86, 1100), P0 = [YEL, '#2D7C95', RED, GRN, '#8A8F98'];
   return <AbsoluteFill><LatarMeja /><div style={{position: 'absolute', inset: 0, perspective: 1500}}><div style={{position: 'absolute', inset: 0, transformStyle: 'preserve-3d', transform: `rotateX(${mix(7, 3, k)}deg) rotateY(${mix(-17, -9, k)}deg) rotateZ(${mix(-4.5, -2.5, k)}deg) scale(${mix(1.03, 0.97, k)})`}}>
-    {isi.map((q, i) => { if (t < q.at) return null; const s = p(t, q.at, q.at + 0.5), c = q.warna ?? P0[i % 5]; return <div key={i} data-w={q.judul} data-tag="1" data-z={80} data-bebas="1" style={{position: 'absolute', left: (VW - W0) / 2, top: top + i * (h + 34), width: W0, height: h, overflow: 'hidden', borderRadius: 14, opacity: kedip(t, q.at), transform: `translate3d(${(1 - s) * -160}px,0,${(1 - s) * 260}px)`, filter: s < 0.9 ? `blur(${(0.9 - s) * 14}px)` : undefined, background: `linear-gradient(105deg, ${gelap(c, 0.5)}, ${gelap(c, 0.12)} 62%, ${campur(c, '#ffffff', 0.2)})`, boxShadow: '0 40px 70px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.3)'}}>
+    {isi.map((q, i) => { if (t < q.at - DULU) return null; const s = masuk(t, q.at), f = (u: number) => ({x: (masuk(u, q.at) - 1) * (VW + 260), y: 0}), c = q.warna ?? P0[i % 5]; return <div key={i} style={{position: 'absolute', left: (VW - W0) / 2, top: top + i * (h + 34), width: W0, height: h, transform: `translate3d(${f(t).x.toFixed(1)}px,0,${((1 - s) * 200).toFixed(1)}px) rotate(${((1 - s) * -5).toFixed(2)}deg)`}}><Laju {...cepat(f, t)} w={W0} h={h}><div data-w={q.judul} data-tag="1" data-z={80} data-bebas="1" style={{position: 'absolute', inset: 0, overflow: 'hidden', borderRadius: 14, background: `linear-gradient(105deg, ${gelap(c, 0.5)}, ${gelap(c, 0.12)} 62%, ${campur(c, '#ffffff', 0.2)})`, boxShadow: '0 40px 70px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.3)'}}>
       {q.foto ? <Img src={foto(q.foto)} style={{position: 'absolute', right: 0, top: 0, width: '58%', height: '100%', objectFit: 'cover', WebkitMaskImage: 'linear-gradient(90deg,transparent,#000 34%)', maskImage: 'linear-gradient(90deg,transparent,#000 34%)', transform: `scale(${mix(1.15, 1, s)})`}} /> : <div style={{position: 'absolute', right: 30, bottom: -h * 0.24, fontFamily: 'IS', fontStyle: 'italic', fontSize: h * 1.25, lineHeight: 1, color: hex(WHITE, 0.16)}}>{i + 1}</div>}
-      <div style={{position: 'absolute', left: 44, top: 0, bottom: 0, width: q.foto ? '52%' : '80%', display: 'flex', flexDirection: 'column', justifyContent: 'center', color: WHITE, fontFamily: 'IT'}}><div style={{fontWeight: 760, fontSize: Math.min(86, h * 0.29), lineHeight: 1.02, letterSpacing: '-.05em'}}>{q.judul}</div>{q.sub ? <div style={{marginTop: 12, fontWeight: 480, fontSize: 40, letterSpacing: '-.03em', opacity: 0.78}}>{q.sub}</div> : null}</div></div>; })}
+      <div style={{position: 'absolute', left: 44, top: 0, bottom: 0, width: q.foto ? '52%' : '80%', display: 'flex', flexDirection: 'column', justifyContent: 'center', color: WHITE, fontFamily: 'IT'}}><div style={{fontWeight: 760, fontSize: Math.min(86, h * 0.29), lineHeight: 1.02, letterSpacing: '-.05em'}}>{q.judul}</div>{q.sub ? <div style={{marginTop: 12, fontWeight: 480, fontSize: 40, letterSpacing: '-.03em', opacity: 0.78}}>{q.sub}</div> : null}</div></div></Laju></div>; })}
   </div></div>{children}</AbsoluteFill>;
 };
 /** Jendela aplikasi di tengah meja; kamera mundur dan benda-benda berdatangan mengelilinginya. sebar = detik kamera mundur. */
 export const Meja: React.FC<{a: number; b: number; sebar: number; judul?: string; geser?: number; isi: React.ReactNode; benda: {j: 'polaroid' | 'folder' | 'catatan' | 'pesan'; teks?: string; sub?: string; foto?: string}[]; children?: React.ReactNode}> = ({a, b, sebar, judul = '', geser = 0, isi, benda, children}) => {
-  const t = useT(), i = p(t, a, a + 0.45), k = p(t, sebar, sebar + 0.9, IO), s = mix(1.42, 0.98, k) + 0.05 * p(t, a, b, LIN), w = 500, h = 640;
+  const t = useT(), fj = (u: number) => ({x: 0, y: (1 - masuk(u, a)) * (VH * 0.5 + 420)}), i = masuk(t, a), k = p(t, sebar - 0.15, sebar + 0.85, IO), s = mix(1.42, 0.98, k) + 0.05 * p(t, a, b, LIN), w = 500, h = 640;
   const L = [[-385, -520], [300, -560], [365, -330], [-375, -250], [-365, 180], [365, 60], [-300, 520], [330, 480], [20, 610], [-20, -640]];
   const benda1 = (q: (typeof benda)[0]) => q.j === 'folder' ? <div style={{width: 200, height: 150, position: 'relative'}}><div style={{position: 'absolute', left: 0, top: 0, width: 90, height: 40, borderRadius: 14, background: '#3BA6DA'}} /><div style={{position: 'absolute', left: 0, right: 0, top: 18, bottom: 0, borderRadius: 14, background: 'linear-gradient(180deg,#7FD3F7,#48B4E6)'}} /><div style={{position: 'absolute', top: 160, left: -40, right: -40, textAlign: 'center', fontFamily: 'IT', fontWeight: 560, fontSize: 30, color: WHITE}}>{q.teks}</div></div>
     : q.j === 'polaroid' ? <div style={{position: 'relative', width: 190, padding: '12px 12px 44px', background: '#F6F3EC', boxSizing: 'border-box'}}>{q.foto ? <Img src={foto(q.foto)} style={{width: 166, height: 180, objectFit: 'cover', display: 'block'}} /> : <div style={{width: 166, height: 180, background: `linear-gradient(150deg, ${campur(YEL, INK, 0.35)}, ${INK})`, display: 'grid', placeItems: 'center', fontFamily: 'IS', fontStyle: 'italic', fontSize: 100, color: hex(WHITE, 0.6)}}>{(q.teks ?? '?')[0]}</div>}{q.foto && q.teks ? <div style={{position: 'absolute', left: 8, right: 8, bottom: 9, textAlign: 'center', fontFamily: 'IS', fontStyle: 'italic', fontSize: 27, lineHeight: 1, color: '#2A2320'}}>{q.teks}</div> : null}</div>
     : q.j === 'pesan' ? <div style={{width: 340, padding: '18px 24px', borderRadius: 26, background: 'rgba(250,250,248,.95)', color: '#16181A', fontFamily: 'IT', boxSizing: 'border-box'}}><div style={{fontWeight: 700, fontSize: 32, letterSpacing: '-.04em'}}>{q.teks}</div><div style={{fontWeight: 460, fontSize: 27, letterSpacing: '-.03em', opacity: 0.66}}>{q.sub}</div></div>
     : <div style={{width: 220, minHeight: 180, padding: 22, background: YEL, color: INK, fontFamily: 'IS', fontStyle: 'italic', fontSize: 46, lineHeight: 1.05, boxSizing: 'border-box'}}>{q.teks}</div>;
   return <AbsoluteFill><LatarMeja /><div style={{position: 'absolute', inset: 0, perspective: 1600}}><div style={{position: 'absolute', left: VW / 2, top: VH / 2 + geser, transformStyle: 'preserve-3d', transform: `rotateX(${mix(10, 4, k)}deg) rotateZ(${mix(-3, 1.2, p(t, a, b, SOFT))}deg) scale(${s})`}}>
-    {benda.slice(0, L.length).map((q, n) => { const at = sebar + 0.12 + n * 0.07, e = spr(t, at, 1.5, 6.5), [x, y] = L[n]; if (t < at) return null; return <div key={n} style={{position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) translate3d(${x * (1 - e) * 0.9}px,${y * (1 - e) * 0.9}px,${60 + (n % 3) * 50}px) rotate(${(random(`bd${n}`) - 0.5) * 22 + (1 - e) * 40}deg)`, boxShadow: q.j === 'folder' ? undefined : '0 26px 44px rgba(0,0,0,.42)', borderRadius: q.j === 'pesan' ? 26 : 2, opacity: Math.min(1, e * 2)}}>{benda1(q)}</div>; })}
-    <div style={{position: 'absolute', left: -w / 2, top: -h / 2, width: w, height: h, borderRadius: 16, overflow: 'hidden', background: '#111', opacity: kedip(t, a + 0.05, 0.26), transform: `translateZ(${(1 - i) * 200}px)`, boxShadow: '0 50px 90px rgba(0,0,0,.6)'}}><div style={{height: 46, background: '#EDECEA', display: 'flex', alignItems: 'center', gap: 9, paddingLeft: 16, fontFamily: 'IT', fontWeight: 560, fontSize: 22, color: '#555', letterSpacing: '-.02em'}}>{['#F2564B', '#F5BD3E', '#4FC14F'].map((c) => <div key={c} style={{width: 13, height: 13, borderRadius: 7, background: c}} />)}<span style={{marginLeft: 12}}>{judul}</span></div><div style={{position: 'absolute', left: 0, right: 0, top: 46, bottom: 0, overflow: 'hidden'}}><div style={{position: 'absolute', left: 0, top: (h - 46 - (VH * w) / VW) / 2, width: VW, height: VH, transform: `scale(${w / VW})`, transformOrigin: '0 0'}}>{isi}</div></div></div>
+    {benda.slice(0, L.length).map((q, n) => { const at = sebar + 0.3 + n * 0.06, [x, y] = L[n], jr = 900 / Math.hypot(x, y); if (t < at - DULU) return null; const e = masuk(t, at, 0.8), fm = (u: number) => { const z = (1 - masuk(u, at, 0.8)) * jr; return {x: x * z, y: y * z}; }; return <div key={n} style={{position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) translate3d(${fm(t).x.toFixed(1)}px,${fm(t).y.toFixed(1)}px,${60 + (n % 3) * 50}px) rotate(${((random(`bd${n}`) - 0.5) * 22 + (1 - e) * 30 + ayun(t, at + 0.15, 1.5)).toFixed(2)}deg)`, boxShadow: q.j === 'folder' ? undefined : '0 26px 44px rgba(0,0,0,.42)', borderRadius: q.j === 'pesan' ? 26 : 2}}>{benda1(q)}</div>; })}
+    <div style={{position: 'absolute', left: -w / 2, top: -h / 2, width: w, height: h, borderRadius: 16, overflow: 'hidden', background: '#111', transform: `translateY(${fj(t).y.toFixed(1)}px) rotate(${((1 - i) * 9).toFixed(2)}deg) translateZ(${((1 - i) * 120).toFixed(1)}px)`, boxShadow: '0 50px 90px rgba(0,0,0,.6)'}}><div style={{height: 46, background: '#EDECEA', display: 'flex', alignItems: 'center', gap: 9, paddingLeft: 16, fontFamily: 'IT', fontWeight: 560, fontSize: 22, color: '#555', letterSpacing: '-.02em'}}>{['#F2564B', '#F5BD3E', '#4FC14F'].map((c) => <div key={c} style={{width: 13, height: 13, borderRadius: 7, background: c}} />)}<span style={{marginLeft: 12}}>{judul}</span></div><div style={{position: 'absolute', left: 0, right: 0, top: 46, bottom: 0, overflow: 'hidden'}}><div style={{position: 'absolute', left: 0, top: (h - 46 - (VH * w) / VW) / 2, width: VW, height: VH, transform: `scale(${w / VW})`, transformOrigin: '0 0'}}>{isi}</div></div></div>
   </div></div>{children}</AbsoluteFill>;
 };
 // siluet orang berdiri, tinggi 180, kaki di y = 0

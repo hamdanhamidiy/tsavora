@@ -31,8 +31,8 @@ L=lambda h:.42 if 40<=h<=200 else .5
 utama=hx(hue,.82,L(hue)+.05 if kertas!='kraft' else .38);aksen=hx(a2,.95,.62 if not 215<=a2<=285 else .74)
 r={'sumber':nama,'hue':hue,'warna_dari':'footage' if hue in W else 'suasana','kertas':kertas,'bentuk':pilih('bentuk',['kotak','lingkaran','sobek','lengkung','belah','garis','kuas']),
  'huruf':pilih('huruf',['bawaan','archivo playfair-display','bricolage-grotesque instrument-serif','space-grotesk fraunces','sora lora','outfit cormorant-garamond','familjen-grotesk newsreader','unbounded cormorant-garamond']),
- 'transisi':pilih('transisi',['Blok + potong bersih','Raster + Dorong kiri','Batang + potong bersih','Dorong atas + Kilat','Raster + Blok','Leak aksen + Dorong kiri']),
- 'pembuka':pilih('pembuka',['strobo siluet','kolase penuh dengan pembicaranya di dalam','kartu foto berjatuhan lalu wajah','kata raksasa di belakang kepala','satu potongan foto besar + satu kata']),
+ 'transisi':pilih('transisi',['naik + kiri','naik + kanan + sapu sekali','buka + kiri','turun + kiri + buka sekali','sapu + naik','raster + kiri + buka sekali']),
+ 'pembuka':pilih('pembuka',['wajah dekat lalu kamera mundur halus','kolase penuh dengan pembicaranya di dalam','kartu foto berjatuhan lalu wajah','kata raksasa di belakang kepala','satu potongan foto besar + satu kata']),
  'susunan':pilih('susunan',['kolase utama, 2 kartu di belakang orang, 1 meja','kartu di belakang orang utama, 2 kolase','Bingkai dan KartuMiring berfoto utama, 1 kolase','kolase + potongan foto mengitari orang','meja di awal sebagai peta cerita, lalu kolase per gagasan','kolase utama, 1 adegan penjelas (./ilustrasi), foto di samping kepala','2 adegan penjelas (./ilustrasi), 1 kolase, 1 FotoPenuh']),
  'penutup':pilih('penutup',['potongan foto kunci + selotip','Bingkai mengecil','kartu Penutup cahaya','meja dilihat dari jauh','wajah pembicara jadi kolase']),
  'tema':{'gelap':hx(hue,.32,.065),'terang':'#FFF9F2','aksen':aksen,'bahaya':utama,'aman':'#3DBE7B'}}

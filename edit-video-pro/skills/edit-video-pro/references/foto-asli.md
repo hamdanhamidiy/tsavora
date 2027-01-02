@@ -29,8 +29,8 @@ Pakai warna utama dari `racik.py` (`tema.bahaya`) sebagai `warna`, supaya garis 
 
 ## Komponen (`./foto`)
 
-- `<Potongan src at x y w dari="kiri|kanan|atas|bawah|pop" r balik pukul={detik} besar pergi={[detik, dx, dy]} miring={[[detik, derajat]]}>` satu potongan. Punya gerak sendiri: bergoyang halus, membesar pelan.
-- `<KartuFoto src at x y w h r putar={detik} src2 redup fokus>` kartu bersudut bulat. `putar` membalik kartu; tanpa `src2` fotonya jadi tercermin (cocok untuk "sebaliknya", "berbalik").
+- `<Potongan src at x y w dari="kiri|kanan|atas|bawah|pop" r balik pukul={detik} besar pergi={[detik, dx, dy]} miring={[[detik, derajat]]}>` satu potongan. `at` = saat mendarat; ia berangkat 0,3 dtk lebih awal dari luar layar dengan kabur gerak, lalu bergoyang halus. `out` = pergi lewat sisi datangnya, atau `ke`.
+- `<KartuFoto src at x y w h r putar={detik} src2 redup fokus>` kartu bersudut bulat, selalu utuh. Datang dari `dari` (1 kanan, -1 kiri), pergi ke seberangnya. `putar` membalik kartu; tanpa `src2` fotonya jadi tercermin (cocok untuk "sebaliknya", "berbalik").
 - `<KertasRemas at tinggi>` gunungan kertas jatuh (gagal, sia-sia, sampah).
 - `Kolase` punya `tengah={<Potongan .../>}`: di atas blok warna, di bawah selotip. `orang` = potongan pembicaranya sendiri, jadi ia tetap tampil di dalam kolase.
 - `Meja` menerima `foto` di polaroid beserta `teks` tulisan tangannya; `geser` menurunkan isi meja supaya ada ruang teks.

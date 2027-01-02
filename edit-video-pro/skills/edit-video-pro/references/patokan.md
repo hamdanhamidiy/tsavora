@@ -9,7 +9,7 @@ User mengirim empat video buatan skill ini sendiri (2026-12-30) dan meminta hasi
 | Panjang | 37-52 dtk, 9:16, 60 fps. Ini ukuran contohnya, bukan batas: panjang video mengikuti materi (`materi.md`) |
 | Wajah pembicara | 54-66 % durasi, latar studio abu gelap, wajah terang |
 | Perubahan gambar besar | tiap 1,3-2,2 dtk, terlama 4 dtk tanpa perubahan |
-| Potongan bersih | 13-17 per video |
+| Potongan bersih | 13-17 per video di contohnya. **Sejak 1.13.0 dikurangi**: hanya antara dua gambar pembicara (lihat Sambungan) |
 | Adegan grafis penuh | 5-8 per video, masing-masing 1-6 dtk |
 | Foto asli | 8-18 per video |
 | Warna | 1 alas kertas muda, 1 warna utama pekat, 1 warna label terang. Selain itu hanya hitam putih |
@@ -49,16 +49,32 @@ Benda contoh (toga) jangan dipakai di topik lain. Ganti dengan foto potongan ata
 - Letak: di atas kepala (garis dasar y 200-560) untuk kalimat utama, di dada (y 1250-1600) untuk label atau ekor kalimat. Dua tempat itu boleh terisi bersamaan. Tidak pernah di wajah.
 - Tiga macam label, satu macam per gagasan: kotak rata `Tag` (`tag: true` di `Susun`), selotip miring `Selotip`, pil `Tag round={0.6}`.
 - Di adegan wajah teks putih. Di atas kertas teks gelap (`col={INK}`), kata serif memakai warna utama.
-- Huruf muncul acak dari kabur ke tajam (`W`, `Susun`), 0,34 dtk, tepat saat diucapkan. Satu susunan 2-6 kata, lalu hilang bersama.
+- Kata naik dari balik garis dasarnya, berurutan dari kiri (`W`, `Susun`, `Kata`), 0,46 dtk, terbaca tepat saat diucapkan. Tidak berkedip, tidak acak. Satu susunan 2-6 kata, lalu naik pergi bersama lewat `out`.
+- Kata baru di tempat kata lama? `out` kata lama = 0,2-0,25 dtk sebelum `at` kata baru.
+- Nama Tuhan, nama orang, dan kata duka: tampil utuh dan tenang (`Kata` tanpa `huruf`), bukan huruf satu per satu.
 - Nama dan jabatan pembicara kecil di kiri, sekali, dalam 7 detik pertama atau saat ia pertama tampil dekat.
 - Pasangan huruf berganti tiap video (`racik.py`).
 
 ## Sambungan
 
-- Bakunya **potong bersih** di awal kalimat. Pada orang yang sama, ukuran `s` berubah minimal 20 %.
-- `Raster` (titik cetak membesar) dari wajah ke kertas: 1-3 per video. `Dorong` kiri dengan kabur: 1-2. `Batang`: paling banyak 1. `Blok`: sesuai kebutuhan, paling banyak 4 per 30 dtk.
-- **Jangan** membuat kartu berubah jadi latar, kisi foto, orbit kartu, atau huruf beterbangan. Itu `./mulus`, hanya kalau user memintanya.
-- Yang bergerak halus: benda masuk 0,3-0,5 dtk lalu mengapung pelan; kamera maju 5 % per adegan.
+User menyukai gaya kolasenya tetapi meminta gerak, efek, dan transisinya lebih halus, modern, dan profesional (2027-01). Gayanya tetap, cara berpindahnya yang berubah. Semua adegan ditulis di dalam `Rangkai` (`./sambung`):
+
+| `lewat` | Yang terlihat | Pakai untuk |
+|---|---|---|
+| `naik` / `turun` | lembar adegan baru menutup dari bawah / atas, didahului selembar kertas `warna` | wajah -> kolase, kertas, meja |
+| `kiri` / `kanan` | kamera bergeser ke adegan sebelah, kabur searah gerak | grafis -> wajah, pindah topik |
+| `sapu` | bidang `warna` melintas dan meninggalkan adegan baru | grafis -> grafis, puncak; paling banyak 2 |
+| `buka` | kartu di adegan lama membesar jadi adegan baru; `kotak={x, y, w, h, r}` = letak `KartuFoto` itu | kartu di belakang orang -> kolase; paling kuat, pakai 1-2 |
+| `raster` | titik-titik cetak membesar membuka adegan baru; `kotak={x, y, w: 0, h: 0}` = titik mulainya | wajah -> kertas, paling banyak 2 |
+| `potong` | ganti langsung | hanya dua gambar **pembicara** berurutan, `s` berubah minimal 20 % |
+
+- Jangan memakai `lewat` yang sama dua kali berurutan. Arah mengikuti arti: maju `kiri`, kembali `kanan`, menumpuk `naik`.
+- Frame pertama video tidak boleh kosong: kata atau benda pembuka diberi `at={-0.5}` supaya sudah tampil di detik 0.
+- `warna` lembar atau bidang = warna utama atau warna label video itu, bukan warna ketiga.
+- Kata terakhir adegan lama harus sudah terbaca 0,35 dtk sebelum detik sambungan. Adegan di bawah 0,9 dtk: pendekkan dengan `len: 0.5`, atau gabungkan dengan tetangganya.
+- `Blok` dan `strobo` bukan gaya baku: hanya kalau user meminta kesan glitch.
+- **Jangan** memakai kisi foto, orbit kartu, atau huruf beterbangan. Itu `./mulus`, hanya kalau user memintanya.
+- Benda masuk 0,72 dtk (0,3 dtk di antaranya sebelum `at`) lalu mengapung pelan, pergi 0,38 dtk. Kamera maju 5 % per adegan; di kolase, bidang, orang, dan label bergeser dengan kecepatan berbeda.
 - Suara: ucapan bersih + efek suara pelan. **Tidak ada backsound.**
 
 ## Empat contoh

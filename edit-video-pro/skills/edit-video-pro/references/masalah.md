@@ -17,7 +17,10 @@
 | Satu frame dari sudut kamera yang salah | `in`/`out` melewati pergantian kamera. Lihat daftar `pergantian kamera` dari `analisis.py`, geser 0,05 dtk |
 | `kamera sumber pindah di ujung klip` | `footage.py` menahan gambar 1-2 frame sendiri. Kalau lebih dari 3 frame, geser `out` |
 | `cek.mjs` macet atau error cache webpack | Beberapa proses membundel bersamaan. Jalankan satu per satu |
-| Adegan masuk `Raster`/`Batang` berdasar hitam | `Ad` adegan lama berakhir terlalu cepat; perpanjang sampai transisinya selesai |
+| Adegan masuk `Raster`/`Batang` berdasar hitam | Pakai `Rangkai` dengan `lewat: 'raster'`. Kalau tetap di luar Rangkai: `Ad` adegan lama berakhir terlalu cepat; perpanjang sampai transisinya selesai |
+| Dua kata bertumpuk sebentar saat berganti | `out` kata lama terlalu mepet. Pasang 0,2-0,25 dtk sebelum `at` kata baru |
+| Label atau kata terakhir keburu ditinggal kamera | Sambungan mulai 36 % lebih awal dari `a`. Majukan `at` kata itu, atau pendekkan dengan `len: 0.5` |
+| Benda tampak meloncat | Gerak buatan sendiri memakai `OUT` untuk jarak jauh. Ganti `masuk()` dan bungkus `Laju` |
 | Teks menyentuh wajah, rambut, atau HP | Ekor huruf g, j, p, y turun 0,2 kali ukurannya. Naikkan `y` atau `rapat` |
 | `irama.py` bilang terlalu lama tanpa perubahan | Di rentang itu tambah satu pergantian: `cam` lain, foto di samping kepala, atau kolase. Jangan menambah efek kosong |
 | `Tangga`, `Penggaris`: benda menabrak teks | Teks di atas y 480. `Penggaris`: `dasar` - `tinggi` - tinggi benda `puncak` harus tetap di bawah teks |

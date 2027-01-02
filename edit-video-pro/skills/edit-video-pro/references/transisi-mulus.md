@@ -1,6 +1,6 @@
 # Transisi mulus: estafet antar-aset (hanya kalau diminta)
 
-**Bukan gaya baku.** User sudah mencoba gaya ini sebagai baku (1.10.0) lalu meminta kembali ke gaya `patokan.md`. Pakai berkas ini hanya kalau user meminta transisi estafet, menyambung, atau sangat mulus di video itu. Kalau tidak diminta, abaikan seluruhnya.
+**Bukan gaya baku.** User sudah mencoba gaya ini sebagai baku (1.10.0) lalu meminta kembali ke gaya `patokan.md`. Pakai berkas ini hanya kalau user meminta transisi estafet, menyambung, atau sangat mulus di video itu. Kalau tidak diminta, abaikan seluruhnya: permintaan "lebih halus" atau "lebih modern" saja sudah dijawab `Rangkai` dan mesin gerak bawaan.
 
 Hasil bedah frame demi frame video referensi kiriman user (24,7 dtk, 2026-12-29), gaya transisi yang ia minta dipakai. Terukur dengan `scripts/irama.py --estafet`: **0 potongan keras, 13 perpindahan menyambung, tidak pernah diam**. Komponen: `./mulus`. Isi: [Kenapa mulus](#kenapa-terasa-mulus) · [Pilih estafet](#pilih-estafet) · [Komponen](#komponen) · [Contoh](#contoh) · [Kesalahan](#kesalahan-yang-membuatnya-kasar) · [Periksa](#periksa)
 

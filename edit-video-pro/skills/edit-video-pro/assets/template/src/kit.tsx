@@ -1,7 +1,7 @@
 /** Alat dasar: waktu, kamera di atas footage, teks, transisi, cahaya, pemeriksa tata letak.
  *  Semua waktu dalam DETIK di garis waktu video jadi. Semua posisi dalam piksel kanvas (VW x VH). */
 import React from 'react';
-import {AbsoluteFill, continueRender, delayRender, Easing, getInputProps, Img, interpolate, random, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, continueRender, delayRender, Easing, getInputProps, Img, interpolate, useCurrentFrame} from 'remotion';
 import P from '../project.json';
 import SEGS from '../media/segs.json';
 import WORDS from '../words.json';
@@ -35,6 +35,31 @@ export const mix = (a: number, b: number, k: number) => a + (b - a) * k;
 /** pergeseran waktu kecil untuk kabur gerak (mulus.tsx) */
 export const GeserWaktu = React.createContext(0);
 export const useT = () => useCurrentFrame() / FPS + React.useContext(GeserWaktu);
+
+/* ---------- mesin gerak ---------- */
+/** Kurva baku semua benda. LUNCUR: berangkat halus, cepat di tengah, mendarat panjang. LEPAS: pergi makin cepat. SAMBUNG: dua adegan bertukar tempat.
+ *  Jangan memakai OUT untuk benda yang menempuh jarak jauh: 80 % jalannya habis di 0,1 dtk pertama dan terlihat meloncat. */
+export const LUNCUR = Easing.bezier(0.3, 0, 0.1, 1), LEPAS = Easing.bezier(0.55, 0, 0.9, 0.5), SAMBUNG = Easing.bezier(0.5, 0, 0.15, 1);
+/** Kemajuan benda yang DATANG. Gerak mulai sebelum `at` dan di `at` sudah 3/4 jalan: benda mendarat di kata, dan frame pertama sesudah potongan tidak pernah kosong. */
+export const DULU = 0.3, LAMA = 0.72;
+export const masuk = (t: number, at: number, d = LAMA) => p(t, at - d * (DULU / LAMA), at + d * (1 - DULU / LAMA), LUNCUR);
+/** Kemajuan benda yang PERGI. Selesai di out + d. */
+export const pergi = (t: number, out: number, d = 0.34) => p(t, out, out + d, LEPAS);
+/** ayunan kecil sesudah mendarat (derajat), supaya benda terasa punya berat */
+export const ayun = (t: number, at: number, kuat = 1.4) => { const x = t - at - 0.06; return x <= 0 ? 0 : Math.sin(x * 9) * Math.exp(-x * 5) * kuat; };
+/** Kabur searah gerak. vx, vy = kecepatan piksel per detik; sudutnya mengikuti arah. Diam = tajam dan gratis. Ia mengisi kotak w x h dari induknya; `rana` = lama rana terbuka (detik). */
+export const Laju: React.FC<{vx: number; vy: number; w?: number; h?: number; rana?: number; maks?: number; children: React.ReactNode}> = ({vx, vy, w = VW, h = VH, rana = 0.018, maks = 30, children}) => {
+  const id = 'lj' + React.useId().replace(/\W/g, ''), s = Math.min(maks, Math.hypot(vx, vy) * rana * 0.29), on = s > 0.6, a = on ? (Math.atan2(vy, vx) * 180) / Math.PI : 0, D = Math.hypot(w, h) + s * 6 + 180;
+  return <div style={{position: 'absolute', left: 0, top: 0, width: w, height: h, transform: on ? `rotate(${a}deg)` : undefined, filter: on ? `url(#${id})` : undefined}}>
+    {on ? <svg width="0" height="0" style={{position: 'absolute'}}><filter id={id} filterUnits="userSpaceOnUse" x={(w - D) / 2} y={(h - D) / 2} width={D} height={D} colorInterpolationFilters="sRGB"><feGaussianBlur stdDeviation={`${s.toFixed(2)} 0.01`} /></filter></svg> : null}
+    <div style={{position: 'absolute', inset: 0, transform: on ? `rotate(${-a}deg)` : undefined}}>{children}</div></div>;
+};
+/** kecepatan (piksel per detik) dari fungsi letak */
+export const cepat = (f: (t: number) => {x: number; y: number}, t: number) => { const h = 0.5 / FPS, a = f(t - h), b = f(t + h); return {vx: (b.x - a.x) / (2 * h), vy: (b.y - a.y) / (2 * h)}; };
+/** Rentang resmi sebuah adegan di dalam Rangkai. Adegannya tampil sedikit lebih awal dan lebih lama daripada rentang ini, tetapi footage-nya tidak pernah pindah ke klip tetangga. */
+export const Rentang0 = React.createContext<{a: number; b: number; maju?: number} | null>(null); // maju = detik adegannya berjalan lebih dulu; footage tetap ikut suara
+/** Lapis kedalaman: benda depan bergeser lebih jauh daripada latar saat kamera merayap. z = 0 latar, 1 foto, 2 benda depan. a..b = rentang adegan. */
+export const Lapis: React.FC<{z: number; a: number; b: number; arah?: 1 | -1; children: React.ReactNode}> = ({z, a, b, arah = 1, children}) => { const t = useT(), k = p(t, a - 0.3, b + 0.3, LIN); return <div style={{position: 'absolute', inset: 0, transform: `translate(${(mix(-0.5, 0.5, k) * arah * [10, 30, 44][z]).toFixed(2)}px,${(mix(0.5, -0.5, k) * [6, 18, 28][z]).toFixed(2)}px) scale(${mix(1, [1.03, 1.07, 1.02][z], k)})`}}>{children}</div>; };
 export const spr = (t: number, a: number, f = 2.6, d = 7) => { const x = t - a; return x <= 0 ? 0 : 1 - Math.exp(-d * x) * Math.cos(f * 6.283 * x * 0.62); };
 /** guncangan 9-11 Hz: lebih cepat dari ini terlihat seperti gambar rusak, bukan hentakan */
 export const shake = (t: number, a: number, amp: number, len = 0.5) => { const x = t - a; if (x < 0 || x > len) return {x: 0, y: 0, r: 0}; const k = Math.pow(1 - x / len, 2) * amp; return {x: Math.sin(x * 58) * k, y: Math.cos(x * 71 + 1) * k * 0.8, r: Math.sin(x * 64) * k * 0.03}; };
@@ -55,11 +80,13 @@ export const frameOf = (t: number, clip?: string, t0?: number) => {
   const raw = Math.max(c.in, Math.min(c.out, c.in + t - (t0 ?? c.at))), i = Math.floor(raw * g.fps + 0.001) - g.first + 1;
   return {seg: c.id, g, n: String(Math.max(1, Math.min(g.akhir ?? g.n, i))).padStart(4, '0')};
 };
+/** waktu footage yang tetap di klip adegannya sendiri */
+export const diKlip = (t0: number, r: {a: number; b: number; maju?: number} | null, clip?: string) => { const t = t0 - (r?.maju ?? 0); if (!r || clip) return t; const c = (q: number) => CLIPS.find((k) => q < k.end - 1e-6) ?? CLIPS[CLIPS.length - 1]; return t < r.a ? Math.max(t, c(r.a + 1e-3)?.at ?? t) : t >= r.b ? Math.min(t, (c(r.b - 1e-3)?.end ?? t) - 1e-3) : t; };
 /** Kamera di atas footage. cx, cy = titik sumber (piksel video mentah) yang jatuh di tengah kanvas; s = pembesaran.
  *  cy kosong = tepi bawah footage menempel ke tepi bawah kanvas (aman untuk orang yang bicara).
  *  behind = isi di antara dinding dan orang. Dengan "wall": true dinding disambung ke atas, jadi s boleh lebih kecil dari ukuran penuh. */
 export const Stage: React.FC<{cam: Cam; clip?: string; t0?: number; t?: number; behind?: React.ReactNode; front?: React.ReactNode; children?: React.ReactNode; blur?: number; filter?: string; floor?: boolean; cut?: boolean; shadow?: number; plate?: boolean; style?: React.CSSProperties}> = ({cam, clip, t0, t: tx, behind, front, children, blur = 0, filter, floor, cut, shadow = 1, plate = true, style}) => {
-  const now = useT(), {seg, g, n} = frameOf(tx ?? now, clip, t0); const {r = 0, dx = 0, dy = 0} = cam; const FW = g.w, FH = g.h;
+  const now = diKlip(useT(), React.useContext(Rentang0), clip), {seg, g, n} = frameOf(tx ?? now, clip, t0); const {r = 0, dx = 0, dy = 0} = cam; const FW = g.w, FH = g.h;
   const s = Math.max(cam.s, VW / FW, g.wall ? 0 : VH / FH);
   let cx = cam.cx, cy = cam.cy ?? FH - VH / 2 / s;
   if (plate) cx = Math.max(VW / 2 / s, Math.min(FW - VW / 2 / s, cx)); // tepi kiri-kanan footage tidak pernah masuk kanvas
@@ -108,30 +135,37 @@ export const lebar = (c: string, z: number, k: Kind = 'sans', w = 760) => {
   ctx.font = `${k === 'ital' ? 'italic ' : ''}${k === 'sans' ? w : 400} ${z}px ${k === 'sans' ? 'IT' : 'IS'}`;
   return ctx.measureText(c).width + (c.length * TR[k] + (k === 'sans' ? 0.075 * (c.split(' ').length - 1) : 0)) * z;
 };
-export type WP = {c: string; at: number; out?: number; x: number; y: number; z: number; k?: Kind; w?: number; col?: string; glow?: boolean; al?: 'l' | 'c' | 'r'; r?: number; d?: number; dy?: number; seed?: string; style?: React.CSSProperties; order?: boolean; letter?: (i: number) => React.CSSProperties; blur?: number; od?: number; bebas?: boolean};
-/** Satu kata/frasa. Huruf muncul acak dari kabur ke tajam. x = tepi kiri/kanan/tengah (menurut al), y = garis dasar huruf, z = ukuran.
+export type WP = {c: string; at: number; out?: number; x: number; y: number; z: number; k?: Kind; w?: number; col?: string; glow?: boolean; al?: 'l' | 'c' | 'r'; r?: number; d?: number; style?: React.CSSProperties; order?: boolean; letter?: (i: number) => React.CSSProperties; blur?: number; od?: number; bebas?: boolean};
+/** Isi kalimat yang naik dari balik garis dasarnya, kata demi kata dari kiri (huruf = true: huruf demi huruf). Selalu utuh dan terbaca; tidak berkedip, tidak acak.
+ *  Keluar: naik melewati garis atas dengan urutan yang sama. */
+export const Naik: React.FC<{c: string; at: number; out?: number; d?: number; selang?: number; huruf?: boolean; dOut?: number; gaya?: (i: number, n: number) => React.CSSProperties}> = ({c, at, out = 1e9, d = 0.46, selang, huruf, dOut = 0.26, gaya}) => {
+  const t = useT(), H = (huruf ? [...c] : c.split(/( )/)).filter((x) => x !== ''), n = H.filter((x) => x !== ' ').length, g = selang ?? (huruf ? Math.min(0.026, 0.2 / n) : Math.min(0.06, 0.24 / n)); let i = -1;
+  return <>{H.map((h, j) => { if (h === ' ') return <span key={j} style={{display: 'inline-block'}}>{'\u00a0'}</span>; i++;
+    const k = p(t, at - 0.07 + i * g, at - 0.07 + i * g + d, LUNCUR), o = pergi(t, out + i * g * 0.3, dOut), y = (1 - k) * 1.12 - o * 1.16, r = (1 - k) * (huruf ? 7 : 3);
+    const bawah = mix(0.25, 1.2, p(k, 0.8, 1, LIN)), atas = mix(1.2, 0.02, p(o, 0, 0.12, LIN)); // topeng dibuka perlahan supaya bayangan huruf tidak muncul mendadak
+    return <span key={j} style={{display: 'inline-block', clipPath: k < 1 || o > 0 ? `inset(${-atas}em -.5em ${-bawah}em -.5em)` : undefined, opacity: k <= 0 || o >= 1 ? 0 : 1}}><span style={{display: 'inline-block', transformOrigin: '0 100%', transform: k < 1 || o > 0 ? `translateY(${y.toFixed(4)}em) rotate(${r.toFixed(2)}deg)` : undefined, ...(gaya ? gaya(i, n) : {})}}>{h}</span></span>; })}</>;
+};
+/** Satu kata/frasa, naik dari balik garis (Naik). x = tepi kiri/kanan/tengah (menurut al), y = garis dasar huruf, z = ukuran. order = huruf berurutan (kesan mengetik). letter = gerak per huruf buatan sendiri.
  *  bebas = boleh bertumpuk atau keluar kanvas (sengaja), dilewati pemeriksa. */
-export const W: React.FC<WP> = ({c, at, out = 1e9, x, y, z, k = 'sans', w = 760, col, glow, al = 'l', r = 0, d = 0.34, dy = 0.10, seed, style, order, letter, blur = 0, od = 0.2, bebas}) => {
-  const t = useT(); if (t < at || t > out + od + 0.02) return null;
-  const color = col ?? (glow ? YEL : WHITE);
-  const a = p(t, at, at + d + 0.14), o = p(t, out, out + od, IN); const n = c.length;
-  const bl = (1 - p(t, at, at + d, SOFT)) * z * 0.11 + o * z * 0.12 + blur;
+export const W: React.FC<WP> = ({c, at, out = 1e9, x, y, z, k = 'sans', w = 760, col, glow, al = 'l', r = 0, d = 0.46, style, order, letter, blur = 0, od = 0.26, bebas}) => {
+  const t = useT(); if (t < at - 0.07 || t > out + od + 0.16) return null;
+  const color = col ?? (glow ? YEL : WHITE), n = c.length, a = p(t, at, at + d * 0.7), o = p(t, out, out + od, LIN), per = order || letter;
   return (
-    <div data-w={c} data-z={z} data-bebas={bebas || o > 0.3 || a < 0.5 ? 1 : 0} style={{position: 'absolute', ...(al === 'l' ? {left: x} : al === 'r' ? {right: VW - x} : {left: x - 1500, width: 3000, textAlign: 'center'}), top: y - z * 0.86, fontFamily: k === 'sans' ? 'IT' : 'IS', fontStyle: k === 'ital' ? 'italic' : 'normal', fontWeight: k === 'sans' ? w : 400, fontSize: z, lineHeight: 1.12, letterSpacing: `${TR[k]}em`, wordSpacing: k === 'sans' ? '.075em' : undefined, whiteSpace: 'pre', color, transform: `translateY(${(1 - a) * dy * z - o * z * 0.08}px) rotate(${r}deg) scale(${mix(1.05, 1, a)})`, transformOrigin: al === 'l' ? '0 60%' : al === 'r' ? '100% 60%' : '50% 60%', opacity: 1 - o, filter: bl > 0.5 ? `blur(${bl.toFixed(2)}px)` : undefined, textShadow: glow ? glowOf(color.startsWith('#') ? color : YEL, 0.86 + 0.14 * Math.min(1, (t - at) * 2.2)) : (z < 90 ? '0 2px 22px rgba(0,0,0,.45)' : '0 4px 40px rgba(0,0,0,.28)'), ...style}}>
-      {[...c].map((ch, i) => { const q = order ? i / n : random(`${seed ?? c}${i}`); const s0 = at + q * d * 0.62; return <span key={i} style={{display: 'inline-block', opacity: p(t, s0, s0 + d * 0.5, LIN), ...(letter ? letter(i) : {})}}>{ch === ' ' ? '\u00a0' : ch}</span>; })}
+    <div data-w={c} data-z={z} data-bebas={bebas || o > 0.1 || a < 0.5 ? 1 : 0} style={{position: 'absolute', ...(al === 'l' ? {left: x} : al === 'r' ? {right: VW - x} : {left: x - 1500, width: 3000, textAlign: 'center'}), top: y - z * 0.86, fontFamily: k === 'sans' ? 'IT' : 'IS', fontStyle: k === 'ital' ? 'italic' : 'normal', fontWeight: k === 'sans' ? w : 400, fontSize: z, lineHeight: 1.12, letterSpacing: `${TR[k]}em`, wordSpacing: k === 'sans' ? '.075em' : undefined, whiteSpace: 'pre', color, transform: r ? `rotate(${r}deg)` : undefined, transformOrigin: al === 'l' ? '0 60%' : al === 'r' ? '100% 60%' : '50% 60%', filter: blur > 0.5 ? `blur(${blur.toFixed(2)}px)` : undefined, textShadow: glow ? glowOf(color.startsWith('#') ? color : YEL, 0.86 + 0.14 * Math.min(1, Math.max(0, t - at) * 2.2)) : (z < 90 ? '0 2px 22px rgba(0,0,0,.55)' : undefined), ...style}}>
+      {per ? [...c].map((ch, i) => { const s0 = at + (i / n) * d; return <span key={i} style={{display: 'inline-block', opacity: p(t, s0, s0 + 0.08, LIN) * (1 - o), ...(letter ? letter(i) : {})}}>{ch === ' ' ? '\u00a0' : ch}</span>; }) : <Naik c={c} at={at} out={out} d={d} dOut={od} />}
     </div>
   );
 };
 export type TP = {c: string; at: number; out?: number; x: number; y: number; z: number; bg?: string; col?: string; al?: 'l' | 'c' | 'r'; ital?: boolean; round?: number; r?: number; w?: number; d?: number; bebas?: boolean};
-/** Label stabilo: kotak menyapu dari kiri, kata menyusul. */
-export const Tag: React.FC<TP> = ({c, at, out = 1e9, x, y, z, bg = YEL, col, al = 'l', ital, round = 0.06, r = 0, w = 780, d = 0.3, bebas}) => {
-  const t = useT(); if (t < at || t > out + 0.22) return null;
-  const a = p(t, at, at + d, Easing.bezier(0.6, 0, 0.1, 1)), o = p(t, out, out + 0.18, IN); const [q1, q2, q3] = rgb(bg), gelap = (q1 * 299 + q2 * 587 + q3 * 114) / 1000 > 150;
+/** Label stabilo: kotak dan katanya terbuka bersama dari kiri, jadi tidak pernah ada kotak kosong. Pergi: menutup ke kanan. */
+export const Tag: React.FC<TP> = ({c, at, out = 1e9, x, y, z, bg = YEL, col, al = 'l', ital, round = 0.06, r = 0, w = 780, d = 0.46, bebas}) => {
+  const t = useT(); if (t < at - 0.07 || t > out + 0.26) return null;
+  const a = p(t, at - 0.07, at - 0.07 + d, LUNCUR), o = pergi(t, out, 0.26); const [q1, q2, q3] = rgb(bg), gelap = (q1 * 299 + q2 * 587 + q3 * 114) / 1000 > 150;
   return (
-    <div style={{position: 'absolute', ...(al === 'l' ? {left: x} : al === 'r' ? {right: VW - x} : {left: x - 1500, width: 3000, textAlign: 'center'}), top: y - z * 0.94, transform: `rotate(${r}deg)`, opacity: 1 - o, filter: o > 0 ? `blur(${o * 16}px)` : undefined}}>
-      <div data-w={c} data-tag="1" data-z={z} data-bebas={bebas || o > 0.3 || a < 0.5 ? 1 : 0} style={{position: 'relative', display: 'inline-block', padding: `${z * 0.06}px ${z * 0.2}px ${z * 0.1}px ${z * 0.17}px`, fontFamily: 'IT', fontWeight: w, fontStyle: ital ? 'italic' : 'normal', fontSize: z, lineHeight: 1.04, letterSpacing: '-.055em', whiteSpace: 'pre', color: col ?? (gelap ? '#14110A' : '#fff')}}>
-        <div style={{position: 'absolute', inset: 0, background: bg, borderRadius: z * round, clipPath: `inset(0 ${(1 - a) * 100}% 0 0 round ${z * round}px)`}} />
-        <span style={{position: 'relative'}}>{[...c].map((ch, i) => { const s0 = at + d * 0.25 + (i / c.length) * d * 0.7; return <span key={i} style={{display: 'inline-block', opacity: p(t, s0, s0 + 0.12, LIN), transform: `translateY(${(1 - p(t, s0, s0 + 0.24)) * 0.16}em)`}}>{ch === ' ' ? '\u00a0' : ch}</span>; })}</span>
+    <div style={{position: 'absolute', ...(al === 'l' ? {left: x} : al === 'r' ? {right: VW - x} : {left: x - 1500, width: 3000, textAlign: 'center'}), top: y - z * 0.94, transform: `rotate(${r}deg)`}}>
+      <div data-w={c} data-tag="1" data-z={z} data-bebas={bebas || o > 0.1 || a < 0.9 ? 1 : 0} style={{position: 'relative', display: 'inline-block', padding: `${z * 0.06}px ${z * 0.2}px ${z * 0.1}px ${z * 0.17}px`, fontFamily: 'IT', fontWeight: w, fontStyle: ital ? 'italic' : 'normal', fontSize: z, lineHeight: 1.04, letterSpacing: '-.055em', whiteSpace: 'pre', color: col ?? (gelap ? '#14110A' : '#fff'), clipPath: a < 1 || o > 0 ? `inset(0 ${((1 - a) * 100).toFixed(2)}% 0 ${(o * 100).toFixed(2)}% round ${z * round}px)` : undefined}}>
+        <div style={{position: 'absolute', inset: 0, background: bg, borderRadius: z * round}} />
+        <span style={{position: 'relative', display: 'inline-block', transform: `translateX(${((1 - a) * -0.35).toFixed(4)}em)`}}>{[...c].map((ch, i) => <span key={i} style={{display: 'inline-block'}}>{ch === ' ' ? '\u00a0' : ch}</span>)}</span>
       </div>
     </div>
   );
@@ -158,8 +192,8 @@ export const Leak: React.FC<{n: 'warm' | 'pink' | 'red' | 'aksen'; at: number; o
 export const Fx: React.FC<{n: string; o: number; style?: React.CSSProperties; blend?: any}> = ({n, o, style, blend = 'screen'}) => o <= 0.002 ? null : <Img src={`${HOST}/fx/${n}.jpg`} style={{position: 'absolute', left: 0, top: 0, width: VW, height: VH, mixBlendMode: blend, opacity: o, ...style}} />;
 /** blur searah gerak; pakai saat kamera menyapu cepat (bx mendatar, by tegak) */
 export const Dir: React.FC<{bx?: number; by?: number; id: string; children: React.ReactNode}> = ({bx = 0, by = 0, id, children}) => { const on = bx > 0.7 || by > 0.7; return <AbsoluteFill>{on ? <svg width="0" height="0" style={{position: 'absolute'}}><filter id={id} x="0" y="0" width="1" height="1" colorInterpolationFilters="sRGB"><feGaussianBlur stdDeviation={`${bx} ${by}`} edgeMode="duplicate" /></filter></svg> : null}<AbsoluteFill style={{filter: on ? `url(#${id})` : undefined}}>{children}</AbsoluteFill></AbsoluteFill>; };
-/** Dorong dua adegan bersambungan. arah: 'kiri'|'atas'. Bungkus adegan keluar dengan sisi="keluar", adegan masuk dengan sisi="masuk", keduanya aktif selama len. */
-export const Dorong: React.FC<{at: number; len?: number; arah?: 'kiri' | 'atas'; sisi: 'keluar' | 'masuk'; id: string; children: React.ReactNode}> = ({at, len = 0.38, arah = 'kiri', sisi, id, children}) => { const t = useT(), k = p(t, at, at + len, IO), b = bump(t, at, at + len) * 34, L = arah === 'kiri' ? VW : VH, v = sisi === 'keluar' ? -k * L : (1 - k) * L; return <div data-geser={k > 0.02 && k < 0.98 ? 1 : 0} style={{position: 'absolute', inset: 0}}><Dir id={id} bx={arah === 'kiri' ? b : 0} by={arah === 'atas' ? b : 0}><AbsoluteFill style={{transform: arah === 'kiri' ? `translateX(${v}px)` : `translateY(${v}px)`}}>{children}</AbsoluteFill></Dir></div>; };
+/** Dorong dua adegan bersambungan (cara lama; `Rangkai` di ./sambung mengatur ini sendiri). arah: 'kiri'|'atas'. Bungkus adegan keluar dengan sisi="keluar", adegan masuk dengan sisi="masuk", keduanya aktif selama len. */
+export const Dorong: React.FC<{at: number; len?: number; arah?: 'kiri' | 'atas'; sisi: 'keluar' | 'masuk'; id?: string; children: React.ReactNode}> = ({at, len = 0.62, arah = 'kiri', sisi, children}) => { const t = useT(), L = arah === 'kiri' ? VW : VH, f = (s: number) => { const k = p(s, at, at + len, SAMBUNG), v = sisi === 'keluar' ? -k * L : (1 - k) * L; return arah === 'kiri' ? {x: v, y: 0} : {x: 0, y: v}; }, q = f(t), k = p(t, at, at + len, SAMBUNG); return <div data-geser={k > 0.005 && k < 0.995 ? 1 : 0} style={{position: 'absolute', inset: 0}}><Laju {...cepat(f, t)} rana={0.012}><AbsoluteFill style={{transform: `translate(${q.x}px,${q.y}px)`}}>{children}</AbsoluteFill></Laju></div>; };
 export const Kilat: React.FC<{at: number; o?: number; d?: number}> = ({at, o = 0.6, d = 0.18}) => { const t = useT(); return t < at || t > at + d ? null : <AbsoluteFill style={{background: '#fff', opacity: (1 - p(t, at, at + d, LIN)) * o}} />; };
 export const Cahaya: React.FC<{x?: number; y?: number; r?: number; col?: string; o: number; kuat?: number}> = ({x = 50, y = 40, r = 700, col = YEL, o, kuat = 0.5}) => <AbsoluteFill style={{background: `radial-gradient(${r}px ${r}px at ${x}% ${y}%, ${hex(col, kuat)}, ${hex(col, 0)} 100%)`, opacity: o, mixBlendMode: 'screen'}} />;
 export const Neon: React.FC<{x: number; y: number; size: number; on: number}> = ({x, y, size, on}) => <>{[['neon_off', 1], ['neon', on]].map(([n, o]) => <Img key={n} src={`${HOST}/fx/${n}.jpg`} style={{position: 'absolute', left: x - size / 2, top: y - size / 2, width: size, height: size, mixBlendMode: 'screen', opacity: o as number}} />)}</>;

@@ -77,25 +77,32 @@ Gambar, teks, dan suara membaca file yang sama, jadi bibir, caption, dan efek se
 
 ## 4. Menulis `src/Main.tsx`
 
-**Mulai dari `references/patokan.md`: bedah empat video yang dikirim user sebagai contoh hasil yang ia mau. Itu gaya baku semua video.** Lalu `references/konsep-utama.md` untuk cara membuat tiap video tampil beda. Contoh kode utuh: `references/contoh-kolase.tsx`. Jalankan `scripts/racik.py` supaya tampilannya berbeda dari video sebelumnya. Lalu baca `references/gaya-modern.md` untuk paket dan komponen, lalu `references/komponen.md` untuk komponen dasar dan `references/gaya.md` untuk huruf, warna, dan suara. Sebelum menulis kode, tetapkan rencana 5 baris: satu kalimat inti video, paket, dua warna, foto dan adegan khas dari isi videonya, urutan transisi. Pilih yang berbeda dari video user sebelumnya. Pola dasarnya:
+**Mulai dari `references/patokan.md`: bedah empat video yang dikirim user sebagai contoh hasil yang ia mau. Itu gaya baku semua video.** Lalu `references/konsep-utama.md` untuk cara membuat tiap video tampil beda. Contoh kode utuh: `references/contoh-kolase.tsx`. Jalankan `scripts/racik.py` supaya tampilannya berbeda dari video sebelumnya. Lalu baca `references/gaya-modern.md` untuk paket dan komponen, lalu `references/komponen.md` untuk komponen dasar dan `references/gaya.md` untuk huruf, warna, dan suara. Sebelum menulis kode, tetapkan rencana 5 baris: satu kalimat inti video, paket, dua warna, foto dan adegan khas dari isi videonya, urutan sambungan (`lewat`). Pilih yang berbeda dari video user sebelumnya. Pola dasarnya:
 
 ```tsx
-import {Ad, CLIPS, Kanvas, Leak, Susun, T, W} from './kit';
-import {Bicara, Kartu, Penutup} from './adegan';
+import {CLIPS, Kanvas, Susun, T, W, YEL} from './kit';
+import {Bicara} from './adegan';
+import {Kolase, Selotip} from './modern';
+import {Potongan} from './foto';
+import {Rangkai} from './sambung';
 const c = Object.fromEntries(CLIPS.map((k) => [k.id, k]));   // c.a.at, c.a.end = detik di video jadi
 export const Main = () => (
   <Kanvas>
-    <Ad a={0} b={c.a.end}>
-      <Bicara a={0} b={c.a.end} cam={{cx: 640, s: 1.6}} pukul={T('stres')}
+    <Rangkai akhir={c.c.end} adegan={[
+      {a: 0, isi: <Bicara a={0} b={c.a.end} cam={{cx: 640, s: 1.6}} pukul={T('stres')}
         behind={<W c="stres." at={T('stres')} x={494} y={556} z={222} glow bebas />}>
         <Susun y={196} baris={[[{c: 'orang', at: T('orang'), z: 164}, {c: 'bule', at: T('bule'), z: 164}], [{c: 'jarang', at: T('jarang'), z: 186, k: 'ital'}]]} />
-      </Bicara>
-    </Ad>
-    <Leak n="warm" at={c.b.at} />
+      </Bicara>},
+      {a: c.b.at, lewat: 'naik', warna: YEL, isi: <Kolase a={c.b.at} b={c.b.end} atas={{c: 'yang penting', at: T('yang')}} tengah={<Potongan src="jam.webp" at={c.b.at} x={540} y={1100} w={700} />}>
+        <Selotip c="ISTIRAHAT" at={T('istirahat')} x={80} y={1600} z={170} /></Kolase>},
+      {a: c.c.at, lewat: 'kiri', isi: <Bicara a={c.c.at} b={c.c.end} cam={{cx: 640, s: 1.9}} />},
+    ]} />
   </Kanvas>
 );
 ```
 
+- **Semua adegan masuk ke satu `Rangkai`.** Ia yang mengatur tumpang tindihnya: adegan baru sudah bergerak sebelum detiknya, adegan lama tetap tampil sampai tertutup. `lewat` = cara masuk: `naik` `turun` `kiri` `kanan` `sapu` `buka` `raster` `potong` (pilihannya di `references/patokan.md`, Sambungan).
+- `at` = detik benda itu **mendarat**, bukan mulai bergerak. Komponen berangkat 0,3 dtk lebih awal sendiri; jangan menambah atau mengurangi waktu untuk mengakalinya.
 - `T('kata')` = saat kata itu diucapkan, `T('kata', 2)` = kemunculan kedua, `X('c', 'kata')` = kata itu di klip c (wajib kalau ada klip kait). **Jangan mengetik waktu caption dengan angka**: angka meleset begitu potongan digeser.
 - Pakai `Susun` untuk lebih dari satu kata. Jarak dan lebar dihitung sendiri. Menaruh kata dengan `W` satu per satu adalah sumber utama teks bertabrakan.
 - `cx`, `cy` di `cam` adalah titik di **video mentah** (piksel) yang jatuh di tengah kanvas. Baca dari `out/analisis.jpg`. Kosongkan `cy` untuk orang duduk atau berdiri.
@@ -132,7 +139,7 @@ Pilih adegan dari **arti kalimatnya**, bukan bergiliran:
 | Satu benda disebut sambil lalu | `Potongan` di samping kepala (`behind`) |
 | Penutup | foto kunci di `Kolase` + `Selotip`, atau `Penutup` |
 
-`Rentang` sampai `Timbul` ada di `./modern`, `Tangga` sampai `PitaPanah` di `./ilustrasi`, `Potongan` dan `KartuFoto` di `./foto`. `./mulus` (estafet) hanya kalau user meminta transisi menyambung: `references/transisi-mulus.md`.
+`Rentang` sampai `Timbul` ada di `./modern`, `Tangga` sampai `PitaPanah` di `./ilustrasi`, `Potongan` dan `KartuFoto` di `./foto`, `Rangkai` di `./sambung`. `./mulus` (estafet penuh, tanpa potongan sama sekali) hanya kalau user memintanya: `references/transisi-mulus.md`.
 
 Kalau tidak ada yang pas, **tulis adegan baru** dari alat di `kit.tsx`. Satu atau dua adegan khas yang dibuat khusus untuk isi videonya membuat hasil tidak terasa seperti template. **Bahan visual utama adalah foto asli yang mewakili kalimatnya**: baca `references/foto-asli.md`, buat tabel kalimat -> foto -> gerak, cari dan potong fotonya dengan `scripts/foto.py`. Pakai 10-18 foto untuk video 30-60 detik tanpa menunggu diminta. Benda 3D yang bercerita (`references/tiga-dimensi.md`) dipakai kalau user memintanya.
 
@@ -143,9 +150,10 @@ Kalau tidak ada yang pas, **tulis adegan baru** dari alat di `kit.tsx`. Satu ata
 2. **Adegan berganti tiap 1,5-4 detik**, mengikuti kalimat. Jangan memotong di tengah kata.
 3. **Kontras ukuran**: kata sambung kecil (62-92), kata kunci besar (164-312). Maksimal satu kata menyala per layar.
 4. **Teks tidak pernah menutup wajah.** Atas kepala atau dada ke bawah. Cek dengan mata di `out/lihat.jpg`, pemeriksa otomatis tidak mengenali wajah.
-5. **Potong bersih adalah sambungan utama**, tepat di awal kalimat. Transisi besar (`Raster`, `Dorong`, `Batang`, `Blok`) hanya di pergantian gagasan, sekitar 1 dari 3 sambungan.
-6. **Tiap gerakan besar punya bunyi**, dan suara orang selalu paling depan.
-7. **Jeda itu alat.** Setelah kalimat lucu atau berat, beri 0,3-0,5 detik.
+5. **Pindah dunia = ada yang membawa; orang yang sama = potong.** Wajah ke grafis dan sebaliknya selalu lewat benda atau kamera (`naik`, `sapu`, `kiri`, `buka`). Potong bersih hanya antara dua gambar pembicara.
+6. **Gerak punya berat.** Berangkat halus, cepat di tengah dengan kabur searah gerak, mendarat lembut. Tidak ada benda yang meloncat, memudar masuk, berkedip, atau hilang mendadak; semua yang datang juga pergi (`out`).
+7. **Tiap gerakan besar punya bunyi**, dan suara orang selalu paling depan.
+8. **Jeda itu alat.** Setelah kalimat lucu atau berat, beri 0,3-0,5 detik.
 
 ## 6. Suara
 

@@ -42,12 +42,14 @@ Geser ke warna merek atau footage. Satu aksen saja.
 
 ## Transisi
 
+Semua lewat `Rangkai` (`lewat`), lihat `patokan.md`.
+
 | Sambungan | Pilihan |
 |---|---|
-| Gagasan baru, suasana sama | `Leak` 'warm' atau 'aksen' |
-| Pindah tempat atau topik | `Dorong` 'kiri' |
-| Turun ke detail atau penjelasan | `Dorong` 'atas' |
-| Kejutan | potong langsung + `Kilat` + `hentak` |
+| Gagasan baru, suasana sama | `naik`, atau `Leak` 'warm' / 'aksen' untuk gaya Sinematik |
+| Pindah tempat atau topik | `kiri` |
+| Turun ke detail atau penjelasan | `naik`; dari kartu foto: `buka` |
+| Kejutan | `sapu` warna utama + `hentak` |
 | Masuk ke pikiran | kamera maju ke wajah (`cam2.s` besar, `fokus`), lalu adegan grafis |
 | Kalimat yang sama berlanjut | potong bersih, ubah `s` minimal 20% supaya tidak terasa melompat |
 
@@ -57,7 +59,7 @@ Jangan memakai transisi yang sama dua kali berturut-turut.
 
 | `k` | Pakai saat |
 |---|---|
-| `whoosh` | dorong, sapu kamera, kartu berbalik (`pan: [-0.8, 0.8]` mengikuti arah) |
+| `whoosh` | `kiri`, `kanan`, `sapu`, `naik`, kartu berbalik (`pan: [-0.8, 0.8]` mengikuti arah) |
 | `cahaya` | `Leak` |
 | `boom` | kata kunci menyala, kartu mendarat |
 | `hentak` | siluet, kejutan; maksimal 3 per menit |

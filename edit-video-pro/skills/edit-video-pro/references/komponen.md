@@ -1,6 +1,6 @@
 # Komponen
 
-Semua waktu = detik di video jadi. Semua posisi = piksel kanvas (`VW` x `VH`), kecuali `cam`. Isi: [Alat dasar](#alat-dasar) · [Teks](#teks) · [Kamera footage](#kamera-footage) · [Transisi dan cahaya](#transisi-dan-cahaya) · [Adegan](#adegan) · [Menulis adegan baru](#menulis-adegan-baru)
+Semua waktu = detik di video jadi. Semua posisi = piksel kanvas (`VW` x `VH`), kecuali `cam`. Isi: [Alat dasar](#alat-dasar) · [Mesin gerak](#mesin-gerak) · [Teks](#teks) · [Kamera footage](#kamera-footage) · [Transisi dan cahaya](#transisi-dan-cahaya) · [Adegan](#adegan) · [Menulis adegan baru](#menulis-adegan-baru)
 
 ## Alat dasar (`./kit`)
 
@@ -19,13 +19,28 @@ Semua waktu = detik di video jadi. Semua posisi = piksel kanvas (`VW` x `VH`), k
 | `hex('#rrggbb', o)`, `campur(a, b, k)` | warna tembus, campuran dua warna |
 | `INK` `WHITE` `YEL` `RED` `GRN` | tema: gelap, terang, aksen, bahaya, aman |
 | `<Kanvas>` | pembungkus wajib paling luar, berisi pemeriksa tata letak |
-| `<Ad a b>` | tampilkan isi hanya di antara a dan b |
+| `<Ad a b>` | tampilkan isi hanya di antara a dan b; untuk benda lepas, adegan memakai `Rangkai` |
+
+## Mesin gerak (`./kit`)
+
+Semua komponen bawaan sudah memakainya. Pakai juga saat menulis adegan sendiri, supaya rasanya sama.
+
+| Nama | Guna |
+|---|---|
+| `masuk(t, at, d=.72)` | 0..1 benda yang datang. Mulai 0,3 dtk **sebelum** `at`, di `at` sudah 3/4 jalan, jadi layar tidak pernah kosong sesudah sambungan. Cek tampil: `t < at - DULU` |
+| `pergi(t, out, d=.34)` | 0..1 benda yang pergi, makin cepat. Jauhnya harus sampai keluar layar |
+| `LUNCUR` `LEPAS` `SAMBUNG` | kurvanya: datang, pergi, dua adegan bertukar. Jangan memakai `OUT` untuk jarak di atas 200 px: benda meloncat |
+| `<Laju {...cepat(f, t)} w h rana>` | kabur searah gerak. `f(t) => {x, y}` = letak benda; `w`, `h` = kotak induknya. Diam = tajam dan gratis |
+| `ayun(t, at, derajat)` | ayunan kecil sesudah mendarat |
+| `<Lapis z a b arah>` | kedalaman: `z` 0 latar, 1 foto atau orang, 2 label. Pembungkus isi yang bergeser dengan laju berbeda |
+| `<Naik c at out huruf gaya>` | isi kalimat yang naik dari balik garis; dipakai `W`, `Kata`, `Timbul` |
+| `<Rangkai adegan akhir>` (`./sambung`) | semua adegan dan sambungannya, lihat `patokan.md` |
 
 ## Teks
 
 **`<Susun baris y | dasar x al maks out rapat>`** untuk beberapa kata. `baris` = daftar baris, tiap baris daftar `{c, at, z, k?, w?, col?, glow?, tag?, ital?, d?}`. `y` = garis dasar baris pertama, `dasar` = garis dasar baris terakhir. `al` = `'l' | 'c' | 'r'`. Baris yang terlalu lebar mengecil sendiri. `tag: true` = label warna aksen, `tag: RED` = label merah.
 
-**`<W c at out x y z k w col glow al r d order letter bebas>`** untuk satu kata bebas posisi. `k`: kosong = grotesk tegas, `'ital'` = serif miring, `'serif'`. `z` = ukuran, `y` = garis dasar, `r` = miring derajat, `d` = lama muncul, `order` = huruf berurutan (kesan mengetik), `letter={(i) => style}` = gerak per huruf. `bebas` = sengaja bertumpuk atau keluar tepi, dilewati pemeriksa.
+**`<W c at out x y z k w col glow al r d order letter bebas>`** untuk satu kata bebas posisi. `k`: kosong = grotesk tegas, `'ital'` = serif miring, `'serif'`. `z` = ukuran, `y` = garis dasar, `r` = miring derajat, `d` = lama muncul, `od` = lama pergi, `order` = huruf berurutan di tempat (kesan mengetik), `letter={(i) => style}` = gerak per huruf. `bebas` = sengaja bertumpuk atau keluar tepi, dilewati pemeriksa.
 
 **`<Tag c at out x y z bg al ital round r>`** label stabilo.
 
@@ -42,7 +57,7 @@ Semua waktu = detik di video jadi. Semua posisi = piksel kanvas (`VW` x `VH`), k
 | Komponen | Pakai untuk |
 |---|---|
 | `<Leak n="warm|pink|red|aksen" at flip o>` | menutup sambungan di detik `at`; taruh paling akhir di `Kanvas` |
-| `<Dorong at len=.38 arah="kiri|atas" sisi="keluar|masuk" id>` | dua adegan saling mendorong. Adegan masuk mulai di `at`, adegan keluar selesai di `at + len`, `id` harus unik |
+| `<Dorong at len=.62 arah="kiri|atas" sisi="keluar|masuk">` | cara lama mendorong dua adegan; `Rangkai` dengan `lewat: 'kiri'` mengaturnya sendiri |
 | `<Dir bx by id>` | blur searah gerak buatan sendiri |
 | `<Kilat at o>` | kilatan putih pendek saat hentakan |
 | `<Cahaya x y r col o kuat>` | cahaya lembut di belakang kata menyala |
@@ -69,14 +84,15 @@ Semua waktu = detik di video jadi. Semua posisi = piksel kanvas (`VW` x `VH`), k
 | `Gambar` | `src a b kotak?=[x, y, w, h]`; simpan file di `media/gambar/` |
 | `Penutup` | `a miring? tebal sub? warna?` |
 
-Teks berkedip, blok glitch, raster, panggung, kolase, meja, kerumunan, grafik: `./modern`, lihat `gaya-modern.md`. Tangga, timbangan, penggaris, panel foto, foto penuh, tulisan tangan, bingkai panah: `./ilustrasi`, lihat `patokan.md`.
+Kata, selotip, raster, panggung, kolase, meja, kerumunan, grafik: `./modern`, lihat `gaya-modern.md`. Tangga, timbangan, penggaris, panel foto, foto penuh, tulisan tangan, bingkai panah: `./ilustrasi`, lihat `patokan.md`.
 
 ## Menulis adegan baru
 
 ```tsx
 const Hujan: React.FC<{a: number; b: number}> = ({a, b}) => {
-  const t = useT(), masuk = p(t, a, a + 0.5), keluar = p(t, b - 0.25, b, IN);
-  return <AbsoluteFill style={{background: INK, opacity: 1 - keluar}}>{/* gambar dari t saja */}</AbsoluteFill>;
+  const t = useT(), f = (s: number) => ({x: 0, y: (1 - masuk(s, a)) * 1200 + pergi(s, b - 0.34) * 1400});
+  return <AbsoluteFill style={{background: INK}}><div style={{position: 'absolute', left: 240, top: 700, width: 600, height: 500, transform: `translateY(${f(t).y}px)`}}>
+    <Laju {...cepat(f, t)} w={600} h={500}><div style={{width: 600, height: 500, borderRadius: 40, background: WHITE}} /></Laju></div></AbsoluteFill>;
 };
 ```
 
