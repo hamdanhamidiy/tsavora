@@ -1,4 +1,7 @@
 // Orang latar acak per tema. Semua nilai sama dengan spek tokoh di tokoh.js.
+// Tema = nama di bawah, atau daftar pemeran sendiri: d.kerumunan(4, kotak, {tema: ['masinis', 'kuli', 'noni']})
+import {PEMERAN, peran} from './pemeran.js';
+import {gelapkan, terangkan} from './util.js';
 const pilih = (r, a) => a[Math.floor(r() * a.length)];
 const KULIT = ['#c98a5b', '#b87748', '#9c6238', '#d9a06e', '#7f4f2e'], RL = ['cepak', 'belah', 'ikal', 'jabrik', 'samping', 'botak'], RP = ['sanggul', 'kuncir', 'panjang', 'bob', 'kerudung'], HITAM = ['#1e1613', '#2b1d15', '#3a2a20', '#7b7672'];
 const TEMA = {
@@ -14,4 +17,24 @@ const TEMA = {
   koboi: (r, p) => ({jenisBaju: pilih(r, ['kemeja', 'jaket']), baju: pilih(r, ['#a8442f', '#6a7f9a', '#8a6a4a', '#4f6a4a']), motif: r() < 0.3 ? ['kotak', '#2f1f1a'] : null, topi: ['koboi', pilih(r, ['#8a5a30', '#4a3324', '#c9a06a'])], jenggot: !p && r() < 0.5 ? ['kumis', '#3a2a20'] : null, celana: '#4a5a7a', lengan: 0.94}),
   sekolah: (r, p) => ({anak: 1, jenisBaju: 'kemeja', baju: '#fbf7ee', celana: '#b8322b', celanaPendek: !p, topi: r() < 0.4 ? ['topi', '#b8322b'] : null, kacamata: r() < 0.25 ? 'bulat' : null}),
 };
-export const FIGURAN = (tema, r) => { if (!TEMA[tema]) throw new Error(`tema figuran "${tema}" tidak ada. Pilihan: ${Object.keys(TEMA).join(', ')}`); const p = r() < 0.42 && !['prajurit', 'samurai', 'pelaut', 'pekerja'].includes(tema), g = pilih(r, p ? RP : RL); return {kulit: pilih(r, KULIT), rambut: [g, g === 'kerudung' ? pilih(r, ['#4a8f9a', '#c96a7a', '#7a5aa0', '#e0c48a']) : pilih(r, HITAM)], tinggi: 0.93 + r() * 0.13, gemuk: r() < 0.25 ? r() : 0, lengan: 0.45, ...TEMA[tema](r, p)}; };
+// tema yang disusun dari pemeran siap pakai; yang ditulis dua kali lebih sering muncul
+const SUSUNAN = Object.fromEntries(Object.entries({
+  kolonial: 'meneer noni priyayi serdaduKnil kondektur pedagangTionghoa ibuDesa petaniJawa', pribumi: 'petaniJawa petaniJawa ibuDesa ibuDesa kuli priyayi pelajarStovia', pelabuhan: 'kuli kuli pelautBugis pelautBugis pedagangArab pedagangTionghoa saudagarVoc', keraton: 'abdiDalem abdiDalem dayang dayang priyayi prajuritJawa', majapahit: 'prajuritJawa dayang patih pertapa pelautBugis', kompeni: 'tentaraVoc tentaraVoc saudagarVoc', prajuritJawa: 'prajuritJawa prajuritJawa prajuritJawa patih',
+  pejuang: 'pejuang pejuang pejuang tentaraRakyat', tentara: 'tentaraRakyat tentaraRakyat tentara', jepang: 'tentaraJepang', muridLama: 'muridKolonial muridKolonial pelajarStovia', mesir: 'pekerjaMesir pekerjaMesir pekerjaMesir ratuMesir', romawi: 'senator senator senator legiun', yunani: 'filsuf senator', ksatria: 'ksatria petaniEropa petaniEropa', tiongkok: 'pejabatTiongkok pejabatTiongkok putriTiongkok putriTiongkok', purba: 'manusiaPurba manusiaPurba perempuanPurba', viking: 'viking', bajak: 'bajakLaut pelautBugis penjelajahSamudra', arab: 'pedagangArab',
+  ilmuwan: 'ilmuwan ilmuwati profesor', medis: 'dokter perawat', petualang: 'arkeolog pendakiHutan', tambang: 'penambang', proyek: 'kuliBangunan kuliBangunan insinyur', petani: 'petaniModern petaniModern ibuDesa', pantai: 'turisAsing nelayan remajaPerempuan balita', santri: 'santri santri santri santriwati ustaz', kota: 'remaja remajaPerempuan pengusaha ibu ayah sekretaris kakek anakSma', wisuda: 'wisudawan wisudawati', sma: 'anakSma siswiSma anakSmp', pramuka: 'pramuka', bali: 'orangBali penariBali', papua: 'orangPapua', minang: 'orangMinang', keluarga: 'ayah ibu kakek nenek remaja balita', olahraga: 'atlet',
+}).map(([n, s]) => [n, s.split(' ')]));
+const LEPAS = new Set(['caping', 'topi', 'jerami', 'udeng', 'fedora', 'laurel', 'bando', 'bulu']), BERSENJATA = new Set(['tombak', 'senapan', 'bambuRuncing', 'pedang', 'tombakBatu']), LAKI = ['cepak', 'belah', 'ikal', 'klimis', 'samping'], PEREMPUAN = ['sanggul', 'kuncir', 'panjang', 'gelung', 'kepang'];
+/** satu orang latar dari pemeran, dengan kulit, rambut, baju, umur, dan perawakan yang diacak */
+const ragam = (id, r) => {
+  const p = PEMERAN[id], s = peran(id), geser = (c, k) => (k > 0 ? terangkan(c, k) : gelapkan(c, -k)); s.kulit = geser(s.kulit, (r() - 0.55) * 0.22); if (p.warna) s.baju = pilih(r, p.warna); s.tinggi = (s.tinggi ?? 1) * (0.94 + r() * 0.11); if (!s.gemuk && !s.anak && r() < 0.28) s.gemuk = r() * 0.8;
+  if (s.topi && LEPAS.has(s.topi[0]) && r() < 0.35) s.topi = null; const g = s.rambut?.[0]; if (g === 'kerudung') s.rambut = [g, pilih(r, ['#4a8f9a', '#c96a7a', '#7a5aa0', '#e0c48a', '#f0ece0', '#3f5f5a'])]; else if (g && !s.anak && r() < 0.5 && (s.bulu ? PEREMPUAN : LAKI).includes(g)) s.rambut = [pilih(r, s.bulu ? PEREMPUAN : LAKI.slice(0, p.muda ? 3 : 5)), s.rambut[1]]; else if (p.muda && !s.bulu && !s.anak && g && r() < 0.6) s.rambut = [pilih(r, ['undercut', 'poni', 'belah', 'cepak', 'ikal', 'jabrik']), s.rambut[1]];
+  if (!p.muda && s.rambut && g !== 'kerudung' && r() < 0.09) { s.rambut = [s.rambut[0], '#b8b2a8']; s.keriput = 1; if (s.jenggot) s.jenggot = [s.jenggot[0], '#b8b2a8']; } if (!s.bulu && !p.muda && !s.jenggot && r() < 0.2) s.jenggot = [pilih(r, ['kumis', 'brewok']), '#2a1f1a']; if (!s.hidung && r() < 0.35) s.hidung = pilih(r, ['pesek', 'besar', 'mancung']); if (!s.wajah && r() < 0.4) s.wajah = pilih(r, ['kotak', 'lancip', 'panjang']);
+  if (p.pegangan && r() < (BERSENJATA.has(p.pegangan) ? 0.85 : 0.38)) s.pegang = p.pegangan; return s;
+};
+export const TEMA_FIGURAN = [...new Set([...Object.keys(TEMA), ...Object.keys(SUSUNAN)])];
+export const FIGURAN = (tema, r) => {
+  if (Array.isArray(tema)) return ragam(pilih(r, tema), r); if (SUSUNAN[tema]) return ragam(pilih(r, SUSUNAN[tema]), r); if (PEMERAN[tema]) return ragam(tema, r);
+  if (!TEMA[tema]) throw new Error(`tema figuran "${tema}" tidak ada. Pilihan: ${TEMA_FIGURAN.join(', ')}; atau nama pemeran; atau daftar nama pemeran`);
+  if (tema === 'kampung' && r() < 0.35) return ragam(pilih(r, ['ayah', 'ibu', 'kakek', 'nenek', 'remaja']), r); if (tema === 'sekolah') return ragam(pilih(r, ['anakSd', 'anakSdPerempuan']), r); if (tema === 'kerajaan' && r() < 0.6) return ragam(pilih(r, ['prajuritJawa', 'dayang', 'abdiDalem']), r); if (tema === 'eropa' && r() < 0.6) return ragam(pilih(r, ['noni', 'bangsawanWig', 'priaViktoria', 'petaniEropa']), r);
+  const p = r() < 0.42 && !['prajurit', 'samurai', 'pelaut', 'pekerja'].includes(tema), g = pilih(r, p ? RP : RL), o = {kulit: pilih(r, KULIT), rambut: [g, g === 'kerudung' ? pilih(r, ['#4a8f9a', '#c96a7a', '#7a5aa0', '#e0c48a']) : pilih(r, HITAM)], tinggi: 0.93 + r() * 0.13, gemuk: r() < 0.25 ? r() : 0, lengan: 0.45, bulu: p ? 1 : 0, ...TEMA[tema](r, p)}; if (r() < 0.35) o.hidung = pilih(r, ['pesek', 'besar', 'mancung']); if (r() < 0.35) o.wajah = pilih(r, ['kotak', 'lancip', 'panjang']); return o;
+};

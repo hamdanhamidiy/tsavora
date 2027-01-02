@@ -1,7 +1,8 @@
 """Waktu perkiraan TANPA suara, supaya adegan bisa ditulis dan diperiksa sebelum merekam.  python3 taksir.py [naskah.json]  -> waktu.json
 Kecepatannya kira-kira 2,75 kata per detik. Sesudah suara asli dibuat (suara.py), waktu.json ditimpa waktu sungguhan; karena bidikan terikat ke kata, adegannya ikut bergeser sendiri."""
 import json,re,sys
-f=sys.argv[1] if len(sys.argv)>1 else 'naskah.json';N=json.load(open(f));t=.1;K={};W=[];lalu=None
+from bentuk import pastikan
+f=sys.argv[1] if len(sys.argv)>1 else 'naskah.json';N=pastikan(f);t=.1;K={};W=[];lalu=None
 for k in N['kalimat']:
     tk=k.get('tokoh');t+=.12 if lalu not in(None,tk) else 0;lalu=tk;a=t
     for w in re.sub(r'\{([^|}]*)\|[^}]*\}',r'\1',k['teks']).split():

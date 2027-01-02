@@ -28,14 +28,14 @@ for q in A['ambien']:
 ir=np.stack([B.nz(int(1.1*SR)) for _ in(0,1)],1)*np.exp(-np.arange(int(1.1*SR))/SR*6)[:,None];ir=B.hp(B.lp(ir,5200),260);ir/=np.sqrt((ir**2).sum(0));fx=fx+np.stack([fftconvolve(fx[:,c],ir[:,c])[:n] for c in(0,1)],1)*.16
 e=np.sqrt(np.maximum(B.lp(v**2,7),0));tunduk=np.clip(e/.1,0,1)[:,None];mu=np.zeros((n,2));m=N.get('musik')
 if m:x=baca(m['berkas'])[int(m.get('mulai',0)*SR):];x=np.tile(x,(n//len(x)+1,1))[:n];u=np.arange(n)/SR;mu=x*10**(m.get('keras',-26)/20)/(np.sqrt((x**2).mean())+1e-9)*(np.clip(u/.4,0,1)*np.clip((n/SR-u)/1.2,0,1))[:,None]*(1-.45*tunduk)
-db=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9);s=e>.03;r=db(v[s])-db((fx+am+mu).mean(1)[s])  # latar terlalu keras: kecilkan sampai suara 12,5 dB di atasnya
+db=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9);s=e>.03;bisu=not s.any();SAS=-22 if bisu else -14;r=99. if bisu else db(v[s])-db((fx+am+mu).mean(1)[s])  # latar terlalu keras: kecilkan sampai suara 12,5 dB di atasnya
 if r<12.5:q=10**((r-12.5)/20);fx,am,mu=fx*q,am*q,mu*q;r=12.5
 mix=v[:,None]+fx*(1-.32*tunduk)+am*(1-.3*tunduk)+mu;f=int(.25*SR);mix[-f:]*=np.linspace(1,0,f)[:,None]
 def L(p):return float(sp.run(f'ffmpeg -hide_banner -i {p} -af ebur128 -f null - 2>&1 | grep " I:" | tail -1',shell=True,capture_output=True,text=True).stdout.split()[1])
-sp.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','out/_m.wav'],input=mix.astype('<f4').tobytes(),check=True);g=-14+.3-L('out/_m.wav')
+sp.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','out/_m.wav'],input=mix.astype('<f4').tobytes(),check=True);g=SAS+.3-max(-60,L('out/_m.wav'))
 for _ in range(3):
     sp.run(['ffmpeg','-v','error','-y','-i','out/_m.wav','-af',f'volume={g:.2f}dB,alimiter=limit=0.84:attack=3:release=70:level=0,aresample={SR}','-c:a','pcm_s16le','out/mix.wav'],check=True);h=L('out/mix.wav')
-    if abs(h+14)<.4:break
-    g+=-14-h
+    if abs(h-SAS)<.4 or h<-60:break
+    g+=SAS-h
 os.remove('out/_m.wav')
-print(f"out/mix.wav {A['dur']:.2f} dtk, {h:.1f} LUFS, {len(A['acara'])} efek, suara {r:.1f} dB di atas latar (sehat: di atas 12)")
+print(f"out/mix.wav {A['dur']:.2f} dtk, {h:.1f} LUFS, {len(A['acara'])} efek, "+('tanpa suara orang' if bisu else f'suara {r:.1f} dB di atas latar (sehat: di atas 12)'))

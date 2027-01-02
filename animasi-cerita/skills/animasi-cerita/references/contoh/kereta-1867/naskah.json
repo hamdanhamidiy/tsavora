@@ -1,0 +1,59 @@
+{
+ "judul": "Kereta Pertama di Jawa yang Ditakuti Petani",
+ "slug": "kereta-1867",
+ "format": "fakta",
+ "bahasa": "id",
+ "fps": 30,
+ "suara": {
+  "mesin": "gratis",
+  "penutur": 5,
+  "ekor": 3.2
+ },
+ "kalimat": [
+  {
+   "id": "s1",
+   "teks": "Tahun {1867|seribu delapan ratus enam puluh tujuh}, seekor naga besi muncul di Semarang."
+  },
+  {
+   "id": "s2",
+   "teks": "Warga desa lari ketakutan.",
+   "jeda": 0.25
+  },
+  {
+   "id": "s3",
+   "teks": "Padahal itu cuma kereta api pertama di Jawa."
+  },
+  {
+   "id": "s4",
+   "teks": "Ceritanya dimulai tiga tahun sebelumnya. Belanda pusing."
+  },
+  {
+   "id": "s5",
+   "teks": "Gula dan kopi menumpuk di pedalaman, tapi cikar cuma sanggup jalan pelan."
+  },
+  {
+   "id": "s6",
+   "teks": "Jadi tahun {1864|seribu delapan ratus enam puluh empat}, gubernur jenderal mencangkul tanah pertama."
+  },
+  {
+   "id": "s7",
+   "teks": "Ribuan orang memasang rel, dari Semarang sampai desa Tanggung. Cuma dua puluh lima kilometer."
+  },
+  {
+   "id": "s8",
+   "teks": "Lalu apa yang membuat besi seberat ini bisa jalan? Air mendidih."
+  },
+  {
+   "id": "s9",
+   "teks": "Batu bara dibakar, air jadi uap, uap mendorong piston, piston memutar roda."
+  },
+  {
+   "id": "s10",
+   "teks": "Tanggal sepuluh Agustus, peluit pertama berbunyi."
+  },
+  {
+   "id": "s11",
+   "teks": "Dan petani yang dulu lari, sekarang antre beli tiket."
+  }
+ ]
+}

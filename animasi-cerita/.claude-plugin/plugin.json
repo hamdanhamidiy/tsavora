@@ -1,7 +1,7 @@
 {
   "name": "animasi-cerita",
-  "description": "Studio video animasi cerita untuk TikTok, Reels, dan Shorts. Tiap dipakai menonton dan membedah video yang sedang viral, mencari kejadian receh yang nyata, lalu menulis drama khas Indonesia yang alurnya jelas dan berbalik-balik dengan ilmu nyata sebagai kuncinya, membuat suara tiap tokoh, adegan kartun di dunia 3D, MP4 1080x1920, dan paket unggah. Untuk channel animasi tanpa wajah.",
-  "version": "5.1.0",
+  "description": "Studio video animasi cerita untuk TikTok, Reels, dan Shorts: drama, sejarah, ilmu pengetahuan, dan pendidikan. Cukup menulis naskahnya; satu perintah pemandu memilih tempat, benda, tokoh, dan sudut kamera, memeriksa gambarnya, membuat suara, lalu merender MP4 1080x1920, dengan langkah yang sama di Claude, Codex, dan Gemini. Berisi 72 tempat, 210 lebih benda 3D rinci, dan 111 tokoh berbaju zamannya, riset video viral, dan paket unggah. Untuk channel animasi tanpa wajah.",
+  "version": "7.0.0",
   "author": {
     "name": "hamdanhamidiy"
   }

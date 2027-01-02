@@ -18,7 +18,8 @@ def model(n,jenis):
     sp.run(f'set -o pipefail; curl -sSfL --retry 3 https://github.com/k2-fsa/sherpa-onnx/releases/download/{jenis}-models/{n}.tar.bz2 | tar xj -C {GUDANG}',shell=True,check=True,executable='/bin/bash');return f'{GUDANG}/{n}'
 import sherpa_onnx as so
 if '--siapkan' in sys.argv:model(BERKAS,'tts');model(CTC,'asr');print('model suara siap');sys.exit()
-N=json.load(open('naskah.json'));S=N.get('suara',{});BHS=N.get('bahasa','id');os.makedirs('out/kalimat',exist_ok=True)
+from bentuk import pastikan
+N=pastikan();S=N.get('suara',{});BHS=N.get('bahasa','id');os.makedirs('out/kalimat',exist_ok=True)
 cl=lambda s:re.sub(r'[^\w]','',s.lower())
 def urai(teks):
     """-> [(tulisan di layar, ucapan)]"""

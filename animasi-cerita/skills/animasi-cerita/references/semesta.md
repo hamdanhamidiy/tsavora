@@ -2,6 +2,8 @@
 
 Usulan warga tetap untuk channel user. Semuanya buatan skill ini, belum dipakai akun mana pun yang dipelajari. User boleh mengganti nama, menambah, atau membuang; kalau user sudah punya tokoh sendiri, pakai punya user dan simpan ke memori. Gambarnya: `katalog-semesta.jpg`. Kodenya: `import {WARGA} from './mesin/semesta.js'`, tempatnya `d.tempat('kontrakan')`.
 
+Cerita sejarah, ilmu, dan pelajaran tidak dimainkan di kontrakan: warga membuka atau menutup saja (Pak Salim untuk sejarah dan laut, Mbak Tiwi untuk tubuh, Mas Guntur untuk mesin, Cici untuk bertanya), kejadiannya di tempat aslinya menurut `genre.md`.
+
 Kenapa perlu warga tetap: dua akun acuan yang tokohnya tetap (@kacaurus dan @sisipintar) punya tayangan tengah sekitar 1,9 juta, tertinggi dari sebelas akun yang dipelajari. Pekerjaan tiap warga membuka satu wilayah ilmu, jadi ceritanya tidak pernah habis.
 
 | id | Siapa | Mau apa, takut apa | Lelucon berulang | Pintu ilmu | Suara |

@@ -13,6 +13,12 @@ export const SUASANA = {
   ruang: {langit: ['#dfe6e6', '#b9c9cf'], surya: ['#fff4e0', 1.9, [4, 8, 6]], ambien: ['#e6edf0', '#b5a48c', 1.55], kabut: ['#dfe6e4', 24, 80], tokoh: '#ffffff', paparan: 0.98, bayang: '#33486a', sorot: '#fff0d4', dalam: 1},
   gua: {langit: ['#1c1712', '#0a0807'], surya: ['#ffc890', 1.1, [-3, 5, 4]], ambien: ['#6c6684', '#43363a', 1.15], kabut: ['#15100d', 7, 30], tokoh: '#f5cfa0', paparan: 1.08, bayang: '#1a1030', sorot: '#ffca80', pendar: 0.9, dalam: 1},
   laut: {langit: ['#cfeaf0', '#5fa9cc'], surya: ['#fff1cf', 2.5, [-6, 9, 5]], ambien: ['#c2e0ef', '#6f95a6', 1.5], kabut: ['#c5e3ea', 26, 110], tokoh: '#ffffff', paparan: 1.0, bayang: '#1f4a78', sorot: '#fff0c8'},
-  bawahlaut: {langit: ['#2f9ab5', '#0b3658'], surya: ['#a9f0ff', 1.6, [0, 12, 3]], ambien: ['#4fb4cc', '#1d4a66', 1.3], kabut: ['#1f7896', 6, 34], tokoh: '#c4f1f5', paparan: 1.03, bayang: '#06284a', sorot: '#c8fbff', pendar: 0.7},
+  bawahlaut: {langit: ['#1f7896', '#0b3658'], surya: ['#a9f0ff', 1.6, [0, 12, 3]], ambien: ['#4fb4cc', '#1d4a66', 1.3], kabut: ['#1f7896', 6, 34], tokoh: '#c4f1f5', paparan: 1.03, bayang: '#06284a', sorot: '#c8fbff', pendar: 0.7},
   antariksa: {langit: ['#0b0b1e', '#04040c'], surya: ['#ffffff', 3.1, [8, 6, 6]], ambien: ['#5a628c', '#2a2a44', 0.9], kabut: ['#06060f', 60, 160], tokoh: '#f2f4ff', paparan: 1.0, bayang: '#0c1030', sorot: '#ffffff', malam: 1, bintang: 1},
+  gurun: {langit: ['#f6ead0', '#86bfd8'], surya: ['#fff6e2', 2.5, [7, 9, 6]], ambien: ['#e6e4dc', '#b9a482', 1.45], kabut: ['#efe2c4', 34, 130], tokoh: '#fffaf0', paparan: 0.94, bayang: '#5a4a6a', sorot: '#fff0c8'},
+  hutan: {langit: ['#d9ecc0', '#7fb08a'], surya: ['#f8ffcf', 2.0, [-5, 11, 5]], ambien: ['#b9d8a8', '#5f7a4a', 1.4], kabut: ['#b5d3a4', 9, 46], tokoh: '#f4fbe4', paparan: 1.02, bayang: '#1f4a3a', sorot: '#f4ffc0'},
+  kutub: {langit: ['#eef6fb', '#9fc8e6'], surya: ['#ffffff', 2.1, [-6, 7, 6]], ambien: ['#dcebf7', '#a9bccd', 1.6], kabut: ['#e3eff6', 18, 80], tokoh: '#f6fbff', paparan: 0.96, bayang: '#3a5a8a', sorot: '#ffffff'},
+  mars: {langit: ['#f0b98a', '#b5765a'], surya: ['#ffe2c0', 2.5, [-7, 7, 6]], ambien: ['#e0a98a', '#a8603f', 1.35], kabut: ['#dd9d72', 18, 85], tokoh: '#ffeede', paparan: 1.0, bayang: '#4a2a3a', sorot: '#ffd9b0'},
+  lahar: {langit: ['#ff8a3c', '#3a1626'], surya: ['#ffb070', 2.3, [-6, 7, 6]], ambien: ['#a87a7a', '#8a4030', 1.5], kabut: ['#a84a30', 22, 110], tokoh: '#fff0e0', paparan: 1.08, bayang: '#2a0a1a', sorot: '#ff9a50', pendar: 0.5},
+  tubuh: {langit: ['#c8434a', '#5a1220'], surya: ['#ffd9cc', 2.1, [2, 8, 7]], ambien: ['#e88a86', '#7a2430', 1.5], kabut: ['#8c2430', 9, 40], tokoh: '#fff0ec', paparan: 1.06, bayang: '#3a0a1e', sorot: '#ffc8c0', pendar: 0.5},
 };

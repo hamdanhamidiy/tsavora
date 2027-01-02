@@ -21,6 +21,7 @@ Ambangnya dari video acuan yang dibedah satu per satu (references/viral.md). Bid
   "beda": "…"                    satu hal yang hanya ada di cerita ini, belum pernah di video acuan atau video sendiri
   "ilmu": {"isi": "…", "sumber": ["https://…"], "kalimat": ["s12", "s13"]}"""
 OBROL=set('nggak ngga gak udah terus mana tuh sih kan deh dong loh lah kok nih aja cuma ya kek banget gitu gini tapi malah eh oh emang padahal soalnya'.split())
+from bentuk import pastikan
 import sys,json,re,os,glob,statistics as st
 DIALOG={'misteri-hangat':.25,'akal-akalan':.12,'dibenci-menjaga':.28,'drama-ilmu':.5,'komedi-kampung':.2,'sedih':.35,'salah-paham':.2,'syarat-aneh':.15,'strategi':.2};RUMUS=[*DIALOG,'aturan-aneh','absurd','cara-kerja','kisah-nyata','fakta']
 CERITA={*DIALOG,'aturan-aneh','absurd','kisah-nyata'}
@@ -35,7 +36,8 @@ KAKU=r'\b(adalah|merupakan|tersebut|kemudian|sangat|namun|sehingga|dikarenakan|o
 MILIK={'raka':'kacaurus','wulan':'kacaurus','nadia':'kacaurus','dimas':'kacaurus','kak sari':'kacaurus','oding':'kacaurus','mang ujang':'kacaurus','nalar':'sisipintar','bu siska':'sisipintar','pak wira':'sisipintar','bu lastri':'nirnalar','pak marno':'nirnalar','kakek danu':'zukoanimate','ipan':'ceritapantesan','jaya':'video acuan','sakti':'saktibayang','pak bejo':'saktibayang','dulkempit':'saktibayang','kuncung':'saktibayang','kasmuri':'saktibayang','bu vera':'nirnalar','mas dion':'nirnalar','pak arga':'nirnalar','sule':'zukoanimate','mayjen fuad':'zukoanimate','hamba allah':'kacaurus'}
 bersih=lambda s:re.sub(r'\{([^|}]*)\|([^}]*)\}',r'\2',s);kata=lambda s:re.findall(r"[\w'-]+",bersih(s).lower())
 def periksa(f):
-    N=json.load(open(f));K=N['kalimat'];H=[];R=[];r=N.get('rumus');W=[kata(k['teks']) for k in K];n=sum(map(len,W));urut={k['id']:i for i,k in enumerate(K)};wk=os.path.join(os.path.dirname(f),'waktu.json')
+    N=pastikan(f);K=N['kalimat'];H=[];R=[];r=N.get('rumus');W=[kata(k['teks']) for k in K];n=sum(map(len,W));urut={k['id']:i for i,k in enumerate(K)};wk=os.path.join(os.path.dirname(f),'waktu.json')
+    if not r and N.get('genre') in('sejarah','sains','pendidikan') and not any(k.get('siapa') or (k.get('tokoh') and not k.get('batin')) for k in K):r='fakta' # video pengetahuan tanpa dialog: batasnya 28 sampai 75 detik walau "rumus" lupa diisi
     if not r:R.append('"rumus" belum diisi; pemeriksaan dialog dan ilmu dilewati. Pilihan: '+', '.join(RUMUS))
     elif r not in RUMUS:H.append(f'rumus "{r}" tidak dikenal. Pilihan: '+', '.join(RUMUS))
     tempo=(N.get('suara') or {}).get('tempo',1.12);lama=sum(len(w) for w in W)/(2.65*tempo/1.12)+sum(k.get('jeda',.1) for k in K)+(N.get('suara') or {}).get('ekor',1.2);tahu=os.path.exists(wk) and os.path.getmtime(wk)>=os.path.getmtime(f)

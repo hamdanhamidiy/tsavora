@@ -17,9 +17,10 @@ def lembar():
 def ucapan():
     import importlib.util;s=importlib.util.spec_from_file_location('suara',os.path.join(os.path.dirname(os.path.abspath(__file__)),'suara.py'));m=importlib.util.module_from_spec(s);sys.argv=['suara.py','--pustaka'];s.loader.exec_module(m)
     u=[w for k in N['kalimat'] for _,b in m.urai(k['teks']) for w in (b.split() or [''])];return m.jajar(m.ffbaca(f),u)[1]
+bisu=bool(W.get('taksiran'))
 with TP(4) as p:
-    r=[p.submit(q) for q in(keras,gambar,lembar,ucapan)];(I,pk),G,L,sk=[q.result() for q in r]
-cek('keras suara',-15.5<I<-12.5,f'{I:.1f} LUFS (sasaran -14)');cek('puncak',pk<=-.5,f'{pk:.1f} dBTP');cek('ucapan terbaca di campuran',sk>.8,f'{sk:.0%} cocok dengan naskah (suara latar terlalu keras bila rendah)')
+    r=[p.submit(q) for q in(keras,gambar,lembar,(lambda:1) if bisu else ucapan)];(I,pk),G,L,sk=[q.result() for q in r]
+cek('keras suara',bisu or -15.5<I<-12.5,f'{I:.1f} LUFS (sasaran -14)');cek('puncak',pk<=-.5,f'{pk:.1f} dBTP');cek('ucapan',sk>.8,'video ini TANPA suara orang, hanya efek dan takarir; katakan itu ke user' if bisu else f'{sk:.0%} cocok dengan naskah (suara latar terlalu keras bila rendah)')
 t=np.arange(len(G))/fps;r=G.mean((1,2));g=[(x['a'],x['b']) for x in A['bidikan']];gelap=[x for x,q in zip(t,r) if q<.03 and not any(abs(x-p)<.35 for p,_ in g)];cek('gambar hitam',len(gelap)<3,f'{len(gelap)} gambar'+(f' di {gelap[0]:.1f}' if gelap else ''))
 D=np.abs(np.diff(G,axis=0)).mean((1,2));beku=[];i=0
 while i<len(D):

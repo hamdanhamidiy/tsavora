@@ -73,7 +73,8 @@ def utama():
         try:print('kunci terbaca. Model suara:',', '.join(m['name'][7:] for m in kirim('models?pageSize=200').get('models',[]) if 'tts' in m['name']))
         except urllib.error.HTTPError as e:raise SystemExit(gagal(e))
         return
-    N=json.load(open('naskah.json'));S=N['suara'];model=S.get('model','gemini-3.8-flash-tts');urut=[]
+    from atur_suara import atur
+    N=atur('gemini');S=N['suara'];model=S.get('model','gemini-3.8-flash-tts');urut=[]
     for k in N['kalimat']:
         if k['tokoh'] not in urut:urut.append(k['tokoh'])
     os.makedirs('audio/mentah',exist_ok=True);urut=[t for t in urut if not argv or t in argv];kal={t:[k for k in N['kalimat'] if k['tokoh']==t] for t in urut}

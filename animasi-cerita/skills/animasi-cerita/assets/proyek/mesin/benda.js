@@ -2,6 +2,7 @@
 // (x, t, {arah, sisi}) : arah = sudut lengan, sisi = 1 menghadap kanan / -1 kiri. Tulisan tidak pernah terbalik.
 import {isi, goresan, bulat, kotak, poli} from './tokoh.js';
 import {gelapkan, terangkan} from './util.js';
+import {GENGGAM} from './genggam.js';
 const tulis = (x, s, X, Y, z, c = '#17110e', r = 0) => { x.save(); x.translate(X, Y); x.rotate(r); x.font = `800 ${z}px Cap, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = c; String(s).split('\n').forEach((q, i, a) => x.fillText(q, 0, (i - (a.length - 1) / 2) * z * 1.05)); x.restore(); };
 const miring = (x, r, f) => { x.save(); x.rotate(r); f(); x.restore(); };
 export {tulis};
@@ -71,6 +72,7 @@ export const BENDA = {
   setir: (x) => { goresan(x, bulat(0, -14, 22), 9); goresan(x, bulat(0, -14, 22), 4.5, '#4a4f58'); goresan(x, (p) => { p.moveTo(-20, -14); p.lineTo(20, -14); p.moveTo(0, -14); p.lineTo(0, 6); }, 5, '#4a4f58'); isi(x, bulat(0, -14, 6), '#2b2d36', {rata: 1}); },
   ban: (x) => { isi(x, bulat(0, -24, 25), '#2a2622', {g: 3}); isi(x, bulat(0, -24, 13), '#c3c8cf', {g: 2}); isi(x, bulat(0, -24, 4), '#4a4f58', {rata: 1, w: 1.6}); },
   tengkorak: (x) => { isi(x, (p) => { p.moveTo(-13, -12); p.bezierCurveTo(-16, -38, 17, -38, 14, -12); p.lineTo(8, -8); p.lineTo(8, 1); p.lineTo(-7, 1); p.lineTo(-7, -8); p.closePath(); }, '#f4efe0', {g: 4}); for (const a of [-5.5, 6.5]) isi(x, bulat(a, -17, 3.8), '#17110e', {w: 0, rata: 1}); goresan(x, (p) => { p.moveTo(-2, -6); p.lineTo(-2, 0); p.moveTo(3, -6); p.lineTo(3, 0); }, 1.6); },
+  ...GENGGAM,
 };
 // ---- hewan & makhluk: kartu berdiri, kaki di (0,0), menghadap kanan
 const kaki4 = (x, t, c, X, Y, w, l = 0) => X.forEach((a, i) => { const s = Math.sin(t * 9 + i * 1.7) * l; goresan(x, (p) => { p.moveTo(a, Y); p.lineTo(a + s, -2); }, w + 6); goresan(x, (p) => { p.moveTo(a, Y); p.lineTo(a + s, -2); }, w, c); });
